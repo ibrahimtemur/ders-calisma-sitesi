@@ -20,3 +20,8 @@ CSE414_System_Analysis_and_Design/
 # Bağımlılıklar ve Vercel
 node_modules/
 .vercel/
+
+# Geçici çalışma dosyaları (ajan iş sonunda otomatik temizler)
+.tmp/
+*.tmp
+__pycache__/

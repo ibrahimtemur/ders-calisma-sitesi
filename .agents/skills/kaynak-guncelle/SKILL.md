@@ -22,12 +22,12 @@ Dönem içinde bir dersin klasörüne yeni sunum, ödev veya sınav eklendiğind
 - **Sınav Formatı ve Soru Sayısı Sabit Kalır:**
   - `CSE414` / `CSE321`: 5 deneme × 25 test sorusu
   - `CSE317`: 5 deneme × 5 ana soru (`a-b-c`)
-  - `CSE309`: 5 deneme, aynı karışık format
+  - `CSE309`: 5 deneme × 15 soru (8 çoktan seçmeli + 4 klasik + 3 problem; en az 3 soru `Homeworks/` türevi)
   - `CSE305`: 5 deneme × 5 senaryo klasik soru
   - Yeni konulara yer açmak için yeni soru ekleyip toplam sayıyı artırma; bunun yerine mevcut denemelerde **fazla temsil edilen (over-represented)** konulardaki soruları belirle ve onların yerine yeni konu sorularını koy.
 - **YENİ Etiketi:** Eklenen veya değiştirilen her özet maddesi, alıştırma sorusu, sınav sorusu ve kopya kağıdı maddesi `isNew: true` (arayüzde `"YENİ"` rozeti) olarak işaretlenir. Önceki turdan kalan eski `isNew: true` bayrakları yeni güncelleme başında `false` yapılır (veya yalnızca bu turda değişenler `true` olur).
 - **Kimlik (`id`) Koruma:** Dokunulmayan tüm soruların ve maddelerin `id` değeri **kesinlikle aynı kalır**. Değiştirilen soru yerine konan yeni soru, güncellendiğini belirtmek üzere yeni bir kimlik veya versiyon alır (çakışma olmaz).
-- **CSE309 A4 Tek Sayfa Kuralı:** A4 kopya kağıdı güncelleme sonrası yine **tek A4 kağıdına** sığmalıdır; neyi ekleyip neyi çıkardığını/kısalttığını kullanıcıya madde madde raporla.
+- **CSE309 Çift Yüz A4 Kuralı:** A4 kopya kağıdı güncelleme sonrası yine **çift yüz tek A4 yaprağına (ön + arka = 2 sayfa)** sığmalıdır; `priority: 1` ön yüzde, `priority: 2–3` arka yüzde dengelenir. Neyi ekleyip (hangi yüze) neyi çıkardığını/kısalttığını kullanıcıya madde madde raporla.
 
 ## Adımlar
 
@@ -47,7 +47,7 @@ Dönem içinde bir dersin klasörüne yeni sunum, ödev veya sınav eklendiğind
      - Yeni/değişen soruları `isNew: true` yap; dokunulmayan soruların `id` değerini koru.
      - Hangi denemede hangi eski sorunun yerine hangi yeni konunun eklendiğini özetle.
    - **A4 Kopya Kağıdı (yalnızca `CSE309`, `kopya-kagidi`):**
-     - Yeni kritik formül/tabloları `isNew: true` ile ekle; tek A4 sayfasına sığması için düşük öncelikli maddeleri çıkar/kısalt ve **eklenen/çıkarılan listesini** kullanıcıya raporla.
+     - Yeni kritik formül/tabloları `isNew: true` ile ekle; çift yüz tek A4 yaprağına (ön + arka = 2 sayfa) sığması için düşük öncelikli maddeleri çıkar/kısalt ve **eklenen/çıkarılan listesini (ön/arka yüz belirterek)** kullanıcıya raporla.
 4. **Kaynak Takip Dosyasını Güncelle:**
    - `site/kaynaklar/<ders>.json` dosyasını güncel dosya yolları, SHA-256 hash değerleri ve son güncelleme tarihiyle kaydet.
 5. **Doğrulama Çalıştır:**

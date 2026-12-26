@@ -1,0 +1,169 @@
+#!/usr/bin/env node
+/**
+ * validate_data.js — Ders veri dosyalarının şema, kimlik tekilliği, kaynak alanı
+ * ve puan tutarlılığını kontrol eder.
+ * Kullanım:
+ *   node scripts/validate_data.js            (site/data/<ders>.js dosyalarını denetler)
+ *   node scripts/validate_data.js --fixture  (site/data/_fixture.js şemasını denetler)
+ */
+"use strict";
+
+const fs = require("fs");
+const path = require("path");
+const vm = require("vm");
+
+const ROOT = path.resolve(__dirname, "..");
+const SITE = path.join(ROOT, "site");
+const useFixture = process.argv.includes("--fixture");
+
+function loadScriptInSandbox(filePath, sandbox) {
+  const code = fs.readFileSync(filePath, "utf8");
+  vm.runInNewContext(code, sandbox, { filename: filePath });
+}
+
+function hasValidSource(src) {
+  if (!src) return false;
+  const list = Array.isArray(src) ? src : [src];
+  return list.length > 0 && list.every((s) => s && typeof s.file === "string" && s.file.trim() && typeof s.location === "string" && s.location.trim());
+}
+
+function validateCourseDataset(code, data, errors, warnings, isFixtureMode) {
+  if (!data || typeof data !== "object") {
+    errors.push(`${code}: veri nesnesi yok`);
+    return;
+  }
+  const seenIds = new Set();
+  const checkId = (id, ctx) => {
+    if (!id || typeof id !== "string") errors.push(`${code} ${ctx}: eksik/geçersiz id`);
+    else if (seenIds.has(id)) errors.push(`${code} ${ctx}: mükerrer id (${id})`);
+    else seenIds.add(id);
+  };
+
+  const totalItems =
+    (data.summaries || []).length +
+    (data.exercises || []).length +
+    (data.exams || []).length +
+    (data.cheatSheet || []).length;
+
+  if (totalItems === 0) {
+    warnings.push(`${code}: henüz içerik yok (boş iskelet)`);
+    return;
+  }
+
+  /* Özetler */
+  for (const s of data.summaries || []) {
+    checkId(s.id, "summary");
+    if (code === "cse309" && !["midterm", "final", "both"].includes(s.period)) {
+      errors.push(`${code} ${s.id}: geçersiz/eksik period`);
+    }
+    for (const group of ["topics", "definitions", "formulas", "highlights"]) {
+      for (const item of s[group] || []) {
+        if (!hasValidSource(item.source)) errors.push(`${code} ${s.id}.${group}: eksik source`);
+      }
+    }
+  }
+
+  /* Alıştırmalar */
+  for (const ex of data.exercises || []) {
+    checkId(ex.id, "exercise");
+    if (!hasValidSource(ex.source)) errors.push(`${code} ${ex.id}: eksik source`);
+    if (!ex.question || !ex.explanationTr) errors.push(`${code} ${ex.id}: question veya explanationTr eksik`);
+    if (ex.type === "mcq" && (!Array.isArray(ex.options) || typeof ex.correctAnswer !== "number")) {
+      errors.push(`${code} ${ex.id}: MCQ options/correctAnswer geçersiz`);
+    }
+  }
+
+  /* Sınavlar */
+  for (const exam of data.exams || []) {
+    checkId(exam.id, "exam");
+    let sumPoints = 0;
+    let hwCount = 0;
+    for (const q of exam.questions || []) {
+      checkId(q.id, `exam ${exam.id}`);
+      if (!hasValidSource(q.source)) errors.push(`${code} ${q.id}: eksik source`);
+      if (code === "cse309" && !["midterm", "final", "both"].includes(q.period)) {
+        errors.push(`${code} ${q.id}: geçersiz/eksik period`);
+      }
+      if (q.homeworkDerived) hwCount++;
+      sumPoints += q.points || 0;
+
+      if (q.type === "mcq") {
+        if (!Array.isArray(q.options) || typeof q.correctIndex !== "number" || !q.explanationTr) {
+          errors.push(`${code} ${q.id}: MCQ alanları eksik`);
+        }
+        if (!Array.isArray(q.optionExplanationsTr) || q.optionExplanationsTr.length !== (q.options || []).length) {
+          errors.push(`${code} ${q.id}: optionExplanationsTr şık sayısıyla eşleşmiyor`);
+        }
+      } else if (q.type === "classic" || q.type === "problem") {
+        const rSum = (q.rubric || []).reduce((acc, r) => acc + (r.points || 0), 0);
+        if (q.rubric && q.rubric.length && rSum !== q.points) {
+          errors.push(`${code} ${q.id}: rubrik toplamı (${rSum}) != soru puanı (${q.points})`);
+        }
+        for (const r of q.rubric || []) {
+          if (!hasValidSource(r.source)) errors.push(`${code} ${q.id} rubric ${r.id}: eksik source`);
+        }
+      } else if (q.type === "multipart") {
+        const pSum = (q.parts || []).reduce((acc, p) => acc + (p.points || 0), 0);
+        if (pSum !== q.points) errors.push(`${code} ${q.id}: alt şık toplamı (${pSum}) != soru puanı (${q.points})`);
+        for (const p of q.parts || []) {
+          if (!hasValidSource(p.source)) errors.push(`${code} ${q.id}(${p.label}): eksik source`);
+        }
+      } else {
+        errors.push(`${code} ${q.id}: bilinmeyen soru tipi (${q.type})`);
+      }
+    }
+
+    if (typeof exam.totalPoints === "number" && sumPoints !== exam.totalPoints) {
+      errors.push(`${code} ${exam.id}: soru puanları toplamı (${sumPoints}) != totalPoints (${exam.totalPoints})`);
+    }
+    if (!isFixtureMode && code === "cse309") {
+      if ((exam.questions || []).length !== 15) errors.push(`${code} ${exam.id}: 15 soru olmalı`);
+      if (hwCount < 3) errors.push(`${code} ${exam.id}: en az 3 homeworkDerived soru olmalı`);
+    }
+  }
+
+  /* A4 Kopya Kağıdı */
+  for (const cs of data.cheatSheet || []) {
+    checkId(cs.id, "cheatSheet");
+    if (!["front", "back"].includes(cs.side)) errors.push(`${code} ${cs.id}: geçersiz side`);
+    if (![1, 2, 3].includes(cs.priority)) errors.push(`${code} ${cs.id}: geçersiz priority`);
+    if (code === "cse309" && !["midterm", "final", "both"].includes(cs.period)) {
+      errors.push(`${code} ${cs.id}: geçersiz period`);
+    }
+    if (!hasValidSource(cs.source)) errors.push(`${code} ${cs.id}: eksik source`);
+  }
+}
+
+function main() {
+  const sandbox = { window: {} };
+  loadScriptInSandbox(path.join(SITE, "data", "courses.js"), sandbox);
+  const courses = sandbox.window.COURSES || [];
+  const errors = [];
+  const warnings = [];
+
+  if (courses.length !== 5) errors.push(`courses.js: 5 ders bekleniyor, bulunan ${courses.length}`);
+
+  if (useFixture) {
+    loadScriptInSandbox(path.join(SITE, "data", "_fixture.js"), sandbox);
+    const fx = sandbox.window.FIXTURE_DATA || {};
+    for (const [code, data] of Object.entries(fx)) {
+      validateCourseDataset(code, data, errors, warnings, true);
+    }
+  } else {
+    for (const c of courses) {
+      loadScriptInSandbox(path.join(SITE, c.dataFile), sandbox);
+      validateCourseDataset(c.code, (sandbox.window.COURSE_DATA || {})[c.code], errors, warnings, false);
+    }
+  }
+
+  for (const w of warnings) console.log("[UYARI]", w);
+  for (const e of errors) console.error("[HATA]", e);
+
+  if (errors.length > 0) {
+    console.error(`SONUÇ: BAŞARISIZ (${errors.length} hata)`);
+    process.exit(1);
+  }
+  console.log(`SONUÇ: GEÇTİ (${useFixture ? "fixture" : "ders verileri"}, ${warnings.length} uyarı)`);
+}
+
+main();

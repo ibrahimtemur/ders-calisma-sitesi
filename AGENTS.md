@@ -1,6 +1,6 @@
 # Ders Çalışma Sitesi — Proje Kuralları (AGENTS.md)
 
-Bu proje, çalışma alanındaki ders klasörlerinden statik ve çevrimdışı çalışan bir ders çalışma sitesi üretmek için kullanılır. Aşağıdaki 10 kural tüm görevlerde ve tüm skill'lerde bağlayıcıdır.
+Bu proje, çalışma alanındaki ders klasörlerinden statik ve çevrimdışı çalışan bir ders çalışma sitesi üretmek için kullanılır. Aşağıdaki 11 kural tüm görevlerde ve tüm skill'lerde bağlayıcıdır.
 
 ## Zorunlu Kurallar
 
@@ -25,6 +25,10 @@ Bu proje, çalışma alanındaki ders klasörlerinden statik ve çevrimdışı �
    - Her ders tamamlandığında `commit` ve `push` yapılır.
    - Vercel'e **yalnızca `site/` klasörü** gönderilir.
 10. **Sürekli Kaynak Güncelleme:** Dersler dönem boyunca devam ettiği için kaynak klasörleri güncellenecektir. Kullanıcı `"Yeni sunum ekledim, kaynakları dahil et"` veya benzeri bir güncelleme istediğinde mutlaka `kaynak-guncelle` skill'i çalıştırılır.
+11. **Çalışma Alanı Hijyeni (Geçici Dosyalar ve Kalıcı Yardımcılar):**
+    - Ajan tek seferlik geçici script, ara çıktı, OCR görseli veya döküm dosyası oluşturduğunda bunları kök dizine değil `%TEMP%` veya git-ignore'lu `.tmp/` klasörüne yazar ve **iş biter bitmez, kullanıcı hatırlatmadan kendisi otomatik siler**. Görev sonunda `.tmp/` boş olmalı/silinmiş olmalı ve kök dizinde geçici dosya kalmamalıdır.
+    - Tekrar kullanılacak kalıcı yardımcılar (ör. kaynak çıkarma, hash hesaplama, veri doğrulama script'leri) kök dizine değil, düzenli şekilde `scripts/` klasörüne, açıklayıcı adla ve kısa kullanım notuyla konur.
+    - `scripts/` git reposuna commit edilir ancak Vercel'e gönderilmez (yalnızca `site/` gönderilir).
 
 ## Ders Klasörleri ve Skill Eşleşmesi
 
@@ -45,3 +49,14 @@ Bu proje, çalışma alanındaki ders klasörlerinden statik ve çevrimdışı �
 5. Ders `CSE309` ise `kopya-kagidi` ile A4 final notlarını üret.
 6. `dogrulama` ile tüm kaynak referanslarını ve cevap anahtarlarını doğrula.
 7. `site/kaynaklar/<ders>.json` dosyasını (dosya adları + SHA-256 hash) kaydet, commit ve push yap.
+
+## Kesinleşen Kapsam, Format ve Özel Kurallar
+
+- **CSE309 A4 Kopya Kağıdı (Çift Yüz):** Tek bir A4 yaprağı **ön + arka yüz (çift yüz / 2 sayfa)** olarak hazırlanır. Arayüzde ön yüz ve arka yüz ayrı iki A4 oranında önizleme ve yazdırılabilir sayfa olarak gösterilir. **`priority: 1`** (en kritik) maddeler **ön yüzde**, **`priority: 2` ve `3`** maddeleri **arka yüzde** dengeli dağılır.
+- **CSE309 Final Kapsamı (Kümülatif + Dönem Etiketli):** Hoca kapsamı henüz kesinleştirmediği için şimdilik kümülatif (`Lecture #1–#5`, `Homework #1–#3` ve eklenecek yeniler) varsayılır; ancak tüm özetler, sorular ve A4 kopya maddeleri vize öncesi / vize sonrası (`period`) etiketi taşır ki kapsam daraltılırsa kolayca filtrelenebilsin.
+- **CSE309 Sınav Formatı:** Tam olarak 5 deneme × **15 soru** = **8 çoktan seçmeli (test) + 4 klasik + 3 problem** (her denemede en az 3 soru `Homeworks/` PDF'lerinden türetilir).
+- **Hariç Tutulan ve Bağlam Dosyaları:**
+  - Not listeleri (ör. `CSE317_MT+HW1_Grades.pdf` ve ileride eklenecek benzerleri) hiçbir özet, soru veya site içeriğine **kesinlikle alınmaz**.
+  - `Syllabus` ve `Organizational Issues` dosyaları yalnızca ders kapsamı/kuralları için **bağlam** olarak kullanılır; bunlardan özet veya soru üretilmez.
+- **Mükerrer Dosya Kuralı (`CSE321`):** `EngineeringEconomy.pptx` ana kaynak alınır; aynı sunumun PDF kopyası olan `EngineeringEconomy_SALİHCAN_AYDOĞDU.pdf` mükerrer sayılır ve tekrar özetlenmez (farklı/ek bilgi varsa `site/envanter.md` içinde not edilir).
+- **İki Aşamalı OCR ve Büyük Dosya Okuma:** Önce yerel Python çıkarıcısıyla (`pymupdf` + `python-pptx`) sayfa/slayt bazlı kırpılmadan metin + konuşmacı notları çıkarılır. Boş veya az metinli olup diyagram, formül ya da tablo içeren sayfa/slaytlara lokal OCR (`rapidocr-onnxruntime`, en az 200 DPI) uygulanır. Matematiksel formüllerde (`CSE317`) ve devre/mimari diyagramlarında (`CSE309`) OCR bozuk/eksik kalırsa ilgili sayfa görsele çevrilip doğrudan görsel olarak okunur ve doğrulanır. Her iki yöntemle de kesin okunamayan sayfalar uydurulmaz, raporlanır.

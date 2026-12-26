@@ -13,12 +13,13 @@ Hedef ders: **`CSE309`** (`CSE309_Computer_Architecture`).
 ## Sınav Formatı ve Kurallar
 
 - **Sınav Sayısı:** Tam olarak **5 deneme sınavı** (`Exam 1` – `Exam 5`).
-- **Karışık Soru Tipi:** Her deneme sınavı şu 3 soru tipini dengeli biçimde içerir:
-  1. **Çoktan Seçmeli (Test / MCQ):** Kavramsal ve hızlı mimari analiz soruları (tek doğru şık, her yanlış şık için Türkçe neden-yanlış açıklaması).
-  2. **Klasik (Short Answer / Conceptual):** Mimari tasarım kararları, trade-off'lar, bileşen çalışma prensipleri (İngilizce örnek cevap + Türkçe açıklama + puanlama maddeleri).
-  3. **Problem (Calculation / Design):** Performans, speedup, CPI, Amdahl's Law, veri yolu/pipeline, bellek/cache, sayı sistemleri veya komut kümesi hesaplamaları (adım adım çözüm + Python doğrulaması).
+- **Sabit Soru Sayısı ve Dağılımı:** Her denemede tam olarak **15 soru** (toplam 75 benzersiz soru):
+  1. **8 Çoktan Seçmeli (Test / MCQ):** Kavramsal ve hızlı mimari analiz soruları (tek doğru şık, her yanlış şık için Türkçe neden-yanlış açıklaması).
+  2. **4 Klasik (Short Answer / Conceptual):** Mimari tasarım kararları, trade-off'lar, bileşen çalışma prensipleri (İngilizce örnek cevap + Türkçe açıklama + puanlama maddeleri).
+  3. **3 Problem (Calculation / Design):** Performans, speedup, CPI, Amdahl's Law, veri yolu/pipeline, bellek/cache, sayı sistemleri veya komut kümesi hesaplamaları (adım adım çözüm + Python doğrulaması).
+- **Dönem Etiketi (`period`):** Final kapsamı henüz kesinleşmediği için tüm sorular kümülatif (`Lecture #1–#5`, `Homework #1–#3` ve eklenecek yeniler) hazırlanır ve her soru vize öncesi / vize sonrası filtrelenebilmesi için `period` (`"midterm"` | `"final"` | `"both"`) etiketi taşır.
 - **Zorunlu Ödev (Homework) Türetmesi:**
-  - `Homeworks/` klasöründeki Classroom ödev PDF'lerinden (`Homework #1.pdf`, `Homework #2.pdf`, `Homework #3.pdf` ve sonradan eklenecek tüm ödevler) türeyen sorular **her denemede mutlaka** yer alır.
+  - `Homeworks/` klasöründeki Classroom ödev PDF'lerinden (`Homework #1.pdf`, `Homework #2.pdf`, `Homework #3.pdf` ve sonradan eklenecek tüm ödevler) türeyen **en az 3 soru her denemede mutlaka** yer alır.
   - Ödev soruları birebir kopyalanmak yerine aynı mantık, parametre veya mimari senaryo farklı değerlerle/varyasyonlarla kurgulanır ve hem ilgili ödev PDF'ine hem ilgili ders slaydına kaynak verilir.
 - **Dil:**
   - Tüm sorular, şıklar ve örnek cevaplar: **İngilizce**.
@@ -36,6 +37,6 @@ Hedef ders: **`CSE309`** (`CSE309_Computer_Architecture`).
 
 ## Doğrulama
 
-- Tam olarak 5 deneme olduğunu ve her denemede 3 soru tipinin de (test, klasik, problem) bulunduğunu kontrol et.
-- Her denemede `Homeworks/` PDF'lerinden türeyen soruların bulunduğunu doğrula.
+- Tam olarak 5 deneme olduğunu ve her denemede **15 soru (8 test + 4 klasik + 3 problem)** bulunduğunu kontrol et.
+- Her denemede `Homeworks/` PDF'lerinden türeyen **en az 3 soru** bulunduğunu ve `period` etiketlerinin girildiğini doğrula.
 - Tüm sayısal sonuçların Python ile doğrulandığını ve denemeler arası tekrar olmadığını kontrol et.

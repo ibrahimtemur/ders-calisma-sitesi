@@ -1,0 +1,112 @@
+/* DESIGN.md — Dark-First Donanım / Stüdyo Token Katmanı
+ * Varsayılan: Koyu mod (data-theme="dark"). Açık mod: data-theme="light".
+ */
+
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Yüzeyler (tam #000 kullanılmaz) */
+  --bg-canvas: #0e1012;
+  --bg-surface: #15181c;
+  --bg-elevated: #1d2127;
+  --bg-inset: #0b0d0f;
+
+  /* 1px saç teli kenarlıklar */
+  --border-subtle: #232830;
+  --border-default: #2a3038;
+  --border-strong: #3b434f;
+
+  /* Metin hiyerarşisi */
+  --text-primary: #e8ecf1;
+  --text-secondary: #939ca8;
+  --text-muted: #636c78;
+
+  /* 5 derse özel teknik vurgu renkleri (WCAG AA >= 4.5:1) */
+  --accent-cse317: #ff7a33;
+  --accent-cse317-soft: rgba(255, 122, 51, 0.14);
+  --accent-cse305: #34d399;
+  --accent-cse305-soft: rgba(52, 211, 153, 0.14);
+  --accent-cse414: #38bdf8;
+  --accent-cse414-soft: rgba(56, 189, 248, 0.14);
+  --accent-cse309: #f5b82e;
+  --accent-cse309-soft: rgba(245, 184, 46, 0.14);
+  --accent-cse321: #f87171;
+  --accent-cse321-soft: rgba(248, 113, 113, 0.14);
+
+  /* Aktif ders varsayılanı (ana sayfa: nötr açık grafit) */
+  --accent: #e8ecf1;
+  --accent-soft: rgba(232, 236, 241, 0.10);
+  --accent-ink: #0e1012;
+
+  /* Anlamsal geri bildirim */
+  --status-correct: #34d399;
+  --status-correct-bg: rgba(52, 211, 153, 0.12);
+  --status-wrong: #f87171;
+  --status-wrong-bg: rgba(248, 113, 113, 0.12);
+  --status-flag: #f5b82e;
+
+  /* Dokunsal üst parıltı ve kağıt gölgesi */
+  --tactile-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  --paper-shadow: 0 8px 28px rgba(0, 0, 0, 0.48);
+
+  /* Tipografi (çevrimdışı sistem yığını) */
+  --font-sans: "Inter", "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", "IBM Plex Mono", "Cascadia Code", ui-monospace, SFMono-Regular, Consolas, monospace;
+
+  /* Köşeler & yerleşim */
+  --radius-xs: 3px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --topbar-h: 48px;
+  --rail-w: 212px;
+  --nav-w: 268px;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+
+  --bg-canvas: #f4f6f8;
+  --bg-surface: #ffffff;
+  --bg-elevated: #eceff3;
+  --bg-inset: #e6eaef;
+
+  --border-subtle: #e1e6ec;
+  --border-default: #d5dbe3;
+  --border-strong: #b4becb;
+
+  --text-primary: #121519;
+  --text-secondary: #525b66;
+  --text-muted: #7a8491;
+
+  --accent-cse317: #c2410c;
+  --accent-cse317-soft: rgba(194, 65, 12, 0.10);
+  --accent-cse305: #047857;
+  --accent-cse305-soft: rgba(4, 120, 87, 0.10);
+  --accent-cse414: #0369a1;
+  --accent-cse414-soft: rgba(3, 105, 161, 0.10);
+  --accent-cse309: #9a6700;
+  --accent-cse309-soft: rgba(154, 103, 0, 0.10);
+  --accent-cse321: #b91c1c;
+  --accent-cse321-soft: rgba(185, 28, 28, 0.10);
+
+  --accent: #121519;
+  --accent-soft: rgba(18, 21, 25, 0.08);
+  --accent-ink: #ffffff;
+
+  --status-correct: #047857;
+  --status-correct-bg: rgba(4, 120, 87, 0.09);
+  --status-wrong: #b91c1c;
+  --status-wrong-bg: rgba(185, 28, 28, 0.09);
+  --status-flag: #9a6700;
+
+  --tactile-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  --paper-shadow: 0 6px 20px rgba(18, 21, 25, 0.12);
+}
+
+/* Aktif ders vurgu eşlemesi */
+[data-course="cse317"] { --accent: var(--accent-cse317); --accent-soft: var(--accent-cse317-soft); }
+[data-course="cse305"] { --accent: var(--accent-cse305); --accent-soft: var(--accent-cse305-soft); }
+[data-course="cse414"] { --accent: var(--accent-cse414); --accent-soft: var(--accent-cse414-soft); }
+[data-course="cse309"] { --accent: var(--accent-cse309); --accent-soft: var(--accent-cse309-soft); }
+[data-course="cse321"] { --accent: var(--accent-cse321); --accent-soft: var(--accent-cse321-soft); }

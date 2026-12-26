@@ -26,10 +26,14 @@ Bir dersin `site/data/<ders>.js` içeriğinin kaynaklara sadakatini, cevap anaht
      - **Sayısal / Mühendislik Hesapları (`CSE317`, `CSE321`, `CSE309` problemler):** Her hesabı **Python ile bağımsız olarak tekrar çalıştır**; ara adımlar, birimler, yuvarlama ve son değer birebir tutmalı.
      - **Klasik / Senaryo (`CSE305`, `CSE309` klasik):** Örnek cevabın ve rubrik maddelerinin ders kaynaklarıyla çelişmediğini ve rubrik puan toplamının doğru olduğunu doğrula.
 3. **Yapısal ve Kural Denetimi:**
+   - **Dosya İstisnaları (Hata Sayılmayacaklar):**
+     - Not listeleri (ör. `CSE317_MT+HW1_Grades.pdf`) site içeriğinden **hariç tutulur**; içerikte geçmesi hata, özetsiz olması ise **normaldir**.
+     - `Syllabus` ve `Organizational Issues` dosyaları yalnızca bağlam içindir; özet veya soru üretilmemesi **hata değildir**.
+     - Mükerrer dosyalar (`CSE321`: `EngineeringEconomy_SALİHCAN_AYDOĞDU.pdf`, ana kaynak `EngineeringEconomy.pptx`) tekrar özetlenmemesi **hata değildir**.
    - **Sınav formatı:**
      - `CSE414` / `CSE321`: 5 deneme × 25 test sorusu
      - `CSE317`: 5 deneme × 5 ana soru × (`a`, `b`, `c`)
-     - `CSE309`: 5 deneme, karışık tip + her denemede `Homeworks/` türevi soru + tek A4 kopya kağıdı
+     - `CSE309`: 5 deneme × 15 soru (8 test + 4 klasik + 3 problem) + her denemede en az 3 `Homeworks/` türevi soru + çift yüz (ön + arka = 2 sayfa) A4 kopya kağıdı + `period` etiketi
      - `CSE305`: 5 deneme × 5 senaryo klasik soru
    - **Tekrarsızlık ve Kimlik:** Tüm `id` değerleri benzersiz; denemeler arasında tekrar soru yok.
    - **Dil Politikası:** Sorular İngilizce; özetler ve açıklamalar Türkçe (teknik terimler İngilizce).

@@ -23,18 +23,17 @@ Ders klasöründeki tüm kaynak belgeleri **salt okunur** olarak okur, her metin
 1. **Dosya Envanteri Çıkar:**
    - Hedef ders klasöründeki tüm dosyaları (`Sunumlar/`, `Homeworks/`, `Quiz_ve_Sinavlar/`, `Sinav_Calisma/` dahil) alt dizinleriyle listele.
    - Desteklenen uzantılar: `.pdf`, `.pptx`, `.docx`, `.txt`, `.csv`.
-2. **Metin Çıkarma (Sayfa/Slayt Bazlı):**
-   - **PDF (`.pdf`):**
-     - Önce `tg doc "<dosya_yolu>"` veya Python `pymupdf` (`fitz`) ile her sayfanın metnini sayfa numarasıyla (`Sayfa 1`, `Sayfa 2`, ...) çıkar.
-     - Bir sayfada metin yoksa veya anlamlı karakter sayısı çok düşükse (taranmış sayfa / görsel slayt), o sayfayı yüksek çözünürlüklü görsele (PNG, en az 200 DPI) dönüştür ve OCR (`rapidocr-onnxruntime` veya `tg ocr`) ile oku.
-     - Görsel tabanlı diyagram, tablo veya formül içeren sayfalarda OCR sonucu bozuksa bunu özellikle not et.
-   - **PPTX (`.pptx`):**
-     - Python `python-pptx` veya `tg doc` ile her slaydı 1-tabanlı sırasıyla (`Slayt 1`, `Slayt 2`, ...) oku.
-     - Slayt başlığı, gövde metni, tablo hücreleri, gruplanmış şekillerdeki metinler ve varsa konuşmacı notlarını (`notes_slide`) dahil et.
-     - Slayt içinde yalnızca gömülü görsel varsa (metin kutusu boşsa), görseli çıkarıp OCR ile oku.
-   - **DOCX (`.docx`) / TXT (`.txt`) / CSV (`.csv`):**
-     - Paragraf, tablo veya satır yapısını koruyarak oku (`tg doc`, `tg data` veya Python `python-docx`).
-     - Çok sayfalı DOCX'lerde bölüm/soru numarasını referans olarak kaydet.
+2. **İki Aşamalı Metin ve OCR Çıkarma (Sayfa/Slayt Bazlı):**
+   - **Aşama 1 — Yerel Python Çıkarma (Kırpılmasız):**
+     - Büyük dosyaları kırpılma olmadan sayfa/slayt bazlı yerel Python çıkarıcısıyla (`pymupdf` + `python-pptx` + `python-docx`) parçalayarak oku.
+     - **PDF (`.pdf`):** Her sayfanın metnini 1-tabanlı sayfa numarasıyla (`Sayfa 1`, `Sayfa 2`, ...) çıkar.
+     - **PPTX (`.pptx`):** Her slaydı başlık, gövde metni, tablo hücreleri, gruplanmış şekil metinleri ve konuşmacı notlarıyla (`notes_slide`) birlikte çıkar.
+     - **DOCX (`.docx`) / TXT (`.txt`) / CSV (`.csv`):** Paragraf, tablo veya satır yapısını koruyarak oku.
+   - **Aşama 2 — Hedefli Lokal OCR (`rapidocr-onnxruntime`):**
+     - Metin + konuşmacı notu çıkarıldıktan sonra hâlâ boş veya az metinli olup **diyagram, formül veya tablo** içeren sayfa/slaytları yüksek çözünürlüklü PNG görsele (**en az 200 DPI**) çevir ve lokal OCR (`rapidocr-onnxruntime`) ile oku.
+   - **Aşama 3 — Doğrudan Görsel Doğrulama (Yedek Adım):**
+     - Özellikle **matematiksel formüllerde (`CSE317`)** ve **devre/mimari diyagramlarında (`CSE309`)** OCR çıktısı bozuk veya eksik kalırsa, ilgili sayfayı görsele çevirip **doğrudan görsel olarak oku ve doğrula**.
+   - **Kesin Okunamayanlar:** Her iki yöntemle de kesin okunamayan sayfaları **asla uydurma**; envanterde ve ilgili çıktıda raporla.
 3. **Okunamayan Dosyaları ve Sayfaları Raporla:**
    - Şifreli, bozuk, açılamayan veya OCR sonrası bile okunamayan dosya ya da sayfaları **asla atlama**.
    - İşlem sonunda aşağıdaki biçimde raporla:

@@ -18,6 +18,11 @@ Her kaynak dosya (PDF, PPTX, DOCX) için öğrencinin hızlıca tekrar edebilece
 - **Zorunlu Kaynak Etiketi:** Her özet maddesi, her tanım, her formül ve her sınav ipucu mutlaka kaynak taşır:
   - Örnek: `04_Gauss_Pivoting_LU_r.pdf, Sayfa 12` veya `Lecture #3.pptx, Slayt 8`.
 - **Çıktı Hedefi:** Özet verileri `site/data/<ders>.js` dosyasına yazılacak yapıya uygun hazırlanır.
+- **Hariç Tutulan / Bağlam / Mükerrer Dosyalar:**
+  - Not listeleri (ör. `CSE317_MT+HW1_Grades.pdf`) **özetlenmez** ve site içeriğine alınmaz.
+  - `Syllabus` ve `Organizational Issues` dosyaları yalnızca kapsam/kural bağlamı içindir; **özet kartı üretilmez**.
+  - Mükerrer kopyalar (ör. `CSE321/Sunumlar/EngineeringEconomy_SALİHCAN_AYDOĞDU.pdf`, ana kaynak `EngineeringEconomy.pptx`) tekrar özetlenmez.
+- **Dönem Etiketi (`CSE309`):** Final kapsamı kesinleşmediği için `CSE309` özetlerinde her kaynak ve madde `period` (`"midterm"` | `"final"` | `"both"`) etiketi taşır.
 
 ## Her Kaynak Dosya İçin Zorunlu Bölümler
 

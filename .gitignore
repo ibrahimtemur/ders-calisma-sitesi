@@ -1,0 +1,22 @@
+# Ders klasörleri (salt okunur, asla commit edilmez)
+CSE305 _Software_Engineering/
+CSE309_Computer_Architecture/
+CSE317_Numerical_Analysis/
+CSE321_PM_EE/
+CSE414_System_Analysis_and_Design/
+
+# Kaynak dokümanlar
+*.pdf
+*.pptx
+*.docx
+*.PDF
+*.PPTX
+*.DOCX
+
+# Ortam değişkenleri ve gizli anahtarlar
+.env
+.env.*
+
+# Bağımlılıklar ve Vercel
+node_modules/
+.vercel/

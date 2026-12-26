@@ -1,0 +1,45 @@
+---
+name: dogrulama
+description: >-
+  Üretilen veya güncellenen ders içeriğindeki her sorunun kaynağını ilgili
+  dosyayı tekrar açarak kontrol eder, cevap anahtarını soruyu baştan bağımsız
+  çözerek sınar, dil/format/kimlik kurallarını denetler ve hataları raporlar.
+  Her ders tamamlandığında ve her kaynak-guncelle sonunda çalıştırılır.
+---
+
+# İçerik ve Cevap Doğrulama (`dogrulama`)
+
+Bir dersin `site/data/<ders>.js` içeriğinin kaynaklara sadakatini, cevap anahtarı doğruluğunu ve proje kurallarına uyumunu bağımsız olarak denetler.
+
+## Doğrulama Kapsamı
+
+1. **Kaynak Doğrulaması (Dosyayı Tekrar Açarak):**
+   - Her özet maddesi, alıştırma sorusu, sınav sorusu ve kopya kağıdı maddesindeki `source` (`dosya adı + sayfa/slayt numarası`) bilgisini al.
+   - İlgili dosyayı ve belirtilen sayfa/slayt numarasını **tekrar açıp** kontrol et:
+     - Dosya adı ders klasöründe birebir mevcut mu?
+     - Belirtilen sayfa/slayt numarası geçerli aralıkta mı?
+     - Sorudaki/özetteki tanım, formül veya bilgi gerçekten o sayfada/slaytta yer alıyor mu?
+   - Kaynakta bulunmayan veya yanlış sayfa/slayt gösteren her maddeyi **hata** olarak işaretle.
+2. **Bağımsız Yeniden Çözüm (Cevap Anahtarı Sınaması):**
+   - Mevcut cevap anahtarına bakmadan her soruyu **baştan çöz** ve kendi çözümünü kayıtlı cevap anahtarıyla karşılaştır:
+     - **Çoktan Seçmeli (`sinav-test`, `sinav-mimari` test, alıştırma):** Tek doğru şık olduğunu, doğru şıkkın işaretlenenle eşleştiğini ve her yanlış şıkkın Türkçe açıklamasının tutarlı olduğunu doğrula.
+     - **Sayısal / Mühendislik Hesapları (`CSE317`, `CSE321`, `CSE309` problemler):** Her hesabı **Python ile bağımsız olarak tekrar çalıştır**; ara adımlar, birimler, yuvarlama ve son değer birebir tutmalı.
+     - **Klasik / Senaryo (`CSE305`, `CSE309` klasik):** Örnek cevabın ve rubrik maddelerinin ders kaynaklarıyla çelişmediğini ve rubrik puan toplamının doğru olduğunu doğrula.
+3. **Yapısal ve Kural Denetimi:**
+   - **Sınav formatı:**
+     - `CSE414` / `CSE321`: 5 deneme × 25 test sorusu
+     - `CSE317`: 5 deneme × 5 ana soru × (`a`, `b`, `c`)
+     - `CSE309`: 5 deneme, karışık tip + her denemede `Homeworks/` türevi soru + tek A4 kopya kağıdı
+     - `CSE305`: 5 deneme × 5 senaryo klasik soru
+   - **Tekrarsızlık ve Kimlik:** Tüm `id` değerleri benzersiz; denemeler arasında tekrar soru yok.
+   - **Dil Politikası:** Sorular İngilizce; özetler ve açıklamalar Türkçe (teknik terimler İngilizce).
+   - **Çevrimdışı Çalışma:** `site/data/<ders>.js` geçerli JavaScript sözdizimine sahip (Node.js veya Python ile parse/syntax kontrolü), harici `fetch`/CDN bağımlılığı yok.
+
+## Raporlama Biçimi
+
+Doğrulama sonunda aşağıdaki başlıklarla net bir rapor üret:
+
+- **Kontrol Özeti:** İncelenen ders, toplam özet/alıştırma/sınav sorusu sayısı, doğrulanan kaynak sayısı.
+- **Bulunan Hatalar (varsa):** Her hata için tablo halinde:
+  - `Kimlik (id)` | `Hata Türü` (Yanlış Kaynak / Hatalı Cevap / Hesap Hatası / Dil İhlali / Tekrar Soru / Format Hatası) | `Detay` | `Gerekli Düzeltme`
+- **Sonuç:** `GEÇTİ` (0 kritik hata) veya `BAŞARISIZ` (düzeltme gerekli). Hata varsa düzeltilmeden commit/push/deploy aşamasına geçilmez.

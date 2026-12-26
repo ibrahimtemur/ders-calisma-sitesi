@@ -9,7 +9,7 @@
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | `CSE305` | 13 | 13 | 0 | 0 | 0 | 0 | 0 | 6 |
 | `CSE309` | 9 | 6 | 0 | 0 | 3 | 0 | 0 | 5 |
-| `CSE317` | 16 | 12 | 2 | 0 | 0 | 2 | 0 | 1 |
+| `CSE317` | 16 | 12 | 1 | 0 | 0 | 3 | 0 | 1 |
 | `CSE321` | 22 | 15 | 0 | 7 | 0 | 0 | 0 | 13 |
 | `CSE414` | 7 | 5 | 0 | 2 | 0 | 0 | 0 | 0 |
 
@@ -103,11 +103,10 @@
 | `Sunumlar/12_Numerical_Integration_2025.pdf` | 57 sayfa | 983.6 KB | Okunabilir |
 | `Sunumlar/13_Eigenvalue_Problem_2025.pdf` | 60 sayfa | 720.6 KB | Okunabilir |
 
-### Geçmiş Sınavlar (2)
+### Geçmiş Sınavlar (1)
 
 | Dosya | Uzunluk | Boyut | Durum / Not |
 | :--- | :---: | :---: | :--- |
-| `Sinav_Calisma/CSE317 - Nümerik Analiz _Arasınav.pdf` | 3 sayfa | 310.9 KB | Okunabilir |
 | `Sinav_Calisma/CSE317_2024_25_fall_Midterm.pdf` | 4 sayfa | 127.8 KB | Okunabilir |
 
 ### Çalışma Soruları / Pratik (1)
@@ -116,17 +115,18 @@
 | :--- | :---: | :---: | :--- |
 | `Sinav_Calisma/Cse317_practice.pdf` | 2 sayfa | 79.9 KB | Okunabilir |
 
-### Not Listesi / Sınav Dışı (1)
+### Not Listesi / Sınav Dışı (Hariç Tutulanlar) (2)
 
 | Dosya | Uzunluk | Boyut | Durum / Not |
 | :--- | :---: | :---: | :--- |
-| `Sinav_Calisma/CSE317_MT+HW1_Grades.pdf` | 3 sayfa | 111.2 KB | Okunabilir |
+| `Sinav_Calisma/CSE317_MT+HW1_Grades.pdf` | 3 sayfa | 111.2 KB | Hariç tutuldu (not listesi) |
+| `Sinav_Calisma/CSE317 - Nümerik Analiz _Arasınav.pdf` | 3 sayfa | 310.9 KB | Hariç tutuldu (sınav salon/yer listesi — 88 öğrenci) |
 
 ### Düşük Metinli / Görsel Ağırlıklı Sayfa-Slayt Detayı
 
 - **`Sunumlar/07_Review2026.pdf`** (1/45 sayfa): 45
 
-> **Not:** `Sinav_Calisma/CSE317_MT+HW1_Grades.pdf` sınav sorusu değil, not listesi dosyasıdır; **kesin karar gereği hiçbir özet, soru veya site içeriğine alınmayacaktır (hariç tutuldu)**. `Sunumlar/1-CSE317-Syllabus_2026.pptx` yalnızca kapsam bağlamı içindir (özet/soru üretilmez).
+> **Not:** `Sinav_Calisma/CSE317_MT+HW1_Grades.pdf` (not listesi) ve `Sinav_Calisma/CSE317 - Nümerik Analiz _Arasınav.pdf` (öğrenci sınav salon/yer listesi) sınav sorusu değildir; **hiçbir özet, soru veya site içeriğine alınmayacaktır (hariç tutuldu)**. `Sunumlar/1-CSE317-Syllabus_2026.pptx` yalnızca kapsam bağlamı içindir (özet/soru üretilmez).
 
 ## CSE321 — Project Management & Engineering Economics
 

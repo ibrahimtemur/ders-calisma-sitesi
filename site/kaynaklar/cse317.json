@@ -1,0 +1,158 @@
+{
+  "course": "cse317",
+  "courseFolder": "CSE317_Numerical_Analysis",
+  "updatedAt": "2026-12-26T18:43:59+03:00",
+  "fileCount": 16,
+  "includedCount": 13,
+  "contextCount": 1,
+  "excludedCount": 2,
+  "files": [
+    {
+      "path": "Sinav_Calisma/CSE317 - Nümerik Analiz _Arasınav.pdf",
+      "fileName": "CSE317 - Nümerik Analiz _Arasınav.pdf",
+      "sha256": "09f02b14569e893fd63ad0cf6bf717a84d4d4b3f433d6243a87798f200da5a7e",
+      "sizeBytes": 318399,
+      "status": "excluded",
+      "summarized": false,
+      "pages": 3,
+      "notes": "Hariç tutuldu (not listesi / yoklama / sınav yer listesi)."
+    },
+    {
+      "path": "Sinav_Calisma/CSE317_2024_25_fall_Midterm.pdf",
+      "fileName": "CSE317_2024_25_fall_Midterm.pdf",
+      "sha256": "fbb6282aaab6bdb83219844f99eb9467dba946f23c3ecd21089365c99b3ca344",
+      "sizeBytes": 130865,
+      "status": "included",
+      "summarized": true,
+      "pages": 4
+    },
+    {
+      "path": "Sinav_Calisma/CSE317_MT+HW1_Grades.pdf",
+      "fileName": "CSE317_MT+HW1_Grades.pdf",
+      "sha256": "03654f832552bfab81c47d673fb4430164ec5cd0f17d967511a55de10eced9ce",
+      "sizeBytes": 113849,
+      "status": "excluded",
+      "summarized": false,
+      "pages": 3,
+      "notes": "Hariç tutuldu (not listesi / yoklama / sınav yer listesi)."
+    },
+    {
+      "path": "Sinav_Calisma/Cse317_practice.pdf",
+      "fileName": "Cse317_practice.pdf",
+      "sha256": "63591f2e5e0bdae48a5ce1bc5abf6f39e6df7c01c7ff3fa55e2112c9a7035c78",
+      "sizeBytes": 81793,
+      "status": "included",
+      "summarized": true,
+      "pages": 2
+    },
+    {
+      "path": "Sunumlar/01_Preliminaries.pdf",
+      "fileName": "01_Preliminaries.pdf",
+      "sha256": "45925726bd3546928580feb59adb0594ec08970d1f8c7b36bebbd7b0a0640118",
+      "sizeBytes": 1092220,
+      "status": "included",
+      "summarized": true,
+      "pages": 42
+    },
+    {
+      "path": "Sunumlar/02_Introduction_to_python.pdf",
+      "fileName": "02_Introduction_to_python.pdf",
+      "sha256": "3597e31d2400214829c7fbcb6754254f3344f4b3fc6388db35a0339c4aba1a4d",
+      "sizeBytes": 575681,
+      "status": "included",
+      "summarized": true,
+      "pages": 55
+    },
+    {
+      "path": "Sunumlar/03_Errors_Linear_System.pdf",
+      "fileName": "03_Errors_Linear_System.pdf",
+      "sha256": "e23cf463185b53985307e6423edcf202ec474b4d00217a178b0810a18e61d744",
+      "sizeBytes": 755881,
+      "status": "included",
+      "summarized": true,
+      "pages": 81
+    },
+    {
+      "path": "Sunumlar/04_Gauss_Pivoting_LU_r.pdf",
+      "fileName": "04_Gauss_Pivoting_LU_r.pdf",
+      "sha256": "a9ee968a908753a7d6299fd9fd27c5cacbf9d7c19ebdc2871c7bf8d6a4cd3242",
+      "sizeBytes": 841817,
+      "status": "included",
+      "summarized": true,
+      "pages": 96
+    },
+    {
+      "path": "Sunumlar/05_Permutation_Iterative_2026.pdf",
+      "fileName": "05_Permutation_Iterative_2026.pdf",
+      "sha256": "dfae1e0b3bd22cf586d73fda30a54ebf5b8727499023f1858463f675e79a5617",
+      "sizeBytes": 878028,
+      "status": "included",
+      "summarized": true,
+      "pages": 98
+    },
+    {
+      "path": "Sunumlar/07_Interpolation_Approximation_2026.pdf",
+      "fileName": "07_Interpolation_Approximation_2026.pdf",
+      "sha256": "f0cc410a01e074fb703c9d4110b8d88d34b9df493f9fa5fd990c12d264c42987",
+      "sizeBytes": 803197,
+      "status": "included",
+      "summarized": true,
+      "pages": 73
+    },
+    {
+      "path": "Sunumlar/07_Review2026.pdf",
+      "fileName": "07_Review2026.pdf",
+      "sha256": "62baa072f9d0ec78f15b77ec3f9d7009b6c8e59e8fc51fc321ca0ead9eee4167",
+      "sizeBytes": 398128,
+      "status": "included",
+      "summarized": true,
+      "pages": 45
+    },
+    {
+      "path": "Sunumlar/1-CSE317-Syllabus_2026.pptx",
+      "fileName": "1-CSE317-Syllabus_2026.pptx",
+      "sha256": "19e4ea4849383764e1bed57eee718c69d9e40d7d745dc7245af1ed6613f0a591",
+      "sizeBytes": 101876,
+      "status": "context",
+      "summarized": false,
+      "slides": 8,
+      "notes": "Bağlam dosyası (Syllabus / Organizational Issues); özet ve soru üretilmez."
+    },
+    {
+      "path": "Sunumlar/10_Root_finding_2025.pdf",
+      "fileName": "10_Root_finding_2025.pdf",
+      "sha256": "1623b0acfa37b167a2fa2ae4e8289244aba306927b69b1e4667f987514c92cdd",
+      "sizeBytes": 978859,
+      "status": "included",
+      "summarized": true,
+      "pages": 73
+    },
+    {
+      "path": "Sunumlar/11_Numerical_Differentiation_2025.pdf",
+      "fileName": "11_Numerical_Differentiation_2025.pdf",
+      "sha256": "70ed625b0f7d220cb2b375d8c368380df8b2fe49cab3e1b9dc119c453158bc70",
+      "sizeBytes": 629200,
+      "status": "included",
+      "summarized": true,
+      "pages": 49
+    },
+    {
+      "path": "Sunumlar/12_Numerical_Integration_2025.pdf",
+      "fileName": "12_Numerical_Integration_2025.pdf",
+      "sha256": "30f384fdf14bcc3f34e327d4b4a4ac5f549cb0222cf7b3f25a06ce1a09024ead",
+      "sizeBytes": 1007221,
+      "status": "included",
+      "summarized": true,
+      "pages": 57
+    },
+    {
+      "path": "Sunumlar/13_Eigenvalue_Problem_2025.pdf",
+      "fileName": "13_Eigenvalue_Problem_2025.pdf",
+      "sha256": "74c6e07985dddd42de321659c61e761be8a7587be3b6b53d251189ac8e0d96d6",
+      "sizeBytes": 737859,
+      "status": "included",
+      "summarized": true,
+      "pages": 60
+    }
+  ]
+}

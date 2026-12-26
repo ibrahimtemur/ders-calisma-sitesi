@@ -22,7 +22,7 @@ Hedef ders: **`CSE309`** (`CSE309_Computer_Architecture`) final sınavı.
   - **`2` (Yüksek Öncelik — Arka Yüz):** Sık sorulan mimari karşılaştırmalar, istisnalar, dönüşüm kuralları ve yardımcı şemalar.
   - **`3` (Yer Kalırsa Ekle — Arka Yüz):** Hatırlatıcı kısa tanımlar, kenar durumlar ve ek notlar.
 - **Dönem Etiketi (`period`):** Final kapsamı henüz kesinleşmediği için her madde vize öncesi / vize sonrası filtrelenebilmesi adına `period` (`"midterm"` | `"final"` | `"both"`) etiketi taşır.
-- **Dil:** Kısa anlatım/etiketler **Türkçe**, teknik terimler ve semboller **İngilizce**.
+- **Dil:** Kopya kağıdı içeriği (`category`, `content`, `table.head`, `table.rows`) ve yazdırılan A4 sayfa üst başlığı (`FRONT — PAGE 1/2 ...` / `BACK — PAGE 2/2 ...`) **%100 İngilizce** olarak hazırlanır; Türkçe kelime veya Türkçe karakter (`ğ, Ğ, ı, İ, ş, Ş, ç, Ç, ö, Ö, ü, Ü`) içermez. Yalnızca site arayüzündeki filtre/düğme etiketleri Türkçe kalır.
 - **Kaynak Gösterimi:** Her blok veya madde `dosya adı + sayfa/slayt numarası` taşır.
 - **Çift A4 Oranında Önizleme ve Yazdırma:** Site arayüzünde ön yüz ve arka yüz **ayrı iki A4 oranında (`aspect-ratio: 210 / 297`) önizleme ve yazdırılabilir (`@media print`) sayfa** olarak gösterilir; önem seviyesine (`1` / `1-2` / `1-2-3`) ve döneme (`period`) göre filtreleme desteklenir.
 

@@ -676,11 +676,20 @@ def verify_course(course_code: str, check_clean: bool = False) -> int:
                 tbl = cs.get("table") or {}
                 if not tbl.get("head") or not tbl.get("rows"):
                     errors.append(f"{cs.get('id')}: table head/rows boş")
+                else:
+                    for hi, h in enumerate(tbl.get("head", [])):
+                        check_en_field(str(h), f"{cs.get('id')}.table.head[{hi}]")
+                    for ri, row in enumerate(tbl.get("rows", [])):
+                        for ci, cell in enumerate(row):
+                            check_en_field(str(cell), f"{cs.get('id')}.table.rows[{ri}][{ci}]")
             elif ctype in {"formula", "note"}:
                 if not cs.get("content") or not str(cs.get("content")).strip():
                     errors.append(f"{cs.get('id')}: content boş")
+                else:
+                    check_en_field(str(cs.get("content")), f"{cs.get('id')}.content")
             else:
                 errors.append(f"{cs.get('id')}: geçersiz type ({ctype})")
+            check_en_field(str(cs.get("category", "")), f"{cs.get('id')}.category")
         if cs_front_cnt == 0 or cs_back_cnt == 0:
             errors.append(f"CSE309 cheatSheet ön ve arka yüz dolu olmalı (front={cs_front_cnt}, back={cs_back_cnt})")
         if cs_back_prios.get(2, 0) == 0 or cs_back_prios.get(3, 0) == 0:

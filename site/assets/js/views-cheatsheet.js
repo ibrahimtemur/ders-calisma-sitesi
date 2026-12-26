@@ -79,8 +79,8 @@
     var backItems = filtered.filter(function (it) { return it.side === "back"; });
 
     var desk = C.el("div", { class: "a4-desk" + (showSrc ? "" : " hide-a4-sources") });
-    desk.appendChild(buildSheet("ÖN YÜZ — SAYFA 1/2 (ÖNCELİK 1 · KRİTİK)", frontItems, "front"));
-    desk.appendChild(buildSheet("ARKA YÜZ — SAYFA 2/2 (ÖNCELİK 2–3)", backItems, "back"));
+    desk.appendChild(buildSheet("FRONT — PAGE 1/2 (PRIORITY 1 · CRITICAL)", frontItems, "front"));
+    desk.appendChild(buildSheet("BACK — PAGE 2/2 (PRIORITY 2–3)", backItems, "back"));
     container.appendChild(desk);
 
     /* Render sonrası A4 taşma ve doluluk kontrolü */
@@ -97,7 +97,7 @@
           var head = page.querySelector(".a4-page-head");
           var cols = page.querySelector(".a4-columns");
           var used = padY + (head ? head.offsetHeight + 5 : 0) + (cols ? cols.offsetHeight : 0);
-          var pct = page.clientHeight ? Math.min(100, Math.round((used / page.clientHeight) * 100)) : 0;
+          var pct = page.clientHeight ? Math.round((used / page.clientHeight) * 100) : 0;
           fillEl.textContent = "· %" + pct + " dolu";
         }
       });

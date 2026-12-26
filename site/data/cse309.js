@@ -6057,9 +6057,9 @@ window.COURSE_DATA.cse309 = {
       "side": "front",
       "priority": 1,
       "period": "midterm",
-      "category": "Performans, Saat & Table 2.1",
+      "category": "Performance, Clock & Table 2.1",
       "type": "formula",
-      "content": "$\\tau = \\frac{1}{f}$ (cycle time), $1\\text{ GHz} \\Rightarrow \\tau = 1\\text{ ns}$\n$\\text{CPI} = \\sum_i p_i\\,\\text{CPI}_i$ (komut karışımı)\n$\\text{MIPS} = \\frac{I_c}{t \\cdot 10^6}$, $\\text{MFLOPS} = \\frac{\\text{FP ops}}{t \\cdot 10^6}$\n**Table 2.1** ($I_c, p, m, k, \\tau$): ISA $\\to I_c, p$ · Compiler $\\to I_c, p, m$ · Processor $\\to p, \\tau$ · Cache/Mem $\\to k, \\tau$.",
+      "content": "$\\tau = \\frac{1}{f}$ (cycle time), $1\\text{ GHz} \\Rightarrow \\tau = 1\\text{ ns}$\n$\\text{CPI} = \\sum_i p_i\\,\\text{CPI}_i$ (weighted instruction mix)\n$\\text{MIPS} = \\frac{I_c}{t \\cdot 10^6}$, $\\text{MFLOPS} = \\frac{\\text{FP ops}}{t \\cdot 10^6}$\n**Table 2.1** ($I_c, p, m, k, \\tau$): **ISA** $\\to I_c, p$ · **Compiler** $\\to I_c, p, m$ · **Processor** $\\to p, \\tau$ · **Cache/Mem** $\\to k, \\tau$.",
       "source": [
         {
           "file": "Lecture #1.pptx",
@@ -6079,7 +6079,7 @@ window.COURSE_DATA.cse309 = {
       "period": "midterm",
       "category": "Amdahl's Law & Little's Law",
       "type": "formula",
-      "content": "$\\text{Speedup} = \\frac{T(1-f)+Tf}{T(1-f)+Tf/N} = \\frac{1}{(1-f) + f/N}$\n$N \\to \\infty \\Rightarrow S_{\\max} = \\frac{1}{1-f}$ (seri pay sınırı)\n**HW2 CPI Reçetesi:** $f = \\frac{p_{\\text{slow}}\\text{CPI}_{\\text{slow}}}{\\text{CPI}_{\\text{base}}}$, $\\text{CPI}_{\\text{new}} = \\text{CPI}_{\\text{other}} + \\frac{\\text{CPI}_{\\text{slow}}}{s}$, $S = \\frac{\\text{CPI}_{\\text{base}}}{\\text{CPI}_{\\text{new}}}$\n**HW2 Örnek (%10 div, 50 cyc):** $\\text{CPI}=0.9(1)+0.1(50)=5.9$, $f=5/5.9=84.75\\%$, $S_{\\max}=5.9/0.9=6.56$.\n**Little's Law:** $L = \\lambda W$ (kararlı durum, sızıntısız kuyruk).",
+      "content": "$\\text{Speedup} = \\frac{T(1-f)+Tf}{T(1-f)+Tf/N} = \\frac{1}{(1-f) + f/N}$\nAs $N \\to \\infty \\Rightarrow S_{\\max} = \\frac{1}{1-f}$ (serial fraction bound)\n**HW2 CPI Recipe:** $f = \\frac{p_{\\text{slow}}\\text{CPI}_{\\text{slow}}}{\\text{CPI}_{\\text{base}}}$, $\\text{CPI}_{\\text{new}} = \\text{CPI}_{\\text{other}} + \\frac{\\text{CPI}_{\\text{slow}}}{s}$, $S = \\frac{\\text{CPI}_{\\text{base}}}{\\text{CPI}_{\\text{new}}}$\n**HW2 Ex (10% div, 50 cyc):** $\\text{CPI}=0.9(1)+0.1(50)=5.9$, $f=5/5.9=84.75\\%$, $S_{\\max}=5.9/0.9=6.56$.\n**Little's Law:** $L = \\lambda W$ (steady-state queuing system, no leakage).",
       "source": [
         {
           "file": "Lecture #1.pptx",
@@ -6097,9 +6097,9 @@ window.COURSE_DATA.cse309 = {
       "side": "front",
       "priority": 1,
       "period": "midterm",
-      "category": "AM / HM / GM & HW1 Benchmark Reçetesi",
+      "category": "AM / HM / GM & HW1 Benchmark Recipe",
       "type": "formula",
-      "content": "$\\text{AM}=\\frac{1}{n}\\sum x_i$, $\\text{HM}=\\frac{n}{\\sum 1/x_i}$, $\\text{GM}=(\\prod x_i)^{1/n}$\n**Kural:** Süre (s) $\\to$ **AM** · Hız (MIPS/MFLOPS) $\\to$ **HM** (AM tek hızlı programla şişer, hatalı sıralar!) · Normalize oran $\\to$ **GM** (referans makineden bağımsız).\n**Table 2.2 Kanıtı:** $T_A=2.75, T_B=3.0, T_C=4.75$ s $\\Rightarrow$ gerçek sıra $A>B>C$; AM(rate) $C>B$ hatalı, HM(rate) $72.72>66.67>42.11$ doğru!\n**HW1 Q3** ($10^8$ komut): $\\text{MIPS}_i = 100 / t_i$.",
+      "content": "$\\text{AM}=\\frac{1}{n}\\sum x_i$, $\\text{HM}=\\frac{n}{\\sum 1/x_i}$, $\\text{GM}=(\\prod x_i)^{1/n}$\n**Rule:** Time (s) $\\to$ **AM** · Rate (MIPS/MFLOPS) $\\to$ **HM** (AM misranks when one program is fast!) · Normalized ratios $\\to$ **GM** (reference-independent).\n**Table 2.2 Proof:** $T_A=2.75, T_B=3.0, T_C=4.75$ s $\\Rightarrow$ true order $A>B>C$; AM(rate) wrongly ranks $C>B$, HM(rate) $72.72>66.67>42.11$ matches!\n**HW1 Q3** ($10^8$ instr): $\\text{MIPS}_i = 100 / t_i$; compare AM vs HM ranks.",
       "source": [
         {
           "file": "Lecture #1.pptx",
@@ -6117,9 +6117,9 @@ window.COURSE_DATA.cse309 = {
       "side": "front",
       "priority": 1,
       "period": "midterm",
-      "category": "IAS Yapısı, Format & Yazmaçlar",
+      "category": "IAS Architecture, Format & Registers",
       "type": "note",
-      "content": "**Bellek:** $4096 \\times 40$-bit ($2^{12}$ adres, `M(0..4095)`).\n**Sayı:** `0`: sign, `1..39`: magnitude.\n**Komut Kelimesi:** Sol `0..19` + Sağ `20..39` (her biri `8b opcode + 12b addr` = `2 hex + 3 hex`).\n**PC:** sonraki çift adresi · **MAR:** bellek adresi · **MBR:** 40b veri/komut · **IBR:** sağ 20b komut tamponu · **IR:** 8b opcode · **AC/MQ:** ALU (`MUL` 80b üst AC / alt MQ; `DIV` bölüm MQ / kalan AC).\n**HW1 Q4 Çözüm Kalıbı:** 10 hex $\\to$ `2+3 | 2+3` böl (`08A: 010FA210FB` $\\to$ `LOAD M(0FA); STOR M(0FB)` ... sonuç `M(0FB)=|M(0FA)|`).",
+      "content": "**Memory:** $4096 \\times 40$-bit words ($2^{12}$ addresses, `M(0..4095)`).\n**Number word:** bit `0` = sign, bits `1..39` = magnitude.\n**Instruction word:** Left `0..19` + Right `20..39` (each `8b opcode + 12b addr` = `2 hex + 3 hex`).\n**PC:** next instruction pair addr · **MAR:** memory addr · **MBR:** 40b data/instr buffer · **IBR:** right 20b instr buffer · **IR:** 8b opcode · **AC/MQ:** ALU (`MUL` 80b: MSB in AC, LSB in MQ; `DIV`: quotient in MQ, remainder in AC).\n**HW1 Q4 Decode Pattern:** Split 10 hex into `2+3 | 2+3` (`08A: 010FA210FB` $\\to$ `LOAD M(0FA); STOR M(0FB)` ... computes `M(0FB) = |M(0FA)|`).",
       "source": [
         {
           "file": "Lecture #1.pptx",
@@ -6142,8 +6142,8 @@ window.COURSE_DATA.cse309 = {
       "table": {
         "head": [
           "Hex",
-          "Komut",
-          "İşlev"
+          "Symbolic",
+          "Operation"
         ],
         "rows": [
           [
@@ -6159,7 +6159,7 @@ window.COURSE_DATA.cse309 = {
           [
             "09 / 0A",
             "LD MQ,M / MQ",
-            "MQ<-M(X) / AC<-MQ"
+            "MQ <- M(X) / AC <- MQ"
           ],
           [
             "21",
@@ -6184,7 +6184,7 @@ window.COURSE_DATA.cse309 = {
           [
             "14 / 15",
             "LSH / RSH",
-            "AC*2 / AC/2 (1-bit)"
+            "AC*2 / AC/2 (1-bit shift)"
           ],
           [
             "0D / 0E",
@@ -6194,7 +6194,7 @@ window.COURSE_DATA.cse309 = {
           [
             "0F / 10",
             "JUMP+ L / R",
-            "AC>=0 ise branch L / R"
+            "If AC>=0, branch L / R"
           ],
           [
             "12 / 13",
@@ -6220,13 +6220,13 @@ window.COURSE_DATA.cse309 = {
       "side": "front",
       "priority": 1,
       "period": "midterm",
-      "category": "Fig 3.4 Makinesi & Trace Reçetesi",
+      "category": "Fig 3.4 Hypothetical Machine & HW2 I/O",
       "type": "table",
       "table": {
         "head": [
           "Opcode",
           "Hex",
-          "İşlem (16-bit: 4b Op + 12b Addr)"
+          "Operation (16-bit: 4b Op + 12b Addr)"
         ],
         "rows": [
           [
@@ -6247,12 +6247,12 @@ window.COURSE_DATA.cse309 = {
           [
             "0011",
             "3xxx",
-            "HW2: Load AC from I/O dev xxx"
+            "HW2: Load AC from I/O device xxx"
           ],
           [
             "0111",
             "7xxx",
-            "HW2: Store AC to I/O dev xxx"
+            "HW2: Store AC to I/O device xxx"
           ]
         ]
       },
@@ -6273,9 +6273,9 @@ window.COURSE_DATA.cse309 = {
       "side": "front",
       "priority": 1,
       "period": "midterm",
-      "category": "Fetch-Execute Trace Adımları (Fig 3.5)",
+      "category": "Fetch-Execute Trace Recipe (Fig 3.5)",
       "type": "note",
-      "content": "**1. Fetch adımı (tek):** `IR <- M[PC]` (4 hex), `PC` yürütme sonrası `+1`.\n**2. Execute adımı (çift):** Opcode çöz, `AC` / `M[addr]` / I/O güncelle.\n**Fig 3.5:** `300:1940`, `301:5941`, `302:2941` (`940=0003, 941=0002`) $\\to$ `AC=0005`, `M[941]=0005`, `PC=303`.\n**HW2 Q3:** `300:3005`, `301:5940`, `302:7006` (dev5=3, M[940]=2) $\\to$ Step2 `AC=0003`, Step4 `AC=0005`, Step6 `dev6=0005`, `PC=303`.",
+      "content": "**1. Fetch step (odd):** `IR <- M[PC]` (4 hex digits), `PC` increments after execute.\n**2. Execute step (even):** Decode opcode; update `AC`, `M[addr]`, or I/O device.\n**Fig 3.5:** `300:1940`, `301:5941`, `302:2941` (`940=0003, 941=0002`) $\\to$ `AC=0005`, `M[941]=0005`, `PC=303`.\n**HW2 Q3:** `300:3005`, `301:5940`, `302:7006` (dev5=3, M[940]=2) $\\to$ Step2 `AC=0003`, Step4 `AC=0005`, Step6 `dev6=0005`, `PC=303`.",
       "source": [
         {
           "file": "Lecture #3.pptx",
@@ -6293,7 +6293,7 @@ window.COURSE_DATA.cse309 = {
       "side": "front",
       "priority": 1,
       "period": "midterm",
-      "category": "Hex/Binary Hızlı Tablo (Table 9.3)",
+      "category": "Hex/Binary Quick Table (Table 9.3)",
       "type": "table",
       "table": {
         "head": [
@@ -6360,9 +6360,9 @@ window.COURSE_DATA.cse309 = {
       "side": "front",
       "priority": 1,
       "period": "midterm",
-      "category": "Sayı Sistemleri & 2's Complement",
+      "category": "Number Systems & Twos Complement",
       "type": "formula",
-      "content": "**Dönüşüm:** Tam $\\to$ 2'ye böl (kalan tersten); Kesir $\\to$ 2 ile çarp (tam kısım sırayla). **Complements:** Diminished radix $r^n-1-N$; Radix $r^n-N$.\n**2's Comp** ($n$-bit): Aralık $[-2^{n-1},\\, 2^{n-1}-1]$ (8b: $-128..+127$), tek `0`.\n**Negate:** $\\sim x + 1$ (`+18=00010010` $\\to$ `-18=11101110`).\n**Sign Extension:** sol yeni bitleri işaret bitiyle doldur (`0` pozitif / `1` negatif).\n**Overflow Kuralı:** Yalnızca aynı işaretli iki sayı toplanıp zıt işaretli sonuç verirse!",
+      "content": "**Convert:** Integer $\\to$ repeated divide by 2 (read remainders bottom-up); Fraction $\\to$ repeated multiply by 2 (read integer parts top-down). **Complements:** Diminished radix $r^n-1-N$; Radix $r^n-N$.\n**Twos Comp** ($n$-bit): Range $[-2^{n-1},\\, 2^{n-1}-1]$ (8b: $-128..+127$), single `0`.\n**Negation:** $\\sim x + 1$ (`+18=00010010` $\\to$ `-18=11101110`).\n**Sign Extension:** Fill new leftmost bits with original sign bit (`0` pos / `1` neg).\n**Overflow Rule:** Occurs ONLY when adding two same-sign numbers yields opposite-sign result; opposite-sign addition never overflows!",
       "source": {
         "file": "Lecture #2.pptx",
         "location": "Slayt 23–36, 47–52"
@@ -6374,9 +6374,9 @@ window.COURSE_DATA.cse309 = {
       "side": "front",
       "priority": 1,
       "period": "midterm",
-      "category": "Çarpma (Booth) & Restoring Division",
+      "category": "Multiplication (Booth) & Restoring Division",
       "type": "note",
-      "content": "**Unsigned Mul:** Init $C=0, A=0$; $n$ adım: $Q_0=1 \\Rightarrow C,A\\leftarrow A+M$, mantıksal sağa kaydır `C,A,Q`.\n**Booth (Signed 2's Comp):** Init $A=0, Q_{-1}=0$; $n$ adım: `00`/`11` $\\to$ sadece shift; `10` $\\to A\\leftarrow A-M$, shift; `01` $\\to A\\leftarrow A+M$, shift (**aritmetik sağa kaydır** `A,Q,Q-1`). Ardışık 1/0 bloklarını atlar.\n**Restoring Div:** Sola kaydır `A,Q`; $A\\leftarrow A-M$; $A<0 \\Rightarrow Q_0=0, A\\leftarrow A+M$ (restore), değilse $Q_0=1$. İşaret: $\\text{sign}(R)=\\text{sign}(D)$, $\\text{sign}(Q)=\\text{sign}(D)\\cdot\\text{sign}(V)$.",
+      "content": "**Unsigned Mul:** Init $C=0, A=0$; $n$ cycles: if $Q_0=1$, $C,A\\leftarrow A+M$; logical right shift `C,A,Q`.\n**Booth (Signed Twos Comp):** Init $A=0, Q_{-1}=0$; $n$ cycles: `00`/`11` $\\to$ shift only; `10` $\\to A\\leftarrow A-M$, shift; `01` $\\to A\\leftarrow A+M$, shift (**arithmetic right shift** `A,Q,Q-1`). Skips runs of 1s/0s.\n**Restoring Div:** Shift left `A,Q`; $A\\leftarrow A-M$; if $A<0$, set $Q_0=0$ and $A\\leftarrow A+M$ (restore), else $Q_0=1$. Signs: $\\text{sign}(R)=\\text{sign}(D)$, $\\text{sign}(Q)=\\text{sign}(D)\\cdot\\text{sign}(V)$.",
       "source": {
         "file": "Lecture #2.pptx",
         "location": "Slayt 62–68, 71"
@@ -6388,15 +6388,15 @@ window.COURSE_DATA.cse309 = {
       "side": "front",
       "priority": 1,
       "period": "midterm",
-      "category": "Booth Mini Örnek: 7 × 3 (Fig 10.13)",
+      "category": "Booth Worked Example: 7 x 3 (Fig 10.13)",
       "type": "table",
       "table": {
         "head": [
-          "Adım",
+          "Step",
           "A",
           "Q",
           "Q-1",
-          "İşlem (M=0111, -M=1001)"
+          "Action (M=0111, -M=1001)"
         ],
         "rows": [
           [
@@ -6404,7 +6404,7 @@ window.COURSE_DATA.cse309 = {
             "0000",
             "0011",
             "0",
-            "Başlangıç"
+            "Initial state"
           ],
           [
             "1",
@@ -6418,7 +6418,7 @@ window.COURSE_DATA.cse309 = {
             "1110",
             "0100",
             "1",
-            "11 -> sadece ASR"
+            "11 -> ASR only"
           ],
           [
             "3",
@@ -6447,15 +6447,15 @@ window.COURSE_DATA.cse309 = {
       "side": "front",
       "priority": 1,
       "period": "midterm",
-      "category": "IEEE 754 Formatları (Table 10.3)",
+      "category": "IEEE 754 Format Parameters (Table 10.3)",
       "type": "table",
       "table": {
         "head": [
           "Format",
           "S+E+F",
           "Bias",
-          "Exp Aralığı",
-          "10 Tabanı"
+          "Exp Range",
+          "Base-10"
         ],
         "rows": [
           [
@@ -6492,12 +6492,12 @@ window.COURSE_DATA.cse309 = {
       "side": "front",
       "priority": 1,
       "period": "midterm",
-      "category": "IEEE 754 Özel Değerler & Aritmetik",
+      "category": "IEEE 754 Special Values & Arithmetic",
       "type": "formula",
-      "content": "$\\text{Bias}=2^{k-1}-1$. Normal: $(-1)^S(1.F)_2\\cdot 2^{E-\\text{Bias}}$ (gizli `1.`).\n`E=0,F=0` $\\to \\pm 0$ · `E=0,F!=0` $\\to$ **Subnormal** · `E=1..max-1` $\\to$ **Normal** · `E=all 1s,F=0` $\\to \\pm\\infty$ · `E=all 1s,F!=0` $\\to$ **NaN**.\n**İşlem (Table 10.6):** $X\\pm Y$: üs eşitle ($X_E\\le Y_E \\Rightarrow (X_S B^{X_E-Y_E}\\pm Y_S)B^{Y_E}$); $X\\times Y$: $X_S Y_S \\cdot B^{X_E+Y_E}$; $X/Y$: $(X_S/Y_S)B^{X_E-Y_E}$.",
+      "content": "$\\text{Bias}=2^{k-1}-1$. Normal: $(-1)^S(1.F)_2\\cdot 2^{E-\\text{Bias}}$ (implied `1.`).\n`E=0,F=0` $\\to \\pm 0$ · `E=0,F!=0` $\\to$ **Subnormal** · `E=1..max-1` $\\to$ **Normal** · `E=all 1s,F=0` $\\to \\pm\\infty$ · `E=all 1s,F!=0` $\\to$ **NaN**.\n**Ops (Table 10.6):** $X\\pm Y$: align exp ($X_E\\le Y_E \\Rightarrow (X_S B^{X_E-Y_E}\\pm Y_S)B^{Y_E}$); $X\\times Y$: $X_S Y_S \\cdot B^{X_E+Y_E}$; $X/Y$: $(X_S/Y_S)B^{X_E-Y_E}$.",
       "source": {
         "file": "Lecture #2.pptx",
-        "location": "Slayt 86, 89"
+        "location": "Slayt 84–89"
       },
       "isNew": false
     },
@@ -6508,7 +6508,7 @@ window.COURSE_DATA.cse309 = {
       "period": "midterm",
       "category": "Full Adder/Subtractor & Address Decoder",
       "type": "formula",
-      "content": "**Boolean Öncelik:** `NOT > AND > OR`. **Half Adder:** $S=X\\oplus Y$, $C=XY$.\n**Full Adder:** $S=(X\\oplus Y)\\oplus C_{\\text{in}}$, $C_{\\text{out}}=XY + C_{\\text{in}}(X\\oplus Y)$.\n**HW2 Subtractor** (Mode $M$): $B'_i=B_i\\oplus M$, $C_0=M$ ($M=0 \\Rightarrow A+B$, $M=1 \\Rightarrow A+\\overline{B}+1=A-B$).\n**Ripple-Carry:** gecikme LSB$\\to$MSB birikir $\\to$ **Carry Lookahead** paralel.\n**Decoder Örneği (Slayt 133):** 1 KB RAM = $4 \\times 256\\times 8$ yonga $\\to$ alt 8 bit yonga içi, üst 2 bit **2-to-4 decoder** (`0000-00FF`..`0300-03FF`). **MUX:** PC kaynak seçici.",
+      "content": "**Precedence:** `NOT > AND > OR`. **Half Adder:** $S=X\\oplus Y$, $C=XY$.\n**Full Adder:** $S=(X\\oplus Y)\\oplus C_{\\text{in}}$, $C_{\\text{out}}=XY + C_{\\text{in}}(X\\oplus Y)$.\n**HW2 Subtractor** (Mode $M$): $B'_i=B_i\\oplus M$, $C_0=M$ ($M=0 \\Rightarrow A+B$, $M=1 \\Rightarrow A+\\overline{B}+1=A-B$).\n**Ripple-Carry:** gate delay accumulates LSB$\\to$MSB $\\to$ **Carry Lookahead** computes carries in parallel.\n**Decoder Ex (Slide 133):** 1 KB RAM = $4 \\times 256\\times 8$ chips $\\to$ low 8 bits on-chip, high 2 bits $\\to$ **2-to-4 decoder** (`0000-00FF`..`0300-03FF`). **MUX:** routes PC sources (counter, IR, ALU).",
       "source": [
         {
           "file": "Lecture #2.pptx",
@@ -6603,7 +6603,7 @@ window.COURSE_DATA.cse309 = {
       "side": "front",
       "priority": 1,
       "period": "midterm",
-      "category": "Cache Adres Bit Bölünmesi (L4 & HW3)",
+      "category": "Cache Address Bit Split (L4 & HW3)",
       "type": "table",
       "table": {
         "head": [
@@ -6622,7 +6622,7 @@ window.COURSE_DATA.cse309 = {
           [
             "Associative",
             "$s$",
-            "— (yok)",
+            "-- (none)",
             "$w$"
           ],
           [
@@ -6650,9 +6650,9 @@ window.COURSE_DATA.cse309 = {
       "side": "front",
       "priority": 1,
       "period": "midterm",
-      "category": "Cache Hesap Reçetesi, HW3 Q4 & Ort. Erişim",
+      "category": "Cache Solve Order, HW3 Q4 & Avg Access",
       "type": "formula",
-      "content": "**Adım sırası:** (1) $\\text{Addr}=\\log_2(\\text{MM B})=s+w$; (2) $w=\\log_2(\\text{Line B})$; (3) $m=\\text{Cache B}/\\text{Line B}$; (4) $v=m/k=2^d$; (5) $\\text{Tag}=\\text{Addr}-d-w$.\n**HW3 Q4 Kontrol:** 32 MB ($25$b), 4 KB cache, 32 B line ($w=5$), 4-way $\\Rightarrow m=128, v=32=2^5 (d=5), \\text{Tag}=15$.\nToplam tag biti $= m \\times \\text{Tag bits}$; Cache veri $= k \\cdot 2^{d+w}$.\n**2-Seviye Ort. Erişim (Slayt 12):** $T_{\\text{avg}} = H T_1 + (1-H)(T_1+T_2) = T_1 + (1-H)T_2$. (Ör: $0.95(0.01)+0.05(0.11)=0.015\\;\\mu\\text{s}$.)\n**Locality:** Temporal (tekrar erişim) · Spatial (bitişik blok).",
+      "content": "**Order:** (1) $\\text{Addr}=\\log_2(\\text{MM B})=s+w$; (2) $w=\\log_2(\\text{Line B})$; (3) $m=\\text{Cache B}/\\text{Line B}$; (4) $v=m/k=2^d$; (5) $\\text{Tag}=\\text{Addr}-d-w$.\n**HW3 Q4 Check:** 32 MB ($25$b), 4 KB cache, 32 B line ($w=5$), 4-way $\\Rightarrow m=128, v=32=2^5 (d=5), \\text{Tag}=15$.\nTotal tag bits $= m \\times \\text{Tag bits}$; Cache size $= k \\cdot 2^{d+w}$.\n**2-Level Avg Access (Slide 12):** $T_{\\text{avg}} = H T_1 + (1-H)(T_1+T_2) = T_1 + (1-H)T_2$.\n**Locality:** **Temporal** (re-access soon) · **Spatial** (contiguous words in line).",
       "source": [
         {
           "file": "Lecture #4.pptx",
@@ -6736,9 +6736,9 @@ window.COURSE_DATA.cse309 = {
       "side": "front",
       "priority": 1,
       "period": "midterm",
-      "category": "Hamming M=8 Parite, Sendrom & Fig 5.10",
+      "category": "Hamming M=8 Parity, Syndrome & Fig 5.10",
       "type": "formula",
-      "content": "**Koşul:** $2^K - 1 \\ge M + K$. Check bitleri: `1, 2, 4, 8` ($2^j$).\n**12..1:** `D8(12) D7(11) D6(10) D5(9) C8(8) D4(7) D3(6) D2(5) C4(4) D1(3) C2(2) C1(1)`\n$C_1 = D_1\\oplus D_2\\oplus D_4\\oplus D_5\\oplus D_7$ (pos bit0=1)\n$C_2 = D_1\\oplus D_3\\oplus D_4\\oplus D_6\\oplus D_7$ (pos bit1=1)\n$C_4 = D_2\\oplus D_3\\oplus D_4\\oplus D_8$ (pos bit2=1)\n$C_8 = D_5\\oplus D_6\\oplus D_7\\oplus D_8$ (pos bit3=1)\n**Syndrome** $= C_{\\text{stored}}\\oplus C_{\\text{new}}$: `0000` $\\to$ hata yok · **Tek** `1` $\\to$ check bit hatası (veri sağlam) · **Çok** `1` $\\to$ hatalı veri **pozisyonu** (tersle!).\n**Fig 5.10:** `D=00111001` $\\to C=0111$; pos 6 (`D3`) bozulunca $C'=0001$, Syn=`0110`=6. **HW3 Q5:** `00010011` $\\to C=1111$.",
+      "content": "**Rule:** $2^K - 1 \\ge M + K$. Check pos ($2^j$): `1, 2, 4, 8`.\n**12..1:** `D8(12) D7(11) D6(10) D5(9) C8(8) D4(7) D3(6) D2(5) C4(4) D1(3) C2(2) C1(1)`\n$C_1 = D_1\\oplus D_2\\oplus D_4\\oplus D_5\\oplus D_7$ (pos bit0=1)\n$C_2 = D_1\\oplus D_3\\oplus D_4\\oplus D_6\\oplus D_7$ (pos bit1=1)\n$C_4 = D_2\\oplus D_3\\oplus D_4\\oplus D_8$ (pos bit2=1)\n$C_8 = D_5\\oplus D_6\\oplus D_7\\oplus D_8$ (pos bit3=1)\n**Syndrome** $= C_{\\text{stored}}\\oplus C_{\\text{new}}$: `0000` $\\to$ no error · **One** `1` $\\to$ check-bit error (no data fix) · **Multiple** `1`s $\\to$ binary value gives erroneous data **position** (invert it!).\n**Fig 5.10:** `D=00111001` $\\to C=0111$; flip pos 6 (`D3`) $\\Rightarrow C'=0001$, Syn=`0110`=6. **HW3 Q5:** `00010011` $\\to C=1111$.",
       "source": [
         {
           "file": "Lecture #4.pptx",
@@ -6756,9 +6756,9 @@ window.COURSE_DATA.cse309 = {
       "side": "front",
       "priority": 1,
       "period": "midterm",
-      "category": "Manyetik Disk & Harici Bus Hesapları",
+      "category": "Magnetic Disk & External Bus Formulas",
       "type": "formula",
-      "content": "**Disk:** $T_{\\text{rev}} = \\frac{60000}{\\text{RPM}}$ ms, $T_{\\text{rot,avg}} = \\frac{T_{\\text{rev}}}{2}$\n$T_{\\text{access}} = T_{\\text{seek}} + T_{\\text{rot}}$, $T_{\\text{xfer}} = \\frac{\\text{Bytes}}{\\text{Rate}}$\n$T_{\\text{total}} = T_{\\text{access}} + T_{\\text{xfer}}$ (**RPS miss:** $+1\\times T_{\\text{rev}}$ ekle!)\nRastgele sektör: her blok yeni seek+rot; ardışık: tek access.\n**Bus Oranı (HW2 Q4):** $R \\propto \\frac{W}{C} \\Rightarrow \\frac{R_1}{R_2} = \\frac{W_1 C_2}{W_2 C_1}$; (32b/3c vs 32b/5c $\\to 5/3=1.67$; 24b/3c vs 32b/5c $\\to 1.25$). Adres $= 2^{w_{\\text{addr}}}$.",
+      "content": "**Disk:** $T_{\\text{rev}} = \\frac{60000}{\\text{RPM}}$ ms, $T_{\\text{rot,avg}} = \\frac{T_{\\text{rev}}}{2}$\n$T_{\\text{access}} = T_{\\text{seek}} + T_{\\text{rot}}$, $T_{\\text{xfer}} = \\frac{\\text{Bytes}}{\\text{Rate}}$\n$T_{\\text{total}} = T_{\\text{access}} + T_{\\text{xfer}}$ (**RPS miss:** add $+1\\times T_{\\text{rev}}$!)\nRandom sectors: new seek+rot each block; sequential: one access.\n**Bus Rate (HW2 Q4):** $R \\propto \\frac{W}{C} \\Rightarrow \\frac{R_1}{R_2} = \\frac{W_1 C_2}{W_2 C_1}$; (32b/3c vs 32b/5c $\\to 5/3=1.67$; 24b/3c vs 32b/5c $\\to 1.25$). Max locations $= 2^{w_{\\text{addr}}}$.",
       "source": [
         {
           "file": "Lecture #4.pptx",
@@ -6780,9 +6780,9 @@ window.COURSE_DATA.cse309 = {
       "side": "front",
       "priority": 1,
       "period": "both",
-      "category": "Sanal Bellek Paging & Inverted PT",
+      "category": "Virtual Memory Paging & Inverted PT",
       "type": "formula",
-      "content": "**Offset:** $w = \\log_2(\\text{Page Size})$ bit (VA$\\to$PA değişmez!)\n$\\text{Page\\#} = \\text{VA bits} - w$, $\\text{Frame\\#} = \\text{PA bits} - w$\n**Çeviri:** `[Page# | Offset]` $\\xrightarrow{\\text{Page Table}}$ `[Frame# | Offset]`\n**Klasik PT girdi:** $2^{\\text{Page\\#}}$ (process başı).\n**Inverted PT (Fig 8.17):** $2^m$ girdi ($m$: Frame# biti; fiziksel frame başı 1 girdi, hash ile aranır).",
+      "content": "**Offset:** $w = \\log_2(\\text{Page Size})$ bits (unchanged VA$\\to$PA!)\n$\\text{Page\\#} = \\text{VA bits} - w$, $\\text{Frame\\#} = \\text{PA bits} - w$\n**Translate:** `[Page# | Offset]` $\\xrightarrow{\\text{Page Table}}$ `[Frame# | Offset]`\n**Conventional PT entries:** $2^{\\text{Page\\#}}$ (per process).\n**Inverted PT (Fig 8.17):** $2^m$ entries ($m$: Frame# bits; 1 entry per physical frame, hashed lookup + PID + chain).",
       "source": {
         "file": "Lecture #5.pptx",
         "location": "Slayt 85–86"
@@ -6794,13 +6794,13 @@ window.COURSE_DATA.cse309 = {
       "side": "front",
       "priority": 1,
       "period": "midterm",
-      "category": "2'nin Kuvvetleri & Birim Dönüşümleri",
+      "category": "Powers of 2 & Metric Conversions",
       "type": "table",
       "table": {
         "head": [
-          "Birim",
-          "Değer",
-          "Zaman / Frekans"
+          "Unit",
+          "Value",
+          "Time / Frequency"
         ],
         "rows": [
           [
@@ -6822,11 +6822,6 @@ window.COURSE_DATA.cse309 = {
             "4 / 8 / 16 / 32 / 64",
             "$2^2 / 2^3 / 2^4 / 2^5 / 2^6$",
             "$1\\text{ MHz} = 10^6\\text{ Hz}$"
-          ],
-          [
-            "128 / 256 / 512",
-            "$2^7 / 2^8 / 2^9$",
-            "$1\\text{ GHz} = 10^9\\text{ Hz}$"
           ]
         ]
       },
@@ -6847,85 +6842,23 @@ window.COURSE_DATA.cse309 = {
       "side": "front",
       "priority": 1,
       "period": "midterm",
-      "category": "Temel Mantık Kapıları (L2 S104–118)",
-      "type": "table",
-      "table": {
-        "head": [
-          "A",
-          "B",
-          "AND",
-          "OR",
-          "XOR",
-          "NAND",
-          "NOR"
-        ],
-        "rows": [
-          [
-            "0",
-            "0",
-            "0",
-            "0",
-            "0",
-            "1",
-            "1"
-          ],
-          [
-            "0",
-            "1",
-            "0",
-            "1",
-            "1",
-            "1",
-            "0"
-          ],
-          [
-            "1",
-            "0",
-            "0",
-            "1",
-            "1",
-            "1",
-            "0"
-          ],
-          [
-            "1",
-            "1",
-            "1",
-            "1",
-            "0",
-            "0",
-            "0"
-          ]
-        ]
-      },
+      "category": "K-Map, NAND Universal & 4-to-1 MUX (L2)",
+      "type": "note",
+      "content": "**K-Map:** Group adjacent $2^k$ (`1,2,4,8`) `1`s (edges wrap around); variables that change inside a group drop out. **NAND is universal:** Fig 11.11 maps 2-level SOP $\\equiv$ 2-level NAND-NAND.\n**4-to-1 MUX (Table 11.7):** `S1 S0 = 00->D0, 01->D1, 10->D2, 11->D3`; only 1 AND gate outputs data into OR gate.",
       "source": {
         "file": "Lecture #2.pptx",
-        "location": "Slayt 104–118"
+        "location": "Slayt 120–136"
       },
       "isNew": false
     },
     {
       "id": "cse309-cs-024",
-      "side": "front",
-      "priority": 1,
-      "period": "midterm",
-      "category": "K-Map, NAND Eşdeğeri & 4-to-1 MUX (L2)",
-      "type": "note",
-      "content": "**K-Map:** Komşu $2^k$ (`1,2,4,8`) `1`'leri grupla (kenarlar sarılır), her grupta değişen değişken elenir. **NAND evrenseldir:** Fig 11.11'de iki seviyeli SOP $\\equiv$ iki seviyeli NAND-NAND.\n**4-to-1 MUX (Table 11.7):** `S1 S0 = 00->D0, 01->D1, 10->D2, 11->D3`; tek aktif AND çıkışı OR'dan geçer.",
-      "source": {
-        "file": "Lecture #2.pptx",
-        "location": "Slayt 120–130"
-      },
-      "isNew": false
-    },
-    {
-      "id": "cse309-cs-025",
       "side": "back",
       "priority": 2,
       "period": "midterm",
       "category": "Arch vs. Org & Structure vs. Function",
       "type": "note",
-      "content": "**Computer Architecture (ISA):** **programmer-visible** attributes affecting logical execution (instruction set, data bit widths, I/O mechanisms, memory addressing).\n**Computer Organization:** **operational units & interconnections** transparent to programmer (control signals, peripheral interfaces, memory tech). **Örnek:** multiply komutu = Arch; dedicated unit vs repeated add = Org. **IBM S/360:** aynı ISA, farklı Org/fiyat.\n**Structure:** bileşenlerin bağlantısı · **Function (4):** **Data processing**, **Data storage**, **Data movement** (I/O vs data comm), **Control**.",
+      "content": "**Computer Architecture (ISA):** **programmer-visible** attributes with direct impact on logical program execution (instruction set, number of bits per data type, I/O mechanisms, memory addressing techniques).\n**Computer Organization:** **operational units & interconnections** transparent to the programmer (control signals, peripheral interfaces, memory technology). **Ex:** multiply instruction = Arch; multiplier unit vs. repeated add = Org.\n**Structure:** how components interrelate · **Function (4):** **Data processing**, **Data storage** (short/long-term), **Data movement** (I/O vs. data communications), **Control**.",
       "source": [
         {
           "file": "Lecture #1.pptx",
@@ -6939,13 +6872,13 @@ window.COURSE_DATA.cse309 = {
       "isNew": false
     },
     {
-      "id": "cse309-cs-026",
+      "id": "cse309-cs-025",
       "side": "back",
       "priority": 2,
       "period": "midterm",
-      "category": "CPU vs. Core, Moore & Speed Teknikleri",
+      "category": "CPU vs. Core, Moore & Speed Techniques",
       "type": "note",
-      "content": "**Core:** tek işleme birimi (ALU, CU, registers); **Processor (CPU):** 1+ core içeren fiziksel silikon yonga.\n**Moore's Law:** transistör yoğunluğu ~3 yılda 4× (DRAM kapasitesi 4×).\n**Microprocessor Speed:** **pipelining**, **branch prediction**, **data flow analysis**, **speculative execution**.\n**Performance Balance:** hızlı CPU ile yavaş main memory/I/O uyumsuzluğunu dengelemek.\n**Power/Heat sınırı** $\\to$ **Multicore** & **MIC** (>50 homojen core) vs **GPGPU** (paralel vektör/grafik + genel hesap).",
+      "content": "**Core:** individual processing unit on a silicon chip (ALU, control unit, registers; equivalent to a single CPU). **Processor:** physical piece of silicon containing one or more cores (**multicore processor**).\n**Moore's Law:** new chip generation every ~3 years with 4x transistors (4x DRAM capacity).\n**Microprocessor Speed:** **pipelining**, **branch prediction**, **data flow analysis**, **speculative execution**.\n**Performance Balance:** adjusting org/arch to compensate for mismatch between fast CPU and lagging main memory/I/O interface.\n**Power/Heat wall** $\\to$ **Multicore** & **MIC** (>50 homogeneous cores) vs. **GPGPU** (parallel vector/graphics + general compute).",
       "source": [
         {
           "file": "Lecture #1.pptx",
@@ -6959,13 +6892,13 @@ window.COURSE_DATA.cse309 = {
       "isNew": false
     },
     {
-      "id": "cse309-cs-027",
+      "id": "cse309-cs-026",
       "side": "back",
       "priority": 2,
       "period": "midterm",
       "category": "Embedded, Deeply Embedded & Cloud",
       "type": "note",
-      "content": "**Embedded OS (2 yol):** mevcut OS'i uyarlama (embedded Linux) veya sıfırdan gömülü OS. **Application processor** (karmaşık OS, ör. akıllı telefon) vs **Dedicated processor**.\n**Microprocessor** (CPU yongası) vs **Microcontroller** (CPU + RAM + ROM + I/O tek yongada).\n**Deeply Embedded:** MCU kullanır, ROM'a gömülür, sonradan programlanmaz, kullanıcı etkileşimi yoktur (tek amaçlı algıla-işle-eyle).\n**Cloud Computing (NIST):** isteğe bağlı paylaşımlı kaynak havuzu, hızlı tahsis, ölçek ekonomisi. **Cloud Networking:** sağlayıcı-abone arası yüksek güvenilirlikli ağ.",
+      "content": "**Embedded OS (2 approaches):** adapt existing OS (e.g., embedded Linux/Windows) or build dedicated embedded OS. **Application processor** (complex OS, e.g., smartphone) vs. **Dedicated processor**.\n**Deeply Embedded:** uses microcontroller, burned into ROM, not user-programmable, no user interaction, single-purpose sense-process-act.\n**Cloud Computing (NIST):** ubiquitous, on-demand network access to shared configurable pool, rapid provisioning, economies of scale.",
       "source": {
         "file": "Lecture #1.pptx",
         "location": "Slayt 55–65"
@@ -6973,7 +6906,7 @@ window.COURSE_DATA.cse309 = {
       "isNew": false
     },
     {
-      "id": "cse309-cs-028",
+      "id": "cse309-cs-027",
       "side": "back",
       "priority": 2,
       "period": "midterm",
@@ -6981,25 +6914,25 @@ window.COURSE_DATA.cse309 = {
       "type": "table",
       "table": {
         "head": [
-          "Seri",
-          "Donanım",
-          "Hedef / Örnek"
+          "Family",
+          "Hardware",
+          "Target / HW1 Examples"
         ],
         "rows": [
           [
             "Cortex-A/A50",
             "32/64b, >1GHz, MMU",
-            "Tam OS (Linux/Android), telefon, TV"
+            "Full OS (Linux/Android): smartphone, TV, console"
           ],
           [
             "Cortex-R",
             "200–800MHz, MPU (no MMU)",
-            "Real-time/safety: fren, uçak, ECG, blood gas, storage"
+            "Real-time/safety: car, aircraft, ECG, blood gas, switchboard, storage"
           ],
           [
             "Cortex-M",
             "MPU, Thumb-2 only",
-            "MCU/IoT, düşük güç/maliyet: sensör, klavye, key finder"
+            "MCU/IoT, ultra-low power/cost: sensor, keyboard, key finder"
           ]
         ]
       },
@@ -7016,16 +6949,30 @@ window.COURSE_DATA.cse309 = {
       "isNew": false
     },
     {
+      "id": "cse309-cs-028",
+      "side": "back",
+      "priority": 2,
+      "period": "midterm",
+      "category": "Benchmark Principles & SPEC CPU2017",
+      "type": "note",
+      "content": "**Desirable Benchmark (4):** (1) Written in high-level language (portable), (2) representative of a programming domain, (3) easily measurable, (4) wide distribution.\n**SPEC Terms:** **System Under Test (SUT)**, **Reference machine** (baseline times), **Base metric** (mandatory standard compiler flags) vs. **Peak metric** (per-benchmark compiler optimization + feedback-directed), **Speed metric** (single-task execution time) vs. **Rate metric** (multi-task throughput/capacity).",
+      "source": {
+        "file": "Lecture #1.pptx",
+        "location": "Slayt 91–100"
+      },
+      "isNew": false
+    },
+    {
       "id": "cse309-cs-029",
       "side": "back",
       "priority": 2,
       "period": "midterm",
-      "category": "Benchmark İlkeleri & SPEC CPU2017",
+      "category": "von Neumann, Interrupts & Multiple Int.",
       "type": "note",
-      "content": "**İyi Benchmark (4 özellik):** (1) High-level language (taşınabilir), (2) alan temsil edici, (3) kolay ölçülebilir, (4) yaygın dağıtım.\n**SPEC Terimleri:** **System Under Test (SUT)**, **Reference machine** (taban süre), **Base** (zorunlu standart derleyici) vs **Peak** (agresif optimizasyon), **Speed** (tek iş süresi) vs **Rate** (çoklu işlemci throughput). **CPU2017:** ek deneysel güç/enerji (Max W, Avg W, Energy kJ).",
+      "content": "**von Neumann (3 concepts):** (1) Data & instructions share one read-write memory, (2) addressable by location regardless of type, (3) sequential execution unless modified.\n**Interrupt Cycle:** after Execute, if interrupt pending, save context/PC and set PC $\\leftarrow$ **interrupt handler** start.\n**Multiple Interrupts:** (1) **Disable interrupts (Sequential):** simple, pending interrupts wait until handler finishes (risks starving fast comm link); (2) **Priority (Nested):** higher-priority interrupt **preempts** lower-priority handler immediately.",
       "source": {
-        "file": "Lecture #1.pptx",
-        "location": "Slayt 91–100"
+        "file": "Lecture #3.pptx",
+        "location": "Slayt 2–4, 13–20"
       },
       "isNew": false
     },
@@ -7034,12 +6981,12 @@ window.COURSE_DATA.cse309 = {
       "side": "back",
       "priority": 2,
       "period": "midterm",
-      "category": "von Neumann, Interrupts & Multiple Int.",
+      "category": "System Bus, QPI & PCIe Layers",
       "type": "note",
-      "content": "**von Neumann (3 ilke):** (1) Veri+komut tek R/W bellekte, (2) içerikten bağımsız konum adresleme, (3) sıralı yürütme.\n**Hardwired vs Software:** sabit kablo bağlantısı yerine kontrol sinyali kod dizisi (komut).\n**Interrupt Cycle:** Execute sonrası bekleyen kesme varsa PC/bağlam kaydedilir, PC $\\leftarrow$ **interrupt handler**.\n**Multiple Interrupts:** (1) **Disable interrupts (Sequential):** basit ama hızlı iletişim hattı bekler; (2) **Priority (Nested):** yüksek öncelik düşük öncelikli handler'ı keser (**preempt**).",
+      "content": "**Shared Bus:** **Data lines** (width $\\to$ transfer rate), **Address lines** (width $\\to$ max memory capacity), **Control lines** (R/W, timing, bus req/grant).\n**Intel QPI (4 layers):** **Physical**, **Link**, **Routing**, **Protocol**.\n**PCI Express (3 layers):** **Physical** · **Data Link Layer (DLL):** adds 16b seq# + 32b **LCRC** checked at every hop; **DLLP** (flow control, power mgmt, ACK/NAK retransmission of buffered TLP) · **Transaction Layer (TL):** **TLP** core (Header + up to **4096B** Data + optional end-to-end **ECRC**).",
       "source": {
         "file": "Lecture #3.pptx",
-        "location": "Slayt 2–4, 13–20"
+        "location": "Slayt 24–45"
       },
       "isNew": false
     },
@@ -7048,43 +6995,29 @@ window.COURSE_DATA.cse309 = {
       "side": "back",
       "priority": 2,
       "period": "midterm",
-      "category": "System Bus, QPI & PCIe Karşılaştırma",
-      "type": "note",
-      "content": "**Shared Bus:** **Data lines** (genişlik$\\to$hız), **Address lines** (genişlik$\\to$max bellek), **Control lines** (R/W, timing, req/grant). Darboğaz/contention $\\to$ **Point-to-Point**.\n**Intel QPI (4 katman):** **Physical**, **Link**, **Routing**, **Protocol**.\n**PCI Express (3 katman):** **Physical** · **Data Link Layer (DLL):** her hop'ta 16b seq# + 32b **LCRC** ekler; **DLLP** (flow control, power, ACK/NAK yeniden iletim) · **Transaction Layer (TL):** **TLP** çekirdeği (Header + max **4096B** Data + opsiyonel uçtan uca **ECRC**).",
-      "source": {
-        "file": "Lecture #3.pptx",
-        "location": "Slayt 24–45"
-      },
-      "isNew": false
-    },
-    {
-      "id": "cse309-cs-032",
-      "side": "back",
-      "priority": 2,
-      "period": "midterm",
-      "category": "Cache Mapping & Replacement (Klasik)",
+      "category": "Cache Mapping Comparison (Classic)",
       "type": "table",
       "table": {
         "head": [
           "Mapping",
-          "Artı (+)",
-          "Eksi (-)"
+          "Pros (+)",
+          "Cons (-)"
         ],
         "rows": [
           [
             "Direct",
-            "Basit, ucuz donanım",
-            "Sabit satır $\\to$ thrashing (Victim Cache azaltır)"
+            "Simple, inexpensive hardware",
+            "Fixed line -> conflict thrashing (Victim Cache helps)"
           ],
           [
             "Associative",
-            "Tam esneklik, çatışma yok",
-            "Tüm tag'ler paralel karşılaştırılır (pahalı)"
+            "Full placement flexibility, no conflict",
+            "Complex parallel tag comparators for all lines"
           ],
           [
             "k-way Set",
-            "Dengeli: set sabit, k yol",
-            "k paralel karşılaştırıcı + replacement gerekir"
+            "Compromise: fixed set, k choices",
+            "k parallel comparators + replacement logic"
           ]
         ]
       },
@@ -7101,13 +7034,13 @@ window.COURSE_DATA.cse309 = {
       "isNew": false
     },
     {
-      "id": "cse309-cs-033",
+      "id": "cse309-cs-032",
       "side": "back",
       "priority": 2,
       "period": "midterm",
       "category": "Replacement, Write Policy & Coherency",
       "type": "note",
-      "content": "**Replacement:** **LRU** (en uzun süre kullanılmayan), **FIFO** (ilk giren), **LFU** (en az erişilen), **Random**.\n**Write-Through:** her yazmada cache+MM güncellenir (MM hep geçerli, yüksek trafik). **Write-Back:** yalnız cache + **dirty bit**, eviction'da MM'e yaz (düşük trafik, I/O cache üzerinden). (Not: HW3 Q2 write-allocate/no-write-allocate sorar; L4 slaytlarında tanımı yok.)\n**Line size:** 8–64B ideal (çok büyük $\\to$ az blok, hit düşer). **L2** ($\\ge 2\\times$ L1); **Split L1** (I/D) vs **Unified L2/L3** (otomatik denge).\n**Cache Coherency (3):** (1) **Bus watching** (write-through snooping), (2) **Hardware transparency**, (3) **Non-cacheable memory**.",
+      "content": "**Replacement:** **LRU** (longest unreferenced, exploits locality), **FIFO** (oldest loaded), **LFU** (fewest hits), **Random**.\n**Write-Through:** writes to cache + main memory every time (memory always valid, high bus traffic). **Write-Back:** updates cache only + sets **dirty bit**, writes back only on eviction (low traffic, I/O must go through cache).\n**Line size:** 8–64B optimal (too large $\\to$ fewer blocks, lower hit rate). **L2** needs $\\ge 2\\times$ L1; **Split L1** (I/D, superscalar) vs. **Unified L2/L3** (auto load balance).\n**Cache Coherency (3):** (1) **Bus watching** (write-through snooping), (2) **Hardware transparency**, (3) **Non-cacheable shared memory**.",
       "source": [
         {
           "file": "Lecture #4.pptx",
@@ -7121,13 +7054,13 @@ window.COURSE_DATA.cse309 = {
       "isNew": false
     },
     {
-      "id": "cse309-cs-034",
+      "id": "cse309-cs-033",
       "side": "back",
       "priority": 2,
       "period": "midterm",
       "category": "Memory Hierarchy, SRAM/DRAM & ROM",
       "type": "note",
-      "content": "**Hierarchy (aşağı indikçe):** $\\downarrow$bit başı maliyet, $\\uparrow$kapasite, $\\uparrow$erişim süresi, $\\downarrow$CPU erişim sıklığı.\n**SRAM** (flip-flop, hızlı, refresh yok $\\to$ cache) vs **DRAM** (kapasitör, yoğun/ucuz, **refresh** gerekir $\\to$ main mem). **SDRAM** (clock sync); **DDR** (2b prefetch, saat yükselen+düşen kenar). **Interleaved:** paralel bankalar blok aktarımını hızlandırır.\n**ROM:** fabrikasyon · **PROM:** 1 kez elektrikle · **EPROM:** UV silme (~20dk) · **EEPROM:** bayt elektrikle · **Flash:** blok elektrikle.\n**Hata:** **Hard failure** (kalıcı: wear/defect) vs **Soft error** (geçici: alpha particles/power noise).",
+      "content": "**Down Hierarchy:** $\\downarrow$cost/bit, $\\uparrow$capacity, $\\uparrow$access time, $\\downarrow$CPU access frequency.\n**SRAM** (flip-flop, faster, costlier, no refresh $\\to$ cache) vs. **DRAM** (capacitor, denser, cheaper, needs periodic **refresh** $\\to$ main memory). **SDRAM** (clock-synchronized); **DDR** (2-bit prefetch buffer, transfers on both rising & falling clock edges).\n**ROM:** mask-programmed · **PROM:** electrical write-once · **EPROM:** UV-erase (~20 min) · **EEPROM:** byte-level electrical erase · **Flash:** block-level electrical erase.\n**Errors:** **Hard failure** (permanent physical wear/defect, stuck at 0/1) vs. **Soft error** (random nondestructive alpha particles / power noise).",
       "source": {
         "file": "Lecture #4.pptx",
         "location": "Slayt 8–10, 59–87"
@@ -7135,61 +7068,61 @@ window.COURSE_DATA.cse309 = {
       "isNew": false
     },
     {
-      "id": "cse309-cs-035",
+      "id": "cse309-cs-034",
       "side": "back",
       "priority": 2,
       "period": "midterm",
-      "category": "RAID 0–6 Tam Karşılaştırma Tablosu",
+      "category": "RAID 0–6 Complete Comparison Table",
       "type": "table",
       "table": {
         "head": [
           "Lvl",
-          "Erişim / Şerit",
-          "Yedek / Hata",
-          "Not / Ceza"
+          "Access / Strip",
+          "Redundancy / Fault",
+          "Notes / Penalty"
         ],
         "rows": [
           [
             "0",
             "Stripe only",
-            "Yok (0 hata)",
-            "Max hız/kapasite, riskli"
+            "None (0 faults)",
+            "Max speed/capacity, no protection"
           ],
           [
             "1",
             "Mirroring",
-            "2N disk (1/çift)",
-            "Yüksek okuma, %100 maliyet"
+            "2N disks (1/pair)",
+            "Fast reads, 100% disk overhead"
           ],
           [
             "2",
-            "Paralel, küçük",
+            "Parallel, small",
             "Hamming ECC",
-            "Çoklu parity diski, senkron"
+            "Multiple parity disks, sync spindles"
           ],
           [
             "3",
-            "Paralel, küçük",
+            "Parallel, small",
             "1 parity (N+1)",
-            "Yüksek xfer, zayıf txn"
+            "High xfer rate, poor small txn"
           ],
           [
             "4",
-            "Bağımsız, büyük",
+            "Indep., large",
             "1 parity (N+1)",
-            "Tek parity darboğazı (**2R+2W**)"
+            "Single parity bottleneck (**2R+2W**)"
           ],
           [
             "5",
-            "Bağımsız, büyük",
-            "Dağıtık RR (N+1)",
-            "1 disk hatası, RAID 4 darboğazı yok"
+            "Indep., large",
+            "Distributed RR (N+1)",
+            "1 disk fault, avoids RAID 4 bottleneck"
           ],
           [
             "6",
-            "Bağımsız, büyük",
-            "Çift P+Q (N+2)",
-            "**2 eşzamanlı arıza**, yüksek yazma cezası"
+            "Indep., large",
+            "Dual P+Q (N+2)",
+            "**2 simultaneous faults**, heavy write"
           ]
         ]
       },
@@ -7200,16 +7133,30 @@ window.COURSE_DATA.cse309 = {
       "isNew": false
     },
     {
+      "id": "cse309-cs-035",
+      "side": "back",
+      "priority": 2,
+      "period": "both",
+      "category": "I/O Module, Techniques & DMA / DCA",
+      "type": "note",
+      "content": "**5 I/O Module Functions:** **Control & timing**, **Processor communication**, **Device communication**, **Data buffering**, **Error detection**.\n**Programmed I/O:** CPU polls status and waits (busy-wait). **Interrupt-Driven I/O:** CPU runs other work while waiting, but still executes instructions per word transferred (both limited by CPU service speed).\n**DMA:** Moves entire block directly to/from main memory via **cycle stealing**; CPU involved only at start & end (**Intel 8237A:** Command, Status [TC D0–D3, req D4–D7], Mode). **DCA:** Directs high-speed network packets straight into CPU cache to avoid memory latency & cache misses.\n**Device ID (4):** Multiple interrupt lines, Software poll, **Daisy chain** (HW poll), **Bus arbitration** (vectored).\n**Memory-Mapped:** shared addr space, all memory ops work · **Isolated I/O:** separate addr space, special IN/OUT.",
+      "source": {
+        "file": "Lecture #5.pptx",
+        "location": "Slayt 7–39"
+      },
+      "isNew": false
+    },
+    {
       "id": "cse309-cs-036",
       "side": "back",
       "priority": 2,
       "period": "both",
-      "category": "I/O Modülü, Teknikler & DMA/DCA",
+      "category": "OS Types, Scheduling & Process States",
       "type": "note",
-      "content": "**I/O Module 5 İşlevi:** **Control & timing**, **Processor comm**, **Device comm**, **Data buffering**, **Error detection**.\n**Programmed I/O:** CPU polling ile bekler (boşta kalır). **Interrupt-Driven I/O:** beklerken başka iş yapar ama her word'ü CPU taşır (ikisinde de hız CPU servis hızıyla sınırlı).\n**DMA:** Blok transferini doğrudan belleğe yapar (**cycle stealing**); CPU yalnız başlangıç/bitişte devreye girer (**Intel 8237A:** Command, Status [TC/req], Mode). **DCA:** Yüksek hızlı ağ paketlerini MM yerine doğrudan cache'e yazar.\n**Device ID (4):** Multiple lines, Software poll, **Daisy chain** (HW poll), **Bus arbitration** (vectored).\n**Mem-Mapped:** ortak adres, özel komut yok · **Isolated I/O:** ayrı adres, özel IN/OUT.",
+      "content": "**OS Types:** Simple Batch (CPU idle >96% waiting on I/O), **Multiprogramming** (multiple jobs in memory $\\to$ high utilization), **Time-Sharing** (interactive user sessions).\n**Schedulers:** **Long-term** (admits jobs, controls **degree of multiprogramming**), **Medium-term** (part of **swapping**, swap-in decisions), **Short-term / Dispatcher** (frequent fine-grained choice of next Ready process).\n**5 Process States (Fig 8.7):** **New** $\\to$ **Ready** $\\leftrightarrow$ **Running** $\\to$ **Exit**; Running $\\to$ **Waiting** (I/O) $\\to$ Ready.",
       "source": {
         "file": "Lecture #5.pptx",
-        "location": "Slayt 7–39"
+        "location": "Slayt 59–78"
       },
       "isNew": false
     },
@@ -7218,23 +7165,9 @@ window.COURSE_DATA.cse309 = {
       "side": "back",
       "priority": 2,
       "period": "both",
-      "category": "OS Türleri, Scheduling & Process States",
-      "type": "note",
-      "content": "**OS Türleri:** Simple Batch (CPU >%96 I/O bekler), **Multiprogramming** (birden çok iş bellekte $\\to$ yüksek kullanım), **Time-Sharing** (etkileşimli).\n**Schedulers:** **Long-term** (iş kabul, degree of multiprogramming), **Medium-term** (swapping / swap-in), **Short-term / Dispatcher** (hazır süreçten sıradakini seçer).\n**5 Process States:** **New** $\\to$ **Ready** $\\leftrightarrow$ **Running** $\\to$ **Exit**; Running $\\to$ **Waiting** (I/O) $\\to$ Ready.",
-      "source": {
-        "file": "Lecture #5.pptx",
-        "location": "Slayt 59–78"
-      },
-      "isNew": false
-    },
-    {
-      "id": "cse309-cs-038",
-      "side": "back",
-      "priority": 2,
-      "period": "both",
       "category": "Swapping, Paging, Segmentation & TLB",
       "type": "note",
-      "content": "**Swapping:** hazır süreç yokken bekleyen süreci diske taşı. **Partitioning:** Fixed vs Dynamic (delikler/fragmentation; Logical+Base$\\to$Physical).\n**Demand Paging:** sayfa yalnız ihtiyaçta yüklenir; yoksa **page fault**. Aşırı sayfa değiştirme = **Thrashing**.\n**TLB:** son kullanılan page-table girdilerini tutan hızlı önbellek (2× bellek erişimini önler).\n**Paging** (saydam, sabit boyut, büyük VA) vs **Segmentation** (programcıya görünür, değişken boyut; **4 artı:** büyüyen yapılar, bağımsız derleme, paylaşım, koruma). **x86:** 16b segment selector + 32b offset (segmentation kapatılabilir); **ARM:** AP access control bits.",
+      "content": "**Swapping:** moves idle/waiting processes to disk when no process in memory is Ready. **Partitioning:** Fixed vs. Dynamic (leaves holes/fragmentation; Logical + Base $\\to$ Physical).\n**Demand Paging:** loads page only when referenced; missing page triggers **page fault**. Spending most time swapping pages instead of executing = **Thrashing**.\n**TLB (Translation Lookaside Buffer):** fast hardware cache of recent page-table entries avoiding 2x memory access per reference.\n**Paging** (invisible, fixed-size pages, larger virtual space) vs. **Segmentation** (programmer-visible, variable size; **4 pros:** growing data structures, independent recompile, sharing, protection). **x86:** 16b segment selector + 32b offset (segmentation disableable); **ARM:** AP access control bits.",
       "source": {
         "file": "Lecture #5.pptx",
         "location": "Slayt 79–103"
@@ -7242,13 +7175,13 @@ window.COURSE_DATA.cse309 = {
       "isNew": false
     },
     {
-      "id": "cse309-cs-039",
+      "id": "cse309-cs-038",
       "side": "back",
       "priority": 3,
       "period": "midterm",
-      "category": "Disk Yapısı, SSD vs. HDD & Optical/Tape",
+      "category": "Disk Structure, SSD vs. HDD & Optical/Tape",
       "type": "note",
-      "content": "**Disk:** Fixed-head (her track'te kafa) vs Movable-head (tek hareketli kol); Removable vs Non-removable.\n**SSD vs HDD:** Mekanik parça yok $\\to$ hızlı random I/O, düşük güç/ısı, darbeye dayanıklı. **Pratik sorun:** flash blok silme/yazma ve parçalanma nedeniyle zamanla performans düşebilir.\n**Optical:** CD-ROM (büyük dağıtım), CD-R (1 kez yaz), CD-RW (tekrar yaz). **Tape:** şerit üzerinde sıralı erişim (arşiv).",
+      "content": "**SSD vs. HDD:** No moving parts $\\to$ faster random I/O, lower power/heat, higher shock durability. **Practical issue:** SSD performance degrades over time as flash requires erasing entire blocks before rewriting pages (fragmentation/wear).\n**Optical:** CD-ROM (large read-only distribution), CD-R (write-once), CD-RW (rewritable).",
       "source": {
         "file": "Lecture #4.pptx",
         "location": "Slayt 102–103, 120–134"
@@ -7256,37 +7189,13 @@ window.COURSE_DATA.cse309 = {
       "isNew": false
     },
     {
-      "id": "cse309-cs-040",
-      "side": "back",
-      "priority": 3,
-      "period": "midterm",
-      "category": "Sequential Logic, Flip-Flops & HW Notu",
-      "type": "note",
-      "content": "**Combinational** (belleksiz: Gates, MUX, Decoder, ROM, Adder) vs **Sequential** (giriş+durum: **Flip-Flop** 1-bit bistable [SR/D/JK], Register, **Counter** mod $2^n$ artar).\n**Sadeleştirme:** **Karnaugh map** & **Quine-McCluskey**.\n**HW2/HW3 Kuralı:** Hazır adder/ALU/flip-flop yasak; yalnız temel kapılar + doğruluk tablosu.",
-      "source": [
-        {
-          "file": "Lecture #2.pptx",
-          "location": "Slayt 118–161"
-        },
-        {
-          "file": "Homework #2.pdf",
-          "location": "Sayfa 1"
-        },
-        {
-          "file": "Homework #3.pdf",
-          "location": "Sayfa 1"
-        }
-      ],
-      "isNew": false
-    },
-    {
-      "id": "cse309-cs-041",
+      "id": "cse309-cs-039",
       "side": "back",
       "priority": 3,
       "period": "both",
-      "category": "I/O Evrimi, Nesiller & MCQ Tuzakları",
+      "category": "I/O Evolution, Generations & MCQ Traps",
       "type": "note",
-      "content": "**I/O Evrimi (6):** CPU doğrudan $\\to$ Programmed $\\to$ Interrupt $\\to$ DMA $\\to$ I/O Channel (özel ISA) $\\to$ I/O Processor (yerel bellek).\n**Nesiller (Table 1.2):** 1 Vacuum tube (46–57) · 2 Transistor (57–64) · 3 SSI/MSI (65–71) · 4 LSI (72–77) · 5 VLSI (78–91) · 6 ULSI (91–). Temel IC çifti: **gates + memory cells**.\n**Dış I/O:** USB, FireWire, SCSI, Thunderbolt (10 Gbps/yön), InfiniBand, Ethernet, Wi-Fi.\n**MCQ Tuzakları:** Tek başına clock rate hızı vermez · Hızlarda AM yanlış (HM doğru) · Write-through da coherency ister · Tek `1` Hamming sendromu check bit hatasıdır.",
+      "content": "**I/O Evolution (6):** CPU direct $\\to$ Programmed $\\to$ Interrupt $\\to$ DMA $\\to$ I/O Channel (dedicated ISA) $\\to$ I/O Processor (local memory).\n**MCQ Traps:** Clock rate alone != speed · AM of rates is WRONG (use HM) · Write-through still needs coherency · Single-1 Hamming syndrome = check-bit error.",
       "source": [
         {
           "file": "Lecture #1.pptx",
@@ -7299,73 +7208,6 @@ window.COURSE_DATA.cse309 = {
         {
           "file": "Lecture #5.pptx",
           "location": "Slayt 39–48"
-        }
-      ],
-      "isNew": false
-    },
-    {
-      "id": "cse309-cs-042",
-      "side": "back",
-      "priority": 3,
-      "period": "both",
-      "category": "Klasik Soru Anahtar Kelime & Formül Seçici",
-      "type": "table",
-      "table": {
-        "head": [
-          "Soru İpucu",
-          "Doğru Araç / Anahtar Terim"
-        ],
-        "rows": [
-          [
-            "Visible vs transparent?",
-            "Architecture (ISA) vs Organization"
-          ],
-          [
-            "Speedup / %x hızlanma",
-            "Amdahl: 1 / ((1-f) + f/N) & CPI_new"
-          ],
-          [
-            "MIPS/MFLOPS ortalaması",
-            "Harmonic Mean (HM); Normalized -> GM"
-          ],
-          [
-            "40b hex (08A..08C)",
-            "IAS: 2×(2 hex opcode + 3 hex addr)"
-          ],
-          [
-            "16b trace (300..302)",
-            "Fig 3.4/3.5 + HW2 0011/0111 I/O"
-          ],
-          [
-            "Tag/Set/Word sorusu",
-            "Addr -> Word -> Lines -> Sets -> Tag"
-          ],
-          [
-            "8-bit hata düzeltme",
-            "Hamming M=8, K=4 -> C1,C2,C4,C8 & Syn"
-          ],
-          [
-            "Disk süre + kanal meşgul",
-            "T_seek + T_rev/2 + T_xfer (+T_rev RPS)"
-          ],
-          [
-            "VA->PA & büyük tablo",
-            "Offset sabit; TLB; Inverted PT = 2^m"
-          ]
-        ]
-      },
-      "source": [
-        {
-          "file": "Lecture #1.pptx",
-          "location": "Slayt 10, 80, 88"
-        },
-        {
-          "file": "Lecture #4.pptx",
-          "location": "Slayt 42, 75, 106"
-        },
-        {
-          "file": "Lecture #5.pptx",
-          "location": "Slayt 85–87"
         }
       ],
       "isNew": false

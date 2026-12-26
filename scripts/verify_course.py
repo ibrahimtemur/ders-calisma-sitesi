@@ -346,7 +346,9 @@ def verify_course(course_code: str, check_clean: bool = False) -> int:
 
     for sm in data.get("summaries", []):
         check_id(sm.get("id"), "summary")
-        if course_code in {"cse305", "cse414"}:
+        if course_code == "cse309" and sm.get("period") not in {"midterm", "final", "both"}:
+            errors.append(f"{sm.get('id')}: geçersiz/eksik period ({sm.get('period')})")
+        if course_code in {"cse305", "cse414", "cse309"}:
             if not sm.get("topics"):
                 errors.append(f"{sm.get('id')}: topics boş")
             if not sm.get("definitions"):
@@ -358,11 +360,13 @@ def verify_course(course_code: str, check_clean: bool = False) -> int:
         for grp in ("topics", "definitions", "formulas", "highlights"):
             for i, item in enumerate(sm.get(grp, [])):
                 check_source(item.get("source"), f"{sm['id']}.{grp}[{i}]")
+                if course_code == "cse309" and item.get("period") not in {"midterm", "final", "both"}:
+                    errors.append(f"{sm['id']}.{grp}[{i}]: geçersiz/eksik period ({item.get('period')})")
         for i, d in enumerate(sm.get("definitions", [])):
-            if course_code == "cse414":
+            if course_code in {"cse414", "cse309"}:
                 check_en_field(d.get("termEn", ""), f"{sm['id']}.definitions[{i}].termEn")
             check_tr_field(d.get("textTr"), f"{sm['id']}.definitions[{i}].textTr")
-            if course_code in {"cse305", "cse414"} and not TR_CHARS.search(d.get("textTr", "")):
+            if course_code in {"cse305", "cse414", "cse309"} and not TR_CHARS.search(d.get("textTr", "")):
                 warnings.append(f"{sm['id']}.definitions[{i}].textTr Türkçe karakter içermiyor")
         for i, h in enumerate(sm.get("highlights", [])):
             check_tr_field(h.get("textTr"), f"{sm['id']}.highlights[{i}].textTr")
@@ -394,6 +398,8 @@ def verify_course(course_code: str, check_clean: bool = False) -> int:
 
     for ex in data.get("exercises", []):
         check_id(ex.get("id"), "exercise")
+        if course_code == "cse309" and ex.get("period") not in {"midterm", "final", "both"}:
+            errors.append(f"{ex.get('id')}: geçersiz/eksik period ({ex.get('period')})")
         check_source(ex.get("source"), ex.get("id", "exercise"))
         check_en_field(ex.get("question", ""), f"{ex['id']}.question")
         stem_key = re.sub(r"\s+", " ", ex.get("question", "").strip().lower())
@@ -426,10 +432,10 @@ def verify_course(course_code: str, check_clean: bool = False) -> int:
             check_en_field(str(ex.get("correctAnswer", "")), f"{ex['id']}.correctAnswer")
 
     exams = data.get("exams", [])
-    if course_code in {"cse317", "cse305", "cse414"}:
+    if course_code in {"cse317", "cse305", "cse414", "cse309"}:
         if len(exams) != 5:
             errors.append(f"{course_code.upper()} tam olarak 5 deneme olmalı, bulunan: {len(exams)}")
-    if course_code in {"cse305", "cse414"}:
+    if course_code in {"cse305", "cse414", "cse309"}:
         exp_nums = [1, 2, 3, 4, 5]
         exp_ids = [f"{course_code}-e{i}" for i in exp_nums]
         if [e.get("number") for e in exams] != exp_nums:
@@ -438,6 +444,7 @@ def verify_course(course_code: str, check_clean: bool = False) -> int:
             errors.append(f"{course_code.upper()} exams id dizisi {exp_ids} olmalı")
     total_parts = 0
     total_rubric_items = 0
+    cse309_exam_stats = []
     for exam in exams:
         check_id(exam.get("id"), "exam")
         qs = exam.get("questions", [])
@@ -457,10 +464,35 @@ def verify_course(course_code: str, check_clean: bool = False) -> int:
             q_sum = sum(q.get("points", 0) for q in qs)
             if q_sum != 100:
                 errors.append(f"{exam['id']}: soru puanları toplamı ({q_sum}) != 100")
+        elif course_code == "cse309":
+            if len(qs) != 15:
+                errors.append(f"{exam['id']}: 15 soru olmalı, bulunan: {len(qs)}")
+            if exam.get("totalPoints") != 100:
+                errors.append(f"{exam['id']}: totalPoints 100 olmalı")
+            q_sum = sum(q.get("points", 0) for q in qs)
+            if q_sum != 100:
+                errors.append(f"{exam['id']}: soru puanları toplamı ({q_sum}) != 100")
+            q_types = collections.Counter(q.get("type") for q in qs)
+            if q_types.get("mcq", 0) != 8 or q_types.get("classic", 0) != 4 or q_types.get("problem", 0) != 3:
+                errors.append(f"{exam['id']}: dağılım 8 mcq + 4 classic + 3 problem olmalı, bulunan: {dict(q_types)}")
+            hw_cnt = sum(1 for q in qs if q.get("homeworkDerived"))
+            if hw_cnt < 3:
+                errors.append(f"{exam['id']}: en az 3 homeworkDerived soru olmalı, bulunan: {hw_cnt}")
+            cse309_exam_stats.append((exam["id"], dict(q_types), hw_cnt))
         this_exam_counts = collections.defaultdict(collections.Counter)
         for q in qs:
             check_id(q.get("id"), exam["id"])
             check_source(q.get("source"), q["id"])
+            if course_code == "cse309":
+                if q.get("period") not in {"midterm", "final", "both"}:
+                    errors.append(f"{q['id']}: geçersiz/eksik period ({q.get('period')})")
+                if q.get("homeworkDerived"):
+                    srcs = q["source"] if isinstance(q["source"], list) else [q["source"]]
+                    s_files = [s.get("file", "") for s in srcs]
+                    if not any("Homework" in sf and sf.lower().endswith(".pdf") for sf in s_files):
+                        errors.append(f"{q['id']}: homeworkDerived soruda Homework PDF kaynağı eksik")
+                    if not any("Lecture" in sf and sf.lower().endswith(".pptx") for sf in s_files):
+                        errors.append(f"{q['id']}: homeworkDerived soruda Lecture PPTX kaynağı eksik")
             if q.get("type") == "mcq":
                 opts = q.get("options", [])
                 corr = q.get("correctIndex")
@@ -479,9 +511,9 @@ def verify_course(course_code: str, check_clean: bool = False) -> int:
                                 errors.append(f"{q['id']}: doğru şık ({oi}) için optionExplanationsTr null/boş olmalı")
                         elif not (isinstance(oe, str) and len(oe.strip()) >= 5):
                             errors.append(f"{q['id']}: yanlış şık açıklaması eksik (index {oi})")
-                        elif course_code == "cse414" and (len(oe.strip()) < 12 or not TR_CHARS.search(oe)):
+                        elif course_code in {"cse414", "cse309"} and (len(oe.strip()) < 12 or not TR_CHARS.search(oe)):
                             errors.append(f"{q['id']}: yanlış şık açıklaması çok kısa veya Türkçe karakter eksik (index {oi})")
-                if course_code == "cse414":
+                if course_code in {"cse414", "cse309"}:
                     if q.get("points") != 4:
                         errors.append(f"{q['id']}: points 4 olmalı, bulunan: {q.get('points')}")
                     if len(opts) != 4:
@@ -561,14 +593,100 @@ def verify_course(course_code: str, check_clean: bool = False) -> int:
             elif course_code == "cse414":
                 if q.get("type") != "mcq":
                     errors.append(f"{q['id']}: type 'mcq' olmalı")
-        if course_code == "cse414" and this_exam_counts:
+            elif course_code == "cse309":
+                if q.get("type") in {"classic", "problem"}:
+                    q_txt = q.get("question", "")
+                    check_en_field(q_txt, f"{q['id']}.question")
+                    check_tr_field(q.get("explanationTr"), f"{q['id']}.explanationTr")
+                    if not TR_CHARS.search(q.get("explanationTr", "")):
+                        errors.append(f"{q['id']}.explanationTr Türkçe karakter içermiyor")
+                    if q.get("type") == "classic":
+                        if q.get("scenario"):
+                            check_en_field(q.get("scenario", ""), f"{q['id']}.scenario")
+                        check_en_field(q.get("modelAnswerEn", ""), f"{q['id']}.modelAnswerEn")
+                        skey = re.sub(r"\s+", " ", (q.get("scenario", "") + " " + q_txt).strip().lower())
+                    else:
+                        check_en_field(q.get("finalAnswer", ""), f"{q['id']}.finalAnswer")
+                        steps = q.get("solutionStepsTr", [])
+                        if not isinstance(steps, list) or len(steps) == 0:
+                            errors.append(f"{q['id']}: solutionStepsTr boş")
+                        skey = re.sub(r"\s+", " ", q_txt.strip().lower())
+                    if skey in seen_stems:
+                        errors.append(f"Tekrar sınav sorusu: {q['id']}")
+                    seen_stems.add(skey)
+                    all_question_tokens.append((q["id"], set(re.findall(r"[a-z0-9]+", skey))))
+                    rubric = q.get("rubric", [])
+                    if len(rubric) < 2:
+                        errors.append(f"{q['id']}: en az 2 rubrik maddesi olmalı")
+                    r_sum = sum(r.get("points", 0) for r in rubric)
+                    if r_sum != q.get("points"):
+                        errors.append(f"{q['id']}: rubrik toplamı ({r_sum}) != soru puanı ({q.get('points')})")
+                    for r in rubric:
+                        total_rubric_items += 1
+                        check_id(r.get("id"), f"{q['id']}.rubric")
+                        if not isinstance(r.get("points"), int) or r.get("points") <= 0:
+                            errors.append(f"{q['id']} rubrik {r.get('id')}: geçersiz puan")
+                        check_tr_field(r.get("textTr"), f"{q['id']} rubrik {r.get('id')}.textTr")
+                        terms = r.get("termsEn", [])
+                        if not isinstance(terms, list) or len(terms) == 0:
+                            errors.append(f"{q['id']} rubrik {r.get('id')}: termsEn boş")
+                        else:
+                            for ti, term in enumerate(terms):
+                                check_en_field(term, f"{q['id']} rubrik {r.get('id')}.termsEn[{ti}]")
+                        check_source(r.get("source"), f"{q['id']} rubrik {r.get('id')}")
+                elif q.get("type") != "mcq":
+                    errors.append(f"{q['id']}: bilinmeyen soru tipi ({q.get('type')})")
+        if course_code in {"cse414", "cse309"} and this_exam_counts:
             p_str = check_mcq_balance(this_exam_counts, f"{exam['id']} MCQ")
             per_exam_mcq_summary.append(f"{exam['id']}: [{p_str}]")
             cnt4 = this_exam_counts.get(4, {})
-            if len(qs) == 25 and any(cnt4.get(i, 0) not in {6, 7} for i in range(4)):
+            if course_code == "cse414" and len(qs) == 25 and any(cnt4.get(i, 0) not in {6, 7} for i in range(4)):
                 errors.append(f"{exam['id']}: 25 soruluk MCQ denemede her şık 6 veya 7 olmalı, bulunan: {dict(cnt4)}")
+            if course_code == "cse309" and sum(cnt4.values()) == 8 and any(cnt4.get(i, 0) not in {1, 2, 3} for i in range(4)):
+                errors.append(f"{exam['id']}: 8 MCQ soruluk denemede her şık 1..3 aralığında olmalı, bulunan: {dict(cnt4)}")
 
-    if course_code == "cse414":
+    # CSE309 CheatSheet verification
+    cs_front_cnt = 0
+    cs_back_cnt = 0
+    cs_back_prios = collections.Counter()
+    if course_code == "cse309":
+        cs_items = data.get("cheatSheet", [])
+        if not cs_items:
+            errors.append("CSE309 cheatSheet boş olamaz")
+        for cs in cs_items:
+            check_id(cs.get("id"), "cheatSheet")
+            check_source(cs.get("source"), cs.get("id", "cheatSheet"))
+            if cs.get("period") not in {"midterm", "final", "both"}:
+                errors.append(f"{cs.get('id')}: geçersiz/eksik period ({cs.get('period')})")
+            side = cs.get("side")
+            prio = cs.get("priority")
+            ctype = cs.get("type")
+            if side == "front":
+                cs_front_cnt += 1
+                if prio != 1:
+                    errors.append(f"{cs.get('id')}: front yüzünde yalnızca priority 1 olmalı (bulunan: {prio})")
+            elif side == "back":
+                cs_back_cnt += 1
+                cs_back_prios[prio] += 1
+                if prio not in {2, 3}:
+                    errors.append(f"{cs.get('id')}: back yüzünde yalnızca priority 2 veya 3 olmalı (bulunan: {prio})")
+            else:
+                errors.append(f"{cs.get('id')}: geçersiz side ({side})")
+            if ctype == "table":
+                tbl = cs.get("table") or {}
+                if not tbl.get("head") or not tbl.get("rows"):
+                    errors.append(f"{cs.get('id')}: table head/rows boş")
+            elif ctype in {"formula", "note"}:
+                if not cs.get("content") or not str(cs.get("content")).strip():
+                    errors.append(f"{cs.get('id')}: content boş")
+            else:
+                errors.append(f"{cs.get('id')}: geçersiz type ({ctype})")
+        if cs_front_cnt == 0 or cs_back_cnt == 0:
+            errors.append(f"CSE309 cheatSheet ön ve arka yüz dolu olmalı (front={cs_front_cnt}, back={cs_back_cnt})")
+        if cs_back_prios.get(2, 0) == 0 or cs_back_prios.get(3, 0) == 0:
+            warnings.append(f"CSE309 cheatSheet arka yüzde P2 ve P3 dengesi eksik: {dict(cs_back_prios)}")
+
+    if course_code in {"cse414", "cse309"}:
         for i in range(len(all_question_tokens)):
             id1, t1 = all_question_tokens[i]
             if not t1:
@@ -607,6 +725,11 @@ def verify_course(course_code: str, check_clean: bool = False) -> int:
         print(f"Deneme sınavları   : {len(exams)} (toplam {sum(len(e.get('questions', [])) for e in exams)} senaryo sorusu, {total_rubric_items} rubrik maddesi)")
     elif course_code == "cse414":
         print(f"Deneme sınavları   : {len(exams)} (toplam {sum(len(e.get('questions', [])) for e in exams)} çoktan seçmeli soru)")
+    elif course_code == "cse309":
+        print(f"Deneme sınavları   : {len(exams)} (toplam {sum(len(e.get('questions', [])) for e in exams)} soru = 5×[8 MCQ + 4 classic + 3 problem], {total_rubric_items} rubrik maddesi)")
+        for eid, qt, hwc in cse309_exam_stats:
+            print(f"  - {eid}: mcq={qt.get('mcq',0)}, classic={qt.get('classic',0)}, problem={qt.get('problem',0)}, hwDerived={hwc}")
+        print(f"A4 Kopya Kağıdı    : front={cs_front_cnt} (P1), back={cs_back_cnt} (P2={cs_back_prios.get(2,0)}, P3={cs_back_prios.get(3,0)})")
     else:
         print(f"Deneme sınavları   : {len(exams)} (toplam {sum(len(e.get('questions', [])) for e in exams)} ana soru, {total_parts} alt şık)")
     if ex_dist_str:

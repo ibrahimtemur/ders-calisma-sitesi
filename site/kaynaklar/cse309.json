@@ -1,0 +1,93 @@
+{
+  "course": "cse309",
+  "courseFolder": "CSE309_Computer_Architecture",
+  "updatedAt": "2026-12-26T22:29:29+03:00",
+  "fileCount": 9,
+  "includedCount": 8,
+  "contextCount": 1,
+  "excludedCount": 0,
+  "files": [
+    {
+      "path": "Homeworks/Homework #1.pdf",
+      "fileName": "Homework #1.pdf",
+      "sha256": "7477a08abe521134ba0a79856379d0cc55c8c0e9614a86322d2719ff4c20eb5d",
+      "sizeBytes": 245611,
+      "status": "included",
+      "summarized": true,
+      "pages": 2
+    },
+    {
+      "path": "Homeworks/Homework #2.pdf",
+      "fileName": "Homework #2.pdf",
+      "sha256": "1a3621d2a308ef8a547c8efd68577528103d0f382d81b3c40fa3b13958758c41",
+      "sizeBytes": 4322204,
+      "status": "included",
+      "summarized": true,
+      "pages": 2
+    },
+    {
+      "path": "Homeworks/Homework #3.pdf",
+      "fileName": "Homework #3.pdf",
+      "sha256": "d74e0e288c9ebf3b074c0010225e61666068d4e8bc1d319f92298fb5707b6b56",
+      "sizeBytes": 4298717,
+      "status": "included",
+      "summarized": true,
+      "pages": 1
+    },
+    {
+      "path": "Presentations/Lecture #1.pptx",
+      "fileName": "Lecture #1.pptx",
+      "sha256": "188fa654ce2106251962aa6b81575a4970446c9b0e1a2826d0f2cb3ec84c4760",
+      "sizeBytes": 24970933,
+      "status": "included",
+      "summarized": true,
+      "slides": 136
+    },
+    {
+      "path": "Presentations/Lecture #2.pptx",
+      "fileName": "Lecture #2.pptx",
+      "sha256": "70277e345673919502918d14839fe81e346468a5094f59a3e4fa14c92062a46d",
+      "sizeBytes": 27673575,
+      "status": "included",
+      "summarized": true,
+      "slides": 168
+    },
+    {
+      "path": "Presentations/Lecture #3.pptx",
+      "fileName": "Lecture #3.pptx",
+      "sha256": "bb04bae59bc944ea122a3dade1723e57a29fc9153a17e4ff8ed829a58db9b0d7",
+      "sizeBytes": 10723222,
+      "status": "included",
+      "summarized": true,
+      "slides": 48
+    },
+    {
+      "path": "Presentations/Lecture #4.pptx",
+      "fileName": "Lecture #4.pptx",
+      "sha256": "4ad760f9c5466027ebd1f0e8e12962e69b1742ac6ff0ebbcc37d23c84c98d927",
+      "sizeBytes": 24888522,
+      "status": "included",
+      "summarized": true,
+      "slides": 137
+    },
+    {
+      "path": "Presentations/Lecture #5.pptx",
+      "fileName": "Lecture #5.pptx",
+      "sha256": "76163b9ffbc2a93e76586bb49f28dd758b5b96f15fc717e6a857d052b8eac1ec",
+      "sizeBytes": 22164712,
+      "status": "included",
+      "summarized": true,
+      "slides": 106
+    },
+    {
+      "path": "Presentations/Organizational Issues.pptx",
+      "fileName": "Organizational Issues.pptx",
+      "sha256": "7eaae70a26525db82e169ef120c46490876d22f821003cb31f9f995b21e9076b",
+      "sizeBytes": 971429,
+      "status": "context",
+      "summarized": false,
+      "slides": 16,
+      "notes": "Bağlam dosyası (Syllabus / Organizational Issues); özet ve soru üretilmez."
+    }
+  ]
+}

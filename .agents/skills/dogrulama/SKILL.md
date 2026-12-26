@@ -23,21 +23,23 @@ Bir dersin `site/data/<ders>.js` içeriğinin kaynaklara sadakatini, cevap anaht
 2. **Bağımsız Yeniden Çözüm (Cevap Anahtarı Sınaması):**
    - Mevcut cevap anahtarına bakmadan her soruyu **baştan çöz** ve kendi çözümünü kayıtlı cevap anahtarıyla karşılaştır:
      - **Çoktan Seçmeli (`sinav-test`, `sinav-mimari` test, alıştırma):** Tek doğru şık olduğunu, doğru şıkkın işaretlenenle eşleştiğini ve her yanlış şıkkın Türkçe açıklamasının tutarlı olduğunu doğrula.
-     - **Sayısal / Mühendislik Hesapları (`CSE317`, `CSE321`, `CSE309` problemler):** Her hesabı **Python ile bağımsız olarak tekrar çalıştır**; ara adımlar, birimler, yuvarlama ve son değer birebir tutmalı.
+     - **Sayısal / Mühendislik Hesapları (`CSE317`, `CSE321`, `CSE309` problemler):** Her hesabı **Python ile bağımsız olarak tekrar çalıştır** (`Fraction` veya yüksek hassasiyetli `Decimal`); yalnızca nihai cevap (`answer`) değil, `solutionTr` içindeki **ara adım değerleri ve ara yuvarlama/kesme tutarlılığı** da birebir doğrulanmalı (yuvarlanmış ara değerlerden çıkarma/bölme yapıldığında oluşabilecek farkları önlemek için tam değerler açıkça gösterilmelidir).
      - **Klasik / Senaryo (`CSE305`, `CSE309` klasik):** Örnek cevabın ve rubrik maddelerinin ders kaynaklarıyla çelişmediğini ve rubrik puan toplamının doğru olduğunu doğrula.
 3. **Yapısal ve Kural Denetimi:**
-   - **Dosya İstisnaları (Hata Sayılmayacaklar):**
-     - Not listeleri (ör. `CSE317_MT+HW1_Grades.pdf`) site içeriğinden **hariç tutulur**; içerikte geçmesi hata, özetsiz olması ise **normaldir**.
+   - **Dosya İstisnaları ve İsim Sızıntısı Taraması (Hata Sayılmayacaklar):**
+     - Not listeleri (ör. `CSE317_MT+HW1_Grades.pdf`) ve **sınav salon/oturma listeleri** site içeriğinden **hariç tutulur** (`excluded`); içerikte geçmesi veya bu dosyalardaki öğrenci adlarının içerikte sızması kritik **hata**dır (`scripts/verify_course.py` ile `0` sızıntı doğrulanır).
      - `Syllabus` ve `Organizational Issues` dosyaları yalnızca bağlam içindir; özet veya soru üretilmemesi **hata değildir**.
      - Mükerrer dosyalar (`CSE321`: `EngineeringEconomy_SALİHCAN_AYDOĞDU.pdf`, ana kaynak `EngineeringEconomy.pptx`) tekrar özetlenmemesi **hata değildir**.
-   - **Sınav formatı:**
+   - **Sınav formatı ve sıralaması:**
+     - `exams` dizisi `site/data/<ders>.js` içinde **`1..5` artan sırada** yazılır (`node scripts/validate_data.js` ile denetlenir).
      - `CSE414` / `CSE321`: 5 deneme × 25 test sorusu
      - `CSE317`: 5 deneme × 5 ana soru × (`a`, `b`, `c`)
      - `CSE309`: 5 deneme × 15 soru (8 test + 4 klasik + 3 problem) + her denemede en az 3 `Homeworks/` türevi soru + çift yüz (ön + arka = 2 sayfa) A4 kopya kağıdı + `period` etiketi
      - `CSE305`: 5 deneme × 5 senaryo klasik soru
    - **Tekrarsızlık ve Kimlik:** Tüm `id` değerleri benzersiz; denemeler arasında tekrar soru yok.
    - **Dil Politikası:** Sorular İngilizce; özetler ve açıklamalar Türkçe (teknik terimler İngilizce).
-   - **Çevrimdışı Çalışma:** `site/data/<ders>.js` geçerli JavaScript sözdizimine sahip (Node.js veya Python ile parse/syntax kontrolü), harici `fetch`/CDN bağımlılığı yok.
+   - **Çevrimdışı Çalışma ve KaTeX Kontrolü:** `site/data/<ders>.js` geçerli JavaScript sözdizimine sahip, harici `fetch`/CDN bağımlılığı yok; tüm KaTeX ifadeleri yerel `site/vendor/katex/katex.min.js` (`throwOnError: true`) ve `site/assets/js/core.js` satır içi matematik regex'iyle test edilmeli (`0` hata, `0` kapanmamış `$`).
+   - **Kalıcı Doğrulama Araçları:** Yeni tek seferlik doğrulayıcı yazmak yerine her ders sonunda `node scripts/validate_data.js` ve `python scripts/verify_course.py --course <ders> --check-clean` çalıştırılır.
 
 ## Raporlama Biçimi
 

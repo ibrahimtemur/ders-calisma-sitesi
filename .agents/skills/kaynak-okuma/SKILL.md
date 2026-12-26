@@ -14,14 +14,19 @@ Ders klasöründeki tüm kaynak belgeleri **salt okunur** olarak okur, her metin
 
 ## Zorunlu Kurallar
 
-- **Salt Okunur Klasör:** Ders klasörlerine asla geçici dosya, görsel veya çıktı yazma. Geçici dosyalar gerekiyorsa sistemin geçici dizinini (`%TEMP%`) kullan ve işlem sonunda temizle.
+- **Salt Okunur Klasör:** Ders klasörlerine asla geçici dosya, görsel veya çıktı yazma. Geçici dosyalar gerekiyorsa `.tmp/` veya `%TEMP%` kullan ve işlem sonunda temizle.
+- **Hariç Tutulan Dosyalar:** Not listeleri (ör. `CSE317_MT+HW1_Grades.pdf`) ve **sınav salon/oturma listeleri** `excluded` olarak işaretlenir; metin/özet/soru çıkarımına dahil edilmez ve ileride `scripts/verify_course.py` isim sızıntısı taramasında kullanılır.
 - **Dış Bilgi Yasağı:** Yalnızca dosya içeriğini çıkar; eksik metni kendi bilginle tamamlama.
 - **Sayfa/Slayt Numarası Koruma:** Çıkarılan her içerik bloğunda kaynak dosya adı ve 1-tabanlı sayfa/slayt numarası (ör. `Lecture #2.pptx | Slayt 11`, `03_Errors_Linear_System.pdf | Sayfa 4`) kesin olarak yer almalıdır.
 
 ## Adımlar
 
-1. **Dosya Envanteri Çıkar:**
-   - Hedef ders klasöründeki tüm dosyaları (`Sunumlar/`, `Homeworks/`, `Quiz_ve_Sinavlar/`, `Sinav_Calisma/` dahil) alt dizinleriyle listele.
+1. **Dosya Envanteri ve Kalıcı Çıkarıcı Kullanımı:**
+   - Tek seferlik çıkarıcı yazmak yerine mevcut kalıcı **`scripts/extract_course_sources.py`** script'ini kullan:
+     - Manifest (`site/kaynaklar/<ders>.json`): `python scripts/extract_course_sources.py --course-dir "<ders_klasörü>" --course-code "<ders>" --manifest-out "site/kaynaklar/<ders>.json"`
+     - Metin + OCR çıkarma (`.tmp/`): `python scripts/extract_course_sources.py --course-dir "<ders_klasörü>" --extract-out ".tmp/<ders>_text" --ocr-images`
+     - Sayfa aralığı okuma: `python scripts/extract_course_sources.py --read ".tmp/<ders>_text/<dosya>.txt" --start-page 1 --end-page 20`
+   - Hedef ders klasöründeki tüm dosyaları (`Sunumlar/`, `Homeworks/`, `Quiz_ve_Sinavlar/`, `Sinav_Calisma/` dahil) alt dizinleriyle listele; not ve sınav salon/oturma listelerini `excluded` olarak işaretle.
    - Desteklenen uzantılar: `.pdf`, `.pptx`, `.docx`, `.txt`, `.csv`.
 2. **İki Aşamalı Metin ve OCR Çıkarma (Sayfa/Slayt Bazlı):**
    - **Aşama 1 — Yerel Python Çıkarma (Kırpılmasız):**

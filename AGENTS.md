@@ -42,13 +42,13 @@ Bu proje, çalışma alanındaki ders klasörlerinden statik ve çevrimdışı �
 
 ## Ortak Çalışma Akışı (Her Ders İçin)
 
-1. `kaynak-okuma` ile ders klasöründeki kaynakları sayfa/slayt numaralarını koruyarak oku; okunamayanları raporla.
+1. `kaynak-okuma` ile (mevcut `scripts/extract_course_sources.py` script'ini kullanarak) ders klasöründeki kaynakları sayfa/slayt numaralarını koruyarak oku; okunamayanları raporla.
 2. `ozet-yazma` ile her kaynak dosya için özet üret.
 3. `alistirma-uretme` ile konu bazlı alıştırmaları üret.
-4. İlgili sınav skill'i (`sinav-test`, `sinav-numerik`, `sinav-mimari` veya `sinav-yazilim`) ile 5 deneme sınavı üret.
+4. İlgili sınav skill'i (`sinav-test`, `sinav-numerik`, `sinav-mimari` veya `sinav-yazilim`) ile 5 deneme sınavı üret (`exams` dizisi `1..5` artan sırada yazılır).
 5. Ders `CSE309` ise `kopya-kagidi` ile A4 final notlarını üret.
-6. `dogrulama` ile tüm kaynak referanslarını ve cevap anahtarlarını doğrula.
-7. `site/kaynaklar/<ders>.json` dosyasını (dosya adları + SHA-256 hash) kaydet, commit ve push yap.
+6. `dogrulama` ile tüm kaynak referanslarını, cevap anahtarlarını ve yerel KaTeX ifadelerini doğrula (`node scripts/validate_data.js` ve `python scripts/verify_course.py --course <ders> --check-clean`).
+7. `scripts/extract_course_sources.py --manifest-out "site/kaynaklar/<ders>.json"` ile dosya adları + SHA-256 hash manifestini kaydet, geçici dosyaları sil, commit ve push yap.
 
 ## Kesinleşen Kapsam, Format ve Özel Kurallar
 
@@ -56,7 +56,7 @@ Bu proje, çalışma alanındaki ders klasörlerinden statik ve çevrimdışı �
 - **CSE309 Final Kapsamı (Kümülatif + Dönem Etiketli):** Hoca kapsamı henüz kesinleştirmediği için şimdilik kümülatif (`Lecture #1–#5`, `Homework #1–#3` ve eklenecek yeniler) varsayılır; ancak tüm özetler, sorular ve A4 kopya maddeleri vize öncesi / vize sonrası (`period`) etiketi taşır ki kapsam daraltılırsa kolayca filtrelenebilsin.
 - **CSE309 Sınav Formatı:** Tam olarak 5 deneme × **15 soru** = **8 çoktan seçmeli (test) + 4 klasik + 3 problem** (her denemede en az 3 soru `Homeworks/` PDF'lerinden türetilir).
 - **Hariç Tutulan ve Bağlam Dosyaları:**
-  - Not listeleri (ör. `CSE317_MT+HW1_Grades.pdf` ve ileride eklenecek benzerleri) hiçbir özet, soru veya site içeriğine **kesinlikle alınmaz**.
+  - Not listeleri (ör. `CSE317_MT+HW1_Grades.pdf`) ve **sınav salon/oturma listeleri** (ve ileride eklenecek benzerleri) hiçbir özet, soru veya site içeriğine **kesinlikle alınmaz**; bu dosyalardaki öğrenci adları `scripts/verify_course.py` ile isim sızıntısı taramasından geçirilir (`0` sızıntı).
   - `Syllabus` ve `Organizational Issues` dosyaları yalnızca ders kapsamı/kuralları için **bağlam** olarak kullanılır; bunlardan özet veya soru üretilmez.
 - **Mükerrer Dosya Kuralı (`CSE321`):** `EngineeringEconomy.pptx` ana kaynak alınır; aynı sunumun PDF kopyası olan `EngineeringEconomy_SALİHCAN_AYDOĞDU.pdf` mükerrer sayılır ve tekrar özetlenmez (farklı/ek bilgi varsa `site/envanter.md` içinde not edilir).
 - **İki Aşamalı OCR ve Büyük Dosya Okuma:** Önce yerel Python çıkarıcısıyla (`pymupdf` + `python-pptx`) sayfa/slayt bazlı kırpılmadan metin + konuşmacı notları çıkarılır. Boş veya az metinli olup diyagram, formül ya da tablo içeren sayfa/slaytlara lokal OCR (`rapidocr-onnxruntime`, en az 200 DPI) uygulanır. Matematiksel formüllerde (`CSE317`) ve devre/mimari diyagramlarında (`CSE309`) OCR bozuk/eksik kalırsa ilgili sayfa görsele çevrilip doğrudan görsel olarak okunur ve doğrulanır. Her iki yöntemle de kesin okunamayan sayfalar uydurulmaz, raporlanır.

@@ -3525,7 +3525,7 @@ window.COURSE_DATA.cse317 = {
               "label": "c",
               "question": "Compare the absolute errors $|I - R_{3,1}|$ and $|I - R_{3,3}|$ against the exact value $I = e^2 - 1$ (rounded to 5 decimal places).",
               "answer": "$I = 6.38906$; $|I - R_{3,1}| = 0.13255$, $|I - R_{3,3}| = 0.00019$",
-              "solutionTr": "Tam değer $I = e^2 - 1 = 6.38906$. Sadece Composite Trapezoidal ($R_{3,1}$) hatası $0.13255$ iken Romberg ekstrapolasyonu ($R_{3,3}$) hatayı $0.00019$ düzeyine indirir.",
+              "solutionTr": "Tam değer $I = e^2 - 1 \\approx 6.389056$ ($6.38906$) ve $R_{3,3} \\approx 6.389242$ ($6.38924$) olduğundan tam hassasiyette Composite Trapezoidal ($R_{3,1}$) hatası $|I - R_{3,1}| \\approx 0.132554 \\approx 0.13255$ iken Romberg ekstrapolasyonu ($R_{3,3}$) hatayı $|I - R_{3,3}| \\approx 0.000186 \\approx 0.00019$ düzeyine indirir.",
               "points": 5,
               "source": {
                 "file": "13_Eigenvalue_Problem_2025.pdf",
@@ -3569,7 +3569,7 @@ window.COURSE_DATA.cse317 = {
               "label": "b",
               "question": "Write $x = \\sqrt{54321}$ and $y = \\frac{e^3}{0.15}$ in scientific notation using 6 digits after the decimal point with rounding.",
               "answer": "$x = 2.330687 \\times 10^{2}, \\quad y = 1.339036 \\times 10^{2}$",
-              "solutionTr": "Python ile yüksek hassasiyette $x = \\sqrt{54321} \\approx 233.06865941$ ve $y = \\frac{e^3}{0.15} \\approx 133.90357948$ bulunur. Scientific notation ($\\pm t.d_1\\dots d_6 \\times 10^m$, $t \\ne 0$) biçiminde ondalık noktadan sonra 6 basamağa yuvarlandığında $x = 2.330687 \\times 10^2$ ve $y = 1.339036 \\times 10^2$ elde edilir.",
+              "solutionTr": "Python ile yüksek hassasiyette $x = \\sqrt{54321} \\approx 233.06865941$ ve $y = \\frac{e^3}{0.15} \\approx 133.90357949$ bulunur. Scientific notation ($\\pm t.d_1\\dots d_6 \\times 10^m$, $t \\ne 0$) biçiminde ondalık noktadan sonra 6 basamağa yuvarlandığında $x = 2.330687 \\times 10^2$ ve $y = 1.339036 \\times 10^2$ elde edilir.",
               "points": 5,
               "source": {
                 "file": "03_Errors_Linear_System.pdf",
@@ -3580,7 +3580,7 @@ window.COURSE_DATA.cse317 = {
               "label": "c",
               "question": "The Maclaurin series of $\\cos x$ is $\\sum_{k=0}^{\\infty} \\frac{(-1)^k x^{2k}}{(2k)!}$ and for $x = 0.5$ the truncation error after $n$ (i.e., up to index $k=n$) satisfies $|R_n| \\le \\frac{(0.5)^{2n+2}}{(2n+2)!}$. Find the smallest $n$ so that the absolute error in approximating $\\cos(0.5)$ is at most $10^{-5}$, and compute the actual absolute error for $n = 2$ (rounded to 6 decimal places).",
               "answer": "$n = 3$; for $n=2$, $|\\cos(0.5) - P_4(0.5)| = 0.000022$",
-              "solutionTr": "Kalan terim üst sınırı kontrol edilir: $n=1$ için $\\frac{0.5^4}{4!} = 0.00260417 > 10^{-5}$; $n=2$ için $\\frac{0.5^6}{6!} = 0.00002170 > 10^{-5}$; $n=3$ için $\\frac{0.5^8}{8!} = 0.00000010 \\le 10^{-5}$. Dolayısıyla en küçük $n=3$ (yani 4 terim) yeterlidir. $n=2$ için $P_4(0.5) = 1 - \\frac{0.25}{2} + \\frac{0.0625}{24} = 0.87760417$. Gerçek değer $\\cos(0.5) = 0.87758256$ olduğundan mutlak hata $|0.87758256 - 0.87760417| = 0.00002160 \\approx 0.000022$ bulunur.",
+              "solutionTr": "Kalan terim üst sınırı kontrol edilir: $n=1$ için $\\frac{0.5^4}{4!} = 0.00260417 > 10^{-5}$; $n=2$ için $\\frac{0.5^6}{6!} = 0.00002170 > 10^{-5}$; $n=3$ için $\\frac{0.5^8}{8!} = 0.00000010 \\le 10^{-5}$. Dolayısıyla en küçük $n=3$ (yani 4 terim) yeterlidir. $n=2$ için $P_4(0.5) = 1 - \\frac{0.25}{2} + \\frac{0.0625}{24} = 0.87760417$. Gerçek değer $\\cos(0.5) \\approx 0.8775825619$ ve $P_4(0.5) \\approx 0.8776041667$ olduğundan tam hassasiyette mutlak hata $|\\cos(0.5) - P_4(0.5)| = 0.0000216048 \\approx 0.000022$ bulunur.",
               "points": 10,
               "source": {
                 "file": "01_Preliminaries.pdf",
@@ -3721,7 +3721,7 @@ window.COURSE_DATA.cse317 = {
               "label": "c",
               "question": "State the order of convergence $R$ at this simple root and compute the theoretical asymptotic error constant $A$ (rounded to 4 decimal places) using $p \\approx 2.094551$.",
               "answer": "$R = 2$ (quadratic), $A = 0.5630$",
-              "solutionTr": "Basit kökte Newton-Raphson quadratic ($R=2$) yakınsar ve $A = \\frac{|f''(p)|}{2|f'(p)|} = \\frac{|6p|}{2|3p^2-2|}$. $p = 2.094551$ için $A = \\frac{12.567309}{2(11.161437)} = 0.56298 \\approx 0.5630$ bulunur.",
+              "solutionTr": "Basit kökte Newton-Raphson quadratic ($R=2$) yakınsar ve $A = \\frac{|f''(p)|}{2|f'(p)|} = \\frac{|6p|}{2|3p^2-2|}$. $p = 2.094551$ için $A = \\frac{12.567306}{2(11.161432)} = 0.56298 \\approx 0.5630$ bulunur (tam kök $p \\approx 2.09455148$ ile de $A = \\frac{12.567309}{2(11.161438)} = 0.56298 \\approx 0.5630$).",
               "points": 6,
               "source": {
                 "file": "10_Root_finding_2025.pdf",

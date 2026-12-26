@@ -70,7 +70,9 @@
   }
 
   App.renderExamsView = function (container, course, route, data, activePeriod) {
-    var exams = data.exams || [];
+    var exams = (data.exams || []).slice().sort(function (a, b) {
+      return (a.number || 0) - (b.number || 0);
+    });
     if (!exams.length) {
       container.appendChild(C.el("div", { class: "empty-state", text: "Bu ders için henüz örnek sınav eklenmedi." }));
       return;

@@ -74,7 +74,15 @@ function validateCourseDataset(code, data, errors, warnings, isFixtureMode) {
   }
 
   /* Sınavlar */
-  for (const exam of data.exams || []) {
+  const exams = data.exams || [];
+  if (!isFixtureMode && exams.length > 0) {
+    const numbers = exams.map((e) => e.number);
+    const expected = [1, 2, 3, 4, 5];
+    if (numbers.length !== expected.length || numbers.some((n, idx) => n !== expected[idx])) {
+      errors.push(`${code}: exams dizisi 1..5 artan sırada olmalı (bulunan: ${numbers.join(", ")})`);
+    }
+  }
+  for (const exam of exams) {
     checkId(exam.id, "exam");
     let sumPoints = 0;
     let hwCount = 0;

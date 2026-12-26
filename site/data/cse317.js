@@ -3056,6 +3056,249 @@ window.COURSE_DATA.cse317 = {
   ],
   "exams": [
     {
+      "id": "cse317-e1",
+      "number": 1,
+      "title": "Practice Exam 1 — Errors, PA=LU, Gauss-Seidel, Newton-Raphson & Integration",
+      "totalPoints": 100,
+      "questions": [
+        {
+          "id": "cse317-e1-q01",
+          "type": "multipart",
+          "topic": "Error Analysis & Taylor Series",
+          "points": 20,
+          "stem": "Answer the following questions on error analysis, scientific representation, and Maclaurin series approximation.",
+          "parts": [
+            {
+              "label": "a",
+              "question": "Suppose that $p = 2350$ is approximated by $\\hat{p}$. Determine the largest interval $[a, b]$ for $\\hat{p}$ such that the relative error $R_p$ is at most $2 \\times 10^{-4}$.",
+              "answer": "$[2349.53,\\; 2350.47]$",
+              "solutionTr": "Relatif hata tanımından $R_p = \\frac{|\\hat{p} - 2350|}{2350} \\le 2 \\times 10^{-4}$ yazılır. Eşitsizlik çözüldüğünde $|\\hat{p} - 2350| \\le 2350 \\times 0.0002 = 0.47$ bulunur. Buradan $2350 - 0.47 = 2349.53 \\le \\hat{p} \\le 2350.47$ elde edilir.",
+              "points": 5,
+              "source": {
+                "file": "CSE317_2024_25_fall_Midterm.pdf",
+                "location": "Sayfa 1"
+              }
+            },
+            {
+              "label": "b",
+              "question": "Write $x = \\sqrt{54321}$ and $y = \\frac{e^3}{0.15}$ in scientific notation using 6 digits after the decimal point with rounding.",
+              "answer": "$x = 2.330687 \\times 10^{2}, \\quad y = 1.339036 \\times 10^{2}$",
+              "solutionTr": "Python ile yüksek hassasiyette $x = \\sqrt{54321} \\approx 233.06865941$ ve $y = \\frac{e^3}{0.15} \\approx 133.90357949$ bulunur. Scientific notation ($\\pm t.d_1\\dots d_6 \\times 10^m$, $t \\ne 0$) biçiminde ondalık noktadan sonra 6 basamağa yuvarlandığında $x = 2.330687 \\times 10^2$ ve $y = 1.339036 \\times 10^2$ elde edilir.",
+              "points": 5,
+              "source": {
+                "file": "03_Errors_Linear_System.pdf",
+                "location": "Sayfa 14, 16"
+              }
+            },
+            {
+              "label": "c",
+              "question": "The Maclaurin series of $\\cos x$ is $\\sum_{k=0}^{\\infty} \\frac{(-1)^k x^{2k}}{(2k)!}$ and for $x = 0.5$ the truncation error after $n$ (i.e., up to index $k=n$) satisfies $|R_n| \\le \\frac{(0.5)^{2n+2}}{(2n+2)!}$. Find the smallest $n$ so that the absolute error in approximating $\\cos(0.5)$ is at most $10^{-5}$, and compute the actual absolute error for $n = 2$ (rounded to 6 decimal places).",
+              "answer": "$n = 3$; for $n=2$, $|\\cos(0.5) - P_4(0.5)| = 0.000022$",
+              "solutionTr": "Kalan terim üst sınırı kontrol edilir: $n=1$ için $\\frac{0.5^4}{4!} = 0.00260417 > 10^{-5}$; $n=2$ için $\\frac{0.5^6}{6!} = 0.00002170 > 10^{-5}$; $n=3$ için $\\frac{0.5^8}{8!} = 0.00000010 \\le 10^{-5}$. Dolayısıyla en küçük $n=3$ (yani 4 terim) yeterlidir. $n=2$ için $P_4(0.5) = 1 - \\frac{0.25}{2} + \\frac{0.0625}{24} = 0.87760417$. Gerçek değer $\\cos(0.5) \\approx 0.8775825619$ ve $P_4(0.5) \\approx 0.8776041667$ olduğundan tam hassasiyette mutlak hata $|\\cos(0.5) - P_4(0.5)| = 0.0000216048 \\approx 0.000022$ bulunur.",
+              "points": 10,
+              "source": {
+                "file": "01_Preliminaries.pdf",
+                "location": "Sayfa 11, 13"
+              }
+            }
+          ],
+          "source": {
+            "file": "03_Errors_Linear_System.pdf",
+            "location": "Sayfa 14, 36"
+          },
+          "isNew": false
+        },
+        {
+          "id": "cse317-e1-q02",
+          "type": "multipart",
+          "topic": "PA=LU Factorization",
+          "points": 20,
+          "stem": "Consider the linear system $Ax = b$ where $A = \\begin{bmatrix} 2 & -4 & 1 \\\\ 3 & -6 & 4 \\\\ 1 & -1 & 2 \\end{bmatrix}$ and $b = \\begin{bmatrix} 3 \\\\ 7 \\\\ 4 \\end{bmatrix}$.",
+          "parts": [
+            {
+              "label": "a",
+              "question": "Show that $A$ cannot be factored directly as $A = LU$ (where $L$ has unit diagonal and $U$ is upper triangular with nonzero diagonal entries).",
+              "answer": "$\\det(A_2) = 0$, so $A$ has no direct $LU$ factorization.",
+              "solutionTr": "Leading principal submatrices kontrol edilir: $A_1 = [2]$ için $\\det(A_1) = 2 \\ne 0$, fakat $A_2 = \\begin{bmatrix} 2 & -4 \\\\ 3 & -6 \\end{bmatrix}$ için $\\det(A_2) = 2(-6) - (-4)(3) = -12 + 12 = 0$ olur. İkinci pivot sıfır çıktığı için satır değiştirme olmadan $A = LU$ ayrıştırması yapılamaz.",
+              "points": 5,
+              "source": {
+                "file": "05_Permutation_Iterative_2026.pdf",
+                "location": "Sayfa 3, 5–7"
+              }
+            },
+            {
+              "label": "b",
+              "question": "Find a permutation matrix $P$ and unit lower-triangular $L$, upper-triangular $U$ such that $PA = LU$.",
+              "answer": "$P = \\begin{bmatrix} 1 & 0 & 0 \\\\ 0 & 0 & 1 \\\\ 0 & 1 & 0 \\end{bmatrix}, \\; L = \\begin{bmatrix} 1 & 0 & 0 \\\\ 0.5 & 1 & 0 \\\\ 1.5 & 0 & 1 \\end{bmatrix}, \\; U = \\begin{bmatrix} 2 & -4 & 1 \\\\ 0 & 1 & 1.5 \\\\ 0 & 0 & 2.5 \\end{bmatrix}$",
+              "solutionTr": "Adım 1: $m_{21} = 3/2 = 1.5$ ve $m_{31} = 1/2 = 0.5$ çarpanlarıyla $-1.5R_1+R_2 \\to R_2$ ve $-0.5R_1+R_3 \\to R_3$ uygulanır; yeni matris $\\begin{bmatrix} 2 & -4 & 1 \\\\ 0 & 0 & 2.5 \\\\ 0 & 1 & 1.5 \\end{bmatrix}$ olur. $a_{22}=0$ olduğundan $R_2 \\leftrightarrow R_3$ yapılır. Bu değişim $P = I_3$'te satırlara, $L$'de ise yalnızca önceden bulunan çarpanlara ($m_{21} \\leftrightarrow m_{31}$) uygulanarak $P, L, U$ bulunur.",
+              "points": 8,
+              "source": {
+                "file": "05_Permutation_Iterative_2026.pdf",
+                "location": "Sayfa 17–29"
+              }
+            },
+            {
+              "label": "c",
+              "question": "Solve $Ax = b$ by solving $Ly = Pb$ (forward substitution) and $Ux = y$ (back substitution).",
+              "answer": "$y = [3,\\; 2.5,\\; 2.5]^T$, $\\; x = [3,\\; 1,\\; 1]^T$",
+              "solutionTr": "$Pb = [3, 4, 7]^T$. Forward substitution ($Ly = Pb$): $y_1 = 3$; $0.5(3) + y_2 = 4 \\implies y_2 = 2.5$; $1.5(3) + 0(2.5) + y_3 = 7 \\implies y_3 = 2.5$. Back substitution ($Ux = y$): $2.5x_3 = 2.5 \\implies x_3 = 1$; $x_2 + 1.5(1) = 2.5 \\implies x_2 = 1$; $2x_1 - 4(1) + 1 = 3 \\implies 2x_1 = 6 \\implies x_1 = 3$. Doğrulama: $Ax = [6-4+1,\\; 9-6+4,\\; 3-1+2]^T = [3, 7, 4]^T = b$.",
+              "points": 7,
+              "source": {
+                "file": "05_Permutation_Iterative_2026.pdf",
+                "location": "Sayfa 30–35"
+              }
+            }
+          ],
+          "source": {
+            "file": "05_Permutation_Iterative_2026.pdf",
+            "location": "Sayfa 17–35"
+          },
+          "isNew": false
+        },
+        {
+          "id": "cse317-e1-q03",
+          "type": "multipart",
+          "topic": "Gauss-Seidel Iteration",
+          "points": 20,
+          "stem": "Consider the linear system $\\begin{cases} x + 5y - z = 10 \\\\ 4x - y + z = 5 \\\\ x + y + 6z = 14 \\end{cases}$.",
+          "parts": [
+            {
+              "label": "a",
+              "question": "Reorder the equations so that the coefficient matrix is strictly diagonally dominant, and write the Gauss-Seidel iteration scheme.",
+              "answer": "Swap $R_1 \\leftrightarrow R_2$: $x^{(k+1)} = \\frac{5 + y^{(k)} - z^{(k)}}{4}$, $y^{(k+1)} = \\frac{10 - x^{(k+1)} + z^{(k)}}{5}$, $z^{(k+1)} = \\frac{14 - x^{(k+1)} - y^{(k+1)}}{6}$",
+              "solutionTr": "İlk halinde 1. satır $|1| < |5|+|-1|=6$ olduğu için strictly diagonally dominant değildir. $R_1 \\leftrightarrow R_2$ yapıldığında $|4|>|-1|+|1|=2$, $|5|>|1|+|-1|=2$ ve $|6|>|1|+|1|=2$ sağlanır. Bu sayede Gauss-Seidel her $x^{(0)}$ için tek çözüme yakınsar.",
+              "points": 5,
+              "source": {
+                "file": "05_Permutation_Iterative_2026.pdf",
+                "location": "Sayfa 66, 71, 81"
+              }
+            },
+            {
+              "label": "b",
+              "question": "Perform 2 iterations of the Gauss-Seidel method starting with $x^{(0)} = [0,\\; 0,\\; 0]^T$, rounding every intermediate component to 2 decimal places.",
+              "answer": "$x^{(1)} = [1.25,\\; 1.75,\\; 1.83]^T$, $\\; x^{(2)} = [1.23,\\; 2.12,\\; 1.78]^T$",
+              "solutionTr": "İterasyon 1: $x^{(1)} = (5+0-0)/4 = 1.25$; $y^{(1)} = (10-1.25+0)/5 = 1.75$; $z^{(1)} = (14-1.25-1.75)/6 = 11/6 \\approx 1.83$. İterasyon 2: $x^{(2)} = (5+1.75-1.83)/4 = 4.92/4 = 1.23$; $y^{(2)} = (10-1.23+1.83)/5 = 10.60/5 = 2.12$; $z^{(2)} = (14-1.23-2.12)/6 = 10.65/6 = 1.775 \\approx 1.78$.",
+              "points": 10,
+              "source": {
+                "file": "05_Permutation_Iterative_2026.pdf",
+                "location": "Sayfa 74–76"
+              }
+            },
+            {
+              "label": "c",
+              "question": "Given the exact solution $x^* = [1.3307,\\; 2.0866,\\; 1.7638]^T$ (rounded to 4 decimal places), compute the sum of absolute errors $\\sum_{i=1}^3 |x_i^* - x_i^{(2)}|$ (rounded to 4 decimal places).",
+              "answer": "$0.1503$",
+              "solutionTr": "Python'dan tam çözüm $x^* = [1.330709,\\; 2.086614,\\; 1.763780]^T$. İkinci adımdaki $x^{(2)} = [1.23,\\; 2.12,\\; 1.78]^T$ ile mutlak hatalar toplamı: $|1.3307-1.23| + |2.0866-2.12| + |1.7638-1.78| = 0.1503$.",
+              "points": 5,
+              "source": {
+                "file": "CSE317_2024_25_fall_Midterm.pdf",
+                "location": "Sayfa 4"
+              }
+            }
+          ],
+          "source": {
+            "file": "05_Permutation_Iterative_2026.pdf",
+            "location": "Sayfa 66–81"
+          },
+          "isNew": false
+        },
+        {
+          "id": "cse317-e1-q04",
+          "type": "multipart",
+          "topic": "Root-Finding: Newton-Raphson",
+          "points": 20,
+          "stem": "Consider the nonlinear equation $f(x) = x^3 - 2x - 5 = 0$ on the interval $[2, 3]$.",
+          "parts": [
+            {
+              "label": "a",
+              "question": "Show that $f(x)=0$ has a unique root on $[2, 3]$ and verify that $p_0 = 3$ satisfies the practical sufficient condition for Newton-Raphson convergence.",
+              "answer": "Unique root exists since $f(2)=-1<0$, $f(3)=16>0$, $f'(x)=3x^2-2>0$; $f(3)f''(3)=16\\cdot 18=288>0$.",
+              "solutionTr": "$f$ sürekli olup $f(2) = -1 < 0$ ve $f(3) = 16 > 0$ olduğundan IVT gereği $[2,3]$'te en az bir kök vardır. Ayrıca $[2,3]$'te $f'(x)=3x^2-2 \\ge 10 > 0$ (strictly increasing) olduğu için kök tektir. $f''(x)=6x \\ge 12 > 0$ ($\\ne 0$) ve $f(3)f''(3) = 16 \\cdot 18 = 288 > 0$ olduğundan yeterli yakınsaklık koşulu sağlanır.",
+              "points": 6,
+              "source": {
+                "file": "10_Root_finding_2025.pdf",
+                "location": "Sayfa 8, 31"
+              }
+            },
+            {
+              "label": "b",
+              "question": "Perform 3 iterations of the Newton-Raphson method starting with $p_0 = 3$, rounding each iterate to 6 decimal places.",
+              "answer": "$p_1 = 2.360000, \\; p_2 = 2.127197, \\; p_3 = 2.095136$",
+              "solutionTr": "Newton-Raphson formülü: $p_{k+1} = p_k - \\frac{p_k^3 - 2p_k - 5}{3p_k^2 - 2}$. Python çıktısı (6 basamak yuvarlama): $p_1 = 2.360000$, $p_2 = 2.127197$, $p_3 = 2.095136$.",
+              "points": 8,
+              "source": {
+                "file": "10_Root_finding_2025.pdf",
+                "location": "Sayfa 32–33"
+              }
+            },
+            {
+              "label": "c",
+              "question": "State the order of convergence $R$ at this simple root and compute the theoretical asymptotic error constant $A$ (rounded to 4 decimal places) using $p \\approx 2.094551$.",
+              "answer": "$R = 2$ (quadratic), $A = 0.5630$",
+              "solutionTr": "Basit kökte Newton-Raphson quadratic ($R=2$) yakınsar ve $A = \\frac{|f''(p)|}{2|f'(p)|} = \\frac{|6p|}{2|3p^2-2|}$. $p = 2.094551$ için $A = \\frac{12.567306}{2(11.161432)} = 0.56298 \\approx 0.5630$ bulunur (tam kök $p \\approx 2.09455148$ ile de $A = \\frac{12.567309}{2(11.161438)} = 0.56298 \\approx 0.5630$).",
+              "points": 6,
+              "source": {
+                "file": "10_Root_finding_2025.pdf",
+                "location": "Sayfa 41"
+              }
+            }
+          ],
+          "source": {
+            "file": "10_Root_finding_2025.pdf",
+            "location": "Sayfa 8, 31–41"
+          },
+          "isNew": false
+        },
+        {
+          "id": "cse317-e1-q05",
+          "type": "multipart",
+          "topic": "Composite Numerical Integration",
+          "points": 20,
+          "stem": "Consider the definite integral $I = \\int_0^2 \\frac{1}{x+1}\\,dx$.",
+          "parts": [
+            {
+              "label": "a",
+              "question": "Approximate $I$ using the Composite Trapezoidal rule with $N = 2$ subintervals ($h = 1$), rounded to 4 decimal places.",
+              "answer": "$T(f, 1) = 1.1667$",
+              "solutionTr": "Düğümler $x_0=0, x_1=1, x_2=2$. Formül: $T(f,1) = \\frac{1}{2}[f(0) + f(2) + 2f(1)] = \\frac{1}{2}[1 + \\frac{1}{3} + 2(\\frac{1}{2})] = \\frac{7}{6} \\approx 1.1667$.",
+              "points": 6,
+              "source": {
+                "file": "12_Numerical_Integration_2025.pdf",
+                "location": "Sayfa 44–45"
+              }
+            },
+            {
+              "label": "b",
+              "question": "Approximate $I$ using the Composite Simpson's rule with $2N = 4$ subintervals ($h = 0.5$), rounded to 4 decimal places.",
+              "answer": "$S(f, 0.5) = 1.1000$",
+              "solutionTr": "Düğümler $x_0=0, x_1=0.5, x_2=1, x_3=1.5, x_4=2$. Formül: $S(f,0.5) = \\frac{0.5}{3}[f(0)+f(2)+2f(1)+4(f(0.5)+f(1.5))] = \\frac{1}{6}[1 + \\frac{1}{3} + 1 + 4(\\frac{2}{3} + \\frac{2}{5})] = 1.1000$.",
+              "points": 8,
+              "source": {
+                "file": "12_Numerical_Integration_2025.pdf",
+                "location": "Sayfa 46–48, 54"
+              }
+            },
+            {
+              "label": "c",
+              "question": "Compute the exact value $I = \\ln 3$ and compare the absolute errors of parts (a) and (b) (rounded to 4 decimal places).",
+              "answer": "$I = 1.0986$; $|I - T| = 0.0681$, $|I - S| = 0.0014$",
+              "solutionTr": "Tam değer $I = \\ln(x+1)|_0^2 = \\ln 3 \\approx 1.098612$. Trapezoidal hatası $|1.098612 - 1.166667| = 0.0681$, Simpson hatası $|1.098612 - 1.100000| = 0.0014$ bulunur. $O(h^4)$ hata mertebesi nedeniyle Composite Simpson belirgin şekilde daha doğrudur.",
+              "points": 6,
+              "source": {
+                "file": "12_Numerical_Integration_2025.pdf",
+                "location": "Sayfa 56"
+              }
+            }
+          ],
+          "source": {
+            "file": "12_Numerical_Integration_2025.pdf",
+            "location": "Sayfa 44–56"
+          },
+          "isNew": false
+        }
+      ]
+    },
+    {
       "id": "cse317-e2",
       "number": 2,
       "title": "Practice Exam 2 — Pivoting, Cholesky, Interpolation, Bisection & Richardson",
@@ -3536,249 +3779,6 @@ window.COURSE_DATA.cse317 = {
           "source": {
             "file": "13_Eigenvalue_Problem_2025.pdf",
             "location": "Sayfa 3–8"
-          },
-          "isNew": false
-        }
-      ]
-    },
-    {
-      "id": "cse317-e1",
-      "number": 1,
-      "title": "Practice Exam 1 — Errors, PA=LU, Gauss-Seidel, Newton-Raphson & Integration",
-      "totalPoints": 100,
-      "questions": [
-        {
-          "id": "cse317-e1-q01",
-          "type": "multipart",
-          "topic": "Error Analysis & Taylor Series",
-          "points": 20,
-          "stem": "Answer the following questions on error analysis, scientific representation, and Maclaurin series approximation.",
-          "parts": [
-            {
-              "label": "a",
-              "question": "Suppose that $p = 2350$ is approximated by $\\hat{p}$. Determine the largest interval $[a, b]$ for $\\hat{p}$ such that the relative error $R_p$ is at most $2 \\times 10^{-4}$.",
-              "answer": "$[2349.53,\\; 2350.47]$",
-              "solutionTr": "Relatif hata tanımından $R_p = \\frac{|\\hat{p} - 2350|}{2350} \\le 2 \\times 10^{-4}$ yazılır. Eşitsizlik çözüldüğünde $|\\hat{p} - 2350| \\le 2350 \\times 0.0002 = 0.47$ bulunur. Buradan $2350 - 0.47 = 2349.53 \\le \\hat{p} \\le 2350.47$ elde edilir.",
-              "points": 5,
-              "source": {
-                "file": "CSE317_2024_25_fall_Midterm.pdf",
-                "location": "Sayfa 1"
-              }
-            },
-            {
-              "label": "b",
-              "question": "Write $x = \\sqrt{54321}$ and $y = \\frac{e^3}{0.15}$ in scientific notation using 6 digits after the decimal point with rounding.",
-              "answer": "$x = 2.330687 \\times 10^{2}, \\quad y = 1.339036 \\times 10^{2}$",
-              "solutionTr": "Python ile yüksek hassasiyette $x = \\sqrt{54321} \\approx 233.06865941$ ve $y = \\frac{e^3}{0.15} \\approx 133.90357949$ bulunur. Scientific notation ($\\pm t.d_1\\dots d_6 \\times 10^m$, $t \\ne 0$) biçiminde ondalık noktadan sonra 6 basamağa yuvarlandığında $x = 2.330687 \\times 10^2$ ve $y = 1.339036 \\times 10^2$ elde edilir.",
-              "points": 5,
-              "source": {
-                "file": "03_Errors_Linear_System.pdf",
-                "location": "Sayfa 14, 16"
-              }
-            },
-            {
-              "label": "c",
-              "question": "The Maclaurin series of $\\cos x$ is $\\sum_{k=0}^{\\infty} \\frac{(-1)^k x^{2k}}{(2k)!}$ and for $x = 0.5$ the truncation error after $n$ (i.e., up to index $k=n$) satisfies $|R_n| \\le \\frac{(0.5)^{2n+2}}{(2n+2)!}$. Find the smallest $n$ so that the absolute error in approximating $\\cos(0.5)$ is at most $10^{-5}$, and compute the actual absolute error for $n = 2$ (rounded to 6 decimal places).",
-              "answer": "$n = 3$; for $n=2$, $|\\cos(0.5) - P_4(0.5)| = 0.000022$",
-              "solutionTr": "Kalan terim üst sınırı kontrol edilir: $n=1$ için $\\frac{0.5^4}{4!} = 0.00260417 > 10^{-5}$; $n=2$ için $\\frac{0.5^6}{6!} = 0.00002170 > 10^{-5}$; $n=3$ için $\\frac{0.5^8}{8!} = 0.00000010 \\le 10^{-5}$. Dolayısıyla en küçük $n=3$ (yani 4 terim) yeterlidir. $n=2$ için $P_4(0.5) = 1 - \\frac{0.25}{2} + \\frac{0.0625}{24} = 0.87760417$. Gerçek değer $\\cos(0.5) \\approx 0.8775825619$ ve $P_4(0.5) \\approx 0.8776041667$ olduğundan tam hassasiyette mutlak hata $|\\cos(0.5) - P_4(0.5)| = 0.0000216048 \\approx 0.000022$ bulunur.",
-              "points": 10,
-              "source": {
-                "file": "01_Preliminaries.pdf",
-                "location": "Sayfa 11, 13"
-              }
-            }
-          ],
-          "source": {
-            "file": "03_Errors_Linear_System.pdf",
-            "location": "Sayfa 14, 36"
-          },
-          "isNew": false
-        },
-        {
-          "id": "cse317-e1-q02",
-          "type": "multipart",
-          "topic": "PA=LU Factorization",
-          "points": 20,
-          "stem": "Consider the linear system $Ax = b$ where $A = \\begin{bmatrix} 2 & -4 & 1 \\\\ 3 & -6 & 4 \\\\ 1 & -1 & 2 \\end{bmatrix}$ and $b = \\begin{bmatrix} 3 \\\\ 7 \\\\ 4 \\end{bmatrix}$.",
-          "parts": [
-            {
-              "label": "a",
-              "question": "Show that $A$ cannot be factored directly as $A = LU$ (where $L$ has unit diagonal and $U$ is upper triangular with nonzero diagonal entries).",
-              "answer": "$\\det(A_2) = 0$, so $A$ has no direct $LU$ factorization.",
-              "solutionTr": "Leading principal submatrices kontrol edilir: $A_1 = [2]$ için $\\det(A_1) = 2 \\ne 0$, fakat $A_2 = \\begin{bmatrix} 2 & -4 \\\\ 3 & -6 \\end{bmatrix}$ için $\\det(A_2) = 2(-6) - (-4)(3) = -12 + 12 = 0$ olur. İkinci pivot sıfır çıktığı için satır değiştirme olmadan $A = LU$ ayrıştırması yapılamaz.",
-              "points": 5,
-              "source": {
-                "file": "05_Permutation_Iterative_2026.pdf",
-                "location": "Sayfa 3, 5–7"
-              }
-            },
-            {
-              "label": "b",
-              "question": "Find a permutation matrix $P$ and unit lower-triangular $L$, upper-triangular $U$ such that $PA = LU$.",
-              "answer": "$P = \\begin{bmatrix} 1 & 0 & 0 \\\\ 0 & 0 & 1 \\\\ 0 & 1 & 0 \\end{bmatrix}, \\; L = \\begin{bmatrix} 1 & 0 & 0 \\\\ 0.5 & 1 & 0 \\\\ 1.5 & 0 & 1 \\end{bmatrix}, \\; U = \\begin{bmatrix} 2 & -4 & 1 \\\\ 0 & 1 & 1.5 \\\\ 0 & 0 & 2.5 \\end{bmatrix}$",
-              "solutionTr": "Adım 1: $m_{21} = 3/2 = 1.5$ ve $m_{31} = 1/2 = 0.5$ çarpanlarıyla $-1.5R_1+R_2 \\to R_2$ ve $-0.5R_1+R_3 \\to R_3$ uygulanır; yeni matris $\\begin{bmatrix} 2 & -4 & 1 \\\\ 0 & 0 & 2.5 \\\\ 0 & 1 & 1.5 \\end{bmatrix}$ olur. $a_{22}=0$ olduğundan $R_2 \\leftrightarrow R_3$ yapılır. Bu değişim $P = I_3$'te satırlara, $L$'de ise yalnızca önceden bulunan çarpanlara ($m_{21} \\leftrightarrow m_{31}$) uygulanarak $P, L, U$ bulunur.",
-              "points": 8,
-              "source": {
-                "file": "05_Permutation_Iterative_2026.pdf",
-                "location": "Sayfa 17–29"
-              }
-            },
-            {
-              "label": "c",
-              "question": "Solve $Ax = b$ by solving $Ly = Pb$ (forward substitution) and $Ux = y$ (back substitution).",
-              "answer": "$y = [3,\\; 2.5,\\; 2.5]^T$, $\\; x = [3,\\; 1,\\; 1]^T$",
-              "solutionTr": "$Pb = [3, 4, 7]^T$. Forward substitution ($Ly = Pb$): $y_1 = 3$; $0.5(3) + y_2 = 4 \\implies y_2 = 2.5$; $1.5(3) + 0(2.5) + y_3 = 7 \\implies y_3 = 2.5$. Back substitution ($Ux = y$): $2.5x_3 = 2.5 \\implies x_3 = 1$; $x_2 + 1.5(1) = 2.5 \\implies x_2 = 1$; $2x_1 - 4(1) + 1 = 3 \\implies 2x_1 = 6 \\implies x_1 = 3$. Doğrulama: $Ax = [6-4+1,\\; 9-6+4,\\; 3-1+2]^T = [3, 7, 4]^T = b$.",
-              "points": 7,
-              "source": {
-                "file": "05_Permutation_Iterative_2026.pdf",
-                "location": "Sayfa 30–35"
-              }
-            }
-          ],
-          "source": {
-            "file": "05_Permutation_Iterative_2026.pdf",
-            "location": "Sayfa 17–35"
-          },
-          "isNew": false
-        },
-        {
-          "id": "cse317-e1-q03",
-          "type": "multipart",
-          "topic": "Gauss-Seidel Iteration",
-          "points": 20,
-          "stem": "Consider the linear system $\\begin{cases} x + 5y - z = 10 \\\\ 4x - y + z = 5 \\\\ x + y + 6z = 14 \\end{cases}$.",
-          "parts": [
-            {
-              "label": "a",
-              "question": "Reorder the equations so that the coefficient matrix is strictly diagonally dominant, and write the Gauss-Seidel iteration scheme.",
-              "answer": "Swap $R_1 \\leftrightarrow R_2$: $x^{(k+1)} = \\frac{5 + y^{(k)} - z^{(k)}}{4}$, $y^{(k+1)} = \\frac{10 - x^{(k+1)} + z^{(k)}}{5}$, $z^{(k+1)} = \\frac{14 - x^{(k+1)} - y^{(k+1)}}{6}$",
-              "solutionTr": "İlk halinde 1. satır $|1| < |5|+|-1|=6$ olduğu için strictly diagonally dominant değildir. $R_1 \\leftrightarrow R_2$ yapıldığında $|4|>|-1|+|1|=2$, $|5|>|1|+|-1|=2$ ve $|6|>|1|+|1|=2$ sağlanır. Bu sayede Gauss-Seidel her $x^{(0)}$ için tek çözüme yakınsar.",
-              "points": 5,
-              "source": {
-                "file": "05_Permutation_Iterative_2026.pdf",
-                "location": "Sayfa 66, 71, 81"
-              }
-            },
-            {
-              "label": "b",
-              "question": "Perform 2 iterations of the Gauss-Seidel method starting with $x^{(0)} = [0,\\; 0,\\; 0]^T$, rounding every intermediate component to 2 decimal places.",
-              "answer": "$x^{(1)} = [1.25,\\; 1.75,\\; 1.83]^T$, $\\; x^{(2)} = [1.23,\\; 2.12,\\; 1.78]^T$",
-              "solutionTr": "İterasyon 1: $x^{(1)} = (5+0-0)/4 = 1.25$; $y^{(1)} = (10-1.25+0)/5 = 1.75$; $z^{(1)} = (14-1.25-1.75)/6 = 11/6 \\approx 1.83$. İterasyon 2: $x^{(2)} = (5+1.75-1.83)/4 = 4.92/4 = 1.23$; $y^{(2)} = (10-1.23+1.83)/5 = 10.60/5 = 2.12$; $z^{(2)} = (14-1.23-2.12)/6 = 10.65/6 = 1.775 \\approx 1.78$.",
-              "points": 10,
-              "source": {
-                "file": "05_Permutation_Iterative_2026.pdf",
-                "location": "Sayfa 74–76"
-              }
-            },
-            {
-              "label": "c",
-              "question": "Given the exact solution $x^* = [1.3307,\\; 2.0866,\\; 1.7638]^T$ (rounded to 4 decimal places), compute the sum of absolute errors $\\sum_{i=1}^3 |x_i^* - x_i^{(2)}|$ (rounded to 4 decimal places).",
-              "answer": "$0.1503$",
-              "solutionTr": "Python'dan tam çözüm $x^* = [1.330709,\\; 2.086614,\\; 1.763780]^T$. İkinci adımdaki $x^{(2)} = [1.23,\\; 2.12,\\; 1.78]^T$ ile mutlak hatalar toplamı: $|1.3307-1.23| + |2.0866-2.12| + |1.7638-1.78| = 0.1503$.",
-              "points": 5,
-              "source": {
-                "file": "CSE317_2024_25_fall_Midterm.pdf",
-                "location": "Sayfa 4"
-              }
-            }
-          ],
-          "source": {
-            "file": "05_Permutation_Iterative_2026.pdf",
-            "location": "Sayfa 66–81"
-          },
-          "isNew": false
-        },
-        {
-          "id": "cse317-e1-q04",
-          "type": "multipart",
-          "topic": "Root-Finding: Newton-Raphson",
-          "points": 20,
-          "stem": "Consider the nonlinear equation $f(x) = x^3 - 2x - 5 = 0$ on the interval $[2, 3]$.",
-          "parts": [
-            {
-              "label": "a",
-              "question": "Show that $f(x)=0$ has a unique root on $[2, 3]$ and verify that $p_0 = 3$ satisfies the practical sufficient condition for Newton-Raphson convergence.",
-              "answer": "Unique root exists since $f(2)=-1<0$, $f(3)=16>0$, $f'(x)=3x^2-2>0$; $f(3)f''(3)=16\\cdot 18=288>0$.",
-              "solutionTr": "$f$ sürekli olup $f(2) = -1 < 0$ ve $f(3) = 16 > 0$ olduğundan IVT gereği $[2,3]$'te en az bir kök vardır. Ayrıca $[2,3]$'te $f'(x)=3x^2-2 \\ge 10 > 0$ (strictly increasing) olduğu için kök tektir. $f''(x)=6x \\ge 12 > 0$ ($\\ne 0$) ve $f(3)f''(3) = 16 \\cdot 18 = 288 > 0$ olduğundan yeterli yakınsaklık koşulu sağlanır.",
-              "points": 6,
-              "source": {
-                "file": "10_Root_finding_2025.pdf",
-                "location": "Sayfa 8, 31"
-              }
-            },
-            {
-              "label": "b",
-              "question": "Perform 3 iterations of the Newton-Raphson method starting with $p_0 = 3$, rounding each iterate to 6 decimal places.",
-              "answer": "$p_1 = 2.360000, \\; p_2 = 2.127197, \\; p_3 = 2.095136$",
-              "solutionTr": "Newton-Raphson formülü: $p_{k+1} = p_k - \\frac{p_k^3 - 2p_k - 5}{3p_k^2 - 2}$. Python çıktısı (6 basamak yuvarlama): $p_1 = 2.360000$, $p_2 = 2.127197$, $p_3 = 2.095136$.",
-              "points": 8,
-              "source": {
-                "file": "10_Root_finding_2025.pdf",
-                "location": "Sayfa 32–33"
-              }
-            },
-            {
-              "label": "c",
-              "question": "State the order of convergence $R$ at this simple root and compute the theoretical asymptotic error constant $A$ (rounded to 4 decimal places) using $p \\approx 2.094551$.",
-              "answer": "$R = 2$ (quadratic), $A = 0.5630$",
-              "solutionTr": "Basit kökte Newton-Raphson quadratic ($R=2$) yakınsar ve $A = \\frac{|f''(p)|}{2|f'(p)|} = \\frac{|6p|}{2|3p^2-2|}$. $p = 2.094551$ için $A = \\frac{12.567306}{2(11.161432)} = 0.56298 \\approx 0.5630$ bulunur (tam kök $p \\approx 2.09455148$ ile de $A = \\frac{12.567309}{2(11.161438)} = 0.56298 \\approx 0.5630$).",
-              "points": 6,
-              "source": {
-                "file": "10_Root_finding_2025.pdf",
-                "location": "Sayfa 41"
-              }
-            }
-          ],
-          "source": {
-            "file": "10_Root_finding_2025.pdf",
-            "location": "Sayfa 8, 31–41"
-          },
-          "isNew": false
-        },
-        {
-          "id": "cse317-e1-q05",
-          "type": "multipart",
-          "topic": "Composite Numerical Integration",
-          "points": 20,
-          "stem": "Consider the definite integral $I = \\int_0^2 \\frac{1}{x+1}\\,dx$.",
-          "parts": [
-            {
-              "label": "a",
-              "question": "Approximate $I$ using the Composite Trapezoidal rule with $N = 2$ subintervals ($h = 1$), rounded to 4 decimal places.",
-              "answer": "$T(f, 1) = 1.1667$",
-              "solutionTr": "Düğümler $x_0=0, x_1=1, x_2=2$. Formül: $T(f,1) = \\frac{1}{2}[f(0) + f(2) + 2f(1)] = \\frac{1}{2}[1 + \\frac{1}{3} + 2(\\frac{1}{2})] = \\frac{7}{6} \\approx 1.1667$.",
-              "points": 6,
-              "source": {
-                "file": "12_Numerical_Integration_2025.pdf",
-                "location": "Sayfa 44–45"
-              }
-            },
-            {
-              "label": "b",
-              "question": "Approximate $I$ using the Composite Simpson's rule with $2N = 4$ subintervals ($h = 0.5$), rounded to 4 decimal places.",
-              "answer": "$S(f, 0.5) = 1.1000$",
-              "solutionTr": "Düğümler $x_0=0, x_1=0.5, x_2=1, x_3=1.5, x_4=2$. Formül: $S(f,0.5) = \\frac{0.5}{3}[f(0)+f(2)+2f(1)+4(f(0.5)+f(1.5))] = \\frac{1}{6}[1 + \\frac{1}{3} + 1 + 4(\\frac{2}{3} + \\frac{2}{5})] = 1.1000$.",
-              "points": 8,
-              "source": {
-                "file": "12_Numerical_Integration_2025.pdf",
-                "location": "Sayfa 46–48, 54"
-              }
-            },
-            {
-              "label": "c",
-              "question": "Compute the exact value $I = \\ln 3$ and compare the absolute errors of parts (a) and (b) (rounded to 4 decimal places).",
-              "answer": "$I = 1.0986$; $|I - T| = 0.0681$, $|I - S| = 0.0014$",
-              "solutionTr": "Tam değer $I = \\ln(x+1)|_0^2 = \\ln 3 \\approx 1.098612$. Trapezoidal hatası $|1.098612 - 1.166667| = 0.0681$, Simpson hatası $|1.098612 - 1.100000| = 0.0014$ bulunur. $O(h^4)$ hata mertebesi nedeniyle Composite Simpson belirgin şekilde daha doğrudur.",
-              "points": 6,
-              "source": {
-                "file": "12_Numerical_Integration_2025.pdf",
-                "location": "Sayfa 56"
-              }
-            }
-          ],
-          "source": {
-            "file": "12_Numerical_Integration_2025.pdf",
-            "location": "Sayfa 44–56"
           },
           "isNew": false
         }

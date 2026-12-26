@@ -1,0 +1,75 @@
+{
+  "course": "cse414",
+  "courseFolder": "CSE414_System_Analysis_and_Design",
+  "updatedAt": "2026-12-26T22:05:44+03:00",
+  "fileCount": 7,
+  "includedCount": 6,
+  "contextCount": 1,
+  "excludedCount": 0,
+  "files": [
+    {
+      "path": "Quiz_ve_Sinavlar/Systems Analysis and Design Quiz (1).docx",
+      "fileName": "Systems Analysis and Design Quiz (1).docx",
+      "sha256": "47dcde324ffbd8e56b54e1aaffddf12a2bdb11ed2b52a731893f0b057337eb9b",
+      "sizeBytes": 63301,
+      "status": "included",
+      "summarized": true,
+      "paragraphs": 56
+    },
+    {
+      "path": "Quiz_ve_Sinavlar/Systems_Analysis_Quiz_Answer_Key.docx",
+      "fileName": "Systems_Analysis_Quiz_Answer_Key.docx",
+      "sha256": "88373bbc84f24dc211fbeff51868ca11d49ae7edb343d4d50f2f517e2293777d",
+      "sizeBytes": 49036,
+      "status": "included",
+      "summarized": true,
+      "paragraphs": 3
+    },
+    {
+      "path": "Sunumlar/2024_Chapter_8_new_WEEK_12  (1).pdf",
+      "fileName": "2024_Chapter_8_new_WEEK_12  (1).pdf",
+      "sha256": "23bfc8a253221bec09393678420a9d257e414476aa344d02104f2d45543cfc57",
+      "sizeBytes": 2295884,
+      "status": "included",
+      "summarized": true,
+      "pages": 68
+    },
+    {
+      "path": "Sunumlar/Lecture #5.pdf",
+      "fileName": "Lecture #5.pdf",
+      "sha256": "e74d1686abe4f4b79f0eac79781bb58af44c9440007fa090deb187943c5a4d70",
+      "sizeBytes": 2831263,
+      "status": "included",
+      "summarized": true,
+      "pages": 54
+    },
+    {
+      "path": "Sunumlar/WEEK_1_Organizational Issues_12_02_2024.pdf",
+      "fileName": "WEEK_1_Organizational Issues_12_02_2024.pdf",
+      "sha256": "21a8909c5db069bb4f67a8b43de306b90507cc181f98234f322d2f7412109a61",
+      "sizeBytes": 391066,
+      "status": "context",
+      "summarized": false,
+      "pages": 12,
+      "notes": "Bağlam dosyası (Syllabus / Organizational Issues); özet ve soru üretilmez."
+    },
+    {
+      "path": "Sunumlar/WEEK_3_Lecture #2.pptx",
+      "fileName": "WEEK_3_Lecture #2.pptx",
+      "sha256": "8fa4ba494661f788c3bcbcff12cf38a6e8c46c03c1da007485424486631a7786",
+      "sizeBytes": 4981022,
+      "status": "included",
+      "summarized": true,
+      "slides": 87
+    },
+    {
+      "path": "Sunumlar/WEEK_4_Lecture #4_identifying_and_selecting_systems_development_projects.pdf",
+      "fileName": "WEEK_4_Lecture #4_identifying_and_selecting_systems_development_projects.pdf",
+      "sha256": "4c86b83499d51af8b61641fe3ee7d8b9c45c07ba67a2ad13e258362259528613",
+      "sizeBytes": 1849411,
+      "status": "included",
+      "summarized": true,
+      "pages": 56
+    }
+  ]
+}

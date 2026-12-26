@@ -10,6 +10,7 @@ Kullanım:
   python scripts/extract_course_sources.py --read ".tmp/cse317_text/01_Preliminaries.pdf.txt" --start-page 1 --end-page 15
 """
 import argparse
+import collections
 import datetime
 import hashlib
 import json
@@ -73,10 +74,8 @@ def count_units(path: Path):
     return None, "unknown"
 
 
-def ocr_pdf_page(page, dpi: int = 200) -> str:
+def ocr_image_bytes(img_bytes: bytes) -> str:
     engine = get_ocr_engine()
-    pix = page.get_pixmap(dpi=dpi)
-    img_bytes = pix.tobytes("png")
     result, _ = engine(img_bytes)
     if not result:
         return ""
@@ -84,19 +83,58 @@ def ocr_pdf_page(page, dpi: int = 200) -> str:
     return "\n".join(lines)
 
 
+def ocr_pdf_page(page, dpi: int = 200) -> str:
+    pix = page.get_pixmap(dpi=dpi)
+    return ocr_image_bytes(pix.tobytes("png"))
+
+
+def upscale_image_bytes_if_needed(img_bytes: bytes, min_width: int = 900) -> bytes:
+    """Küçük gömülü PPTX görsellerini OCR öncesi yaklaşık 200 DPI eşdeğerine büyütür."""
+    if pymupdf is None:
+        return img_bytes
+    try:
+        pix = pymupdf.Pixmap(img_bytes)
+        if pix.alpha:
+            pix = pymupdf.Pixmap(pymupdf.csRGB, pix)
+        if pix.width < min_width and pix.width > 0:
+            scale = min(4.0, max(2.0, min_width / float(pix.width)))
+            doc = pymupdf.open()
+            page = doc.new_page(width=pix.width, height=pix.height)
+            page.insert_image(page.rect, stream=img_bytes)
+            hi = page.get_pixmap(matrix=pymupdf.Matrix(scale, scale))
+            out = hi.tobytes("png")
+            doc.close()
+            return out
+        return pix.tobytes("png")
+    except Exception:
+        return img_bytes
+
+
 def extract_pdf_to_text(path: Path, out_file: Path, low_text_threshold: int = 35, ocr_images: bool = False):
     doc = pymupdf.open(str(path))
     total = len(doc)
+    # 5 veya daha fazla sayfada tekrarlanan şablon görsellerini (logo/altbilgi) tespit et
+    xref_counts = collections.Counter()
+    page_xrefs = []
+    for page in doc:
+        xrefs = {img[0] for img in page.get_images(full=True)}
+        page_xrefs.append(xrefs)
+        for xr in xrefs:
+            xref_counts[xr] += 1
+    template_xrefs = {xr for xr, cnt in xref_counts.items() if cnt >= 5}
+
     ocr_pages = []
     empty_pages = []
     chunks = [f"# FILE: {path.name} ({total} pages)\n"]
     for idx, page in enumerate(doc, start=1):
         txt = page.get_text("text").strip()
-        n_imgs = len(page.get_images())
-        chunks.append(f"\n=== Sayfa {idx} (chars={len(txt)}, imgs={n_imgs}) ===\n")
+        xrefs = page_xrefs[idx - 1]
+        n_imgs = len(xrefs)
+        non_tpl_imgs = xrefs - template_xrefs
+        chunks.append(f"\n=== Sayfa {idx} (chars={len(txt)}, imgs={n_imgs}, content_imgs={len(non_tpl_imgs)}) ===\n")
         if txt:
             chunks.append(txt + "\n")
-        need_ocr = len(txt) < low_text_threshold or (ocr_images and n_imgs > 0)
+        need_ocr = len(txt) < low_text_threshold or (ocr_images and len(non_tpl_imgs) > 0)
         if need_ocr:
             try:
                 ocr_txt = ocr_pdf_page(page, dpi=200)
@@ -112,7 +150,138 @@ def extract_pdf_to_text(path: Path, out_file: Path, low_text_threshold: int = 35
     doc.close()
     out_file.parent.mkdir(parents=True, exist_ok=True)
     out_file.write_text("".join(chunks), encoding="utf-8")
-    return {"pages": total, "ocrPages": ocr_pages, "emptyPages": empty_pages}
+    return {"pages": total, "ocrPages": ocr_pages, "emptyPages": empty_pages, "templateImagesSkipped": len(template_xrefs)}
+
+
+def _collect_pptx_shapes(shapes, texts: list, pic_blobs: list):
+    for sh in shapes:
+        # Picture shape (MSO_SHAPE_TYPE.PICTURE == 13)
+        if getattr(sh, "shape_type", None) == 13:
+            try:
+                blob = sh.image.blob
+                digest = hashlib.sha256(blob).hexdigest()
+                pic_blobs.append((digest, blob))
+            except Exception:
+                pass
+        if getattr(sh, "has_text_frame", False):
+            tf_txt = sh.text_frame.text.strip()
+            if tf_txt:
+                texts.append(tf_txt)
+        if getattr(sh, "has_table", False):
+            for row in sh.table.rows:
+                row_txt = " | ".join(c.text.strip().replace("\n", " ") for c in row.cells)
+                if row_txt.strip(" |"):
+                    texts.append("[Tablo] " + row_txt)
+        if hasattr(sh, "shapes"):
+            _collect_pptx_shapes(sh.shapes, texts, pic_blobs)
+
+
+def extract_pptx_to_text(path: Path, out_file: Path, low_text_threshold: int = 35, ocr_images: bool = False):
+    prs = Presentation(str(path))
+    total = len(prs.slides)
+    slides_data = []
+    blob_counts = collections.Counter()
+
+    for slide in prs.slides:
+        texts = []
+        pic_blobs = []
+        _collect_pptx_shapes(slide.shapes, texts, pic_blobs)
+        notes = ""
+        if slide.has_notes_slide and slide.notes_slide.notes_text_frame is not None:
+            notes = slide.notes_slide.notes_text_frame.text.strip()
+        unique_digests = {d for d, _ in pic_blobs}
+        for d in unique_digests:
+            blob_counts[d] += 1
+        slides_data.append((texts, pic_blobs, notes))
+
+    template_blobs = {d for d, cnt in blob_counts.items() if cnt >= 5}
+    ocr_slides = []
+    empty_slides = []
+    notes_count = 0
+    chunks = [f"# FILE: {path.name} ({total} slides)\n"]
+
+    for idx, (texts, pic_blobs, notes) in enumerate(slides_data, start=1):
+        body_txt = "\n".join(texts).strip()
+        non_tpl_blobs = [(d, b) for d, b in pic_blobs if d not in template_blobs]
+        if notes:
+            notes_count += 1
+        chunks.append(
+            f"\n=== Slayt {idx} (chars={len(body_txt)}, pics={len(pic_blobs)}, "
+            f"content_pics={len(non_tpl_blobs)}, notes={len(notes)}) ===\n"
+        )
+        if body_txt:
+            chunks.append(body_txt + "\n")
+        if notes:
+            chunks.append(f"[Konuşmacı Notu Slayt {idx}]\n{notes}\n")
+
+        combined_len = len(body_txt) + len(notes)
+        need_ocr = (combined_len < low_text_threshold and len(pic_blobs) > 0) or (ocr_images and len(non_tpl_blobs) > 0)
+        if need_ocr:
+            ocr_parts = []
+            seen_d = set()
+            targets = non_tpl_blobs if non_tpl_blobs else pic_blobs
+            for d, blob in targets:
+                if d in seen_d:
+                    continue
+                seen_d.add(d)
+                try:
+                    up = upscale_image_bytes_if_needed(blob, min_width=900)
+                    txt_o = ocr_image_bytes(up).strip()
+                    if txt_o:
+                        ocr_parts.append(txt_o)
+                except Exception as exc:
+                    ocr_parts.append(f"[OCR HATA: {exc}]")
+            if ocr_parts:
+                ocr_slides.append(idx)
+                chunks.append(f"[OCR Slayt {idx}]\n" + "\n---\n".join(ocr_parts) + "\n")
+            elif combined_len < low_text_threshold:
+                empty_slides.append(idx)
+                chunks.append(f"[BOŞ/METİNSİZ Slayt {idx}: OCR metin bulamadı]\n")
+        elif combined_len == 0:
+            empty_slides.append(idx)
+            chunks.append(f"[BOŞ/METİNSİZ Slayt {idx}]\n")
+
+    out_file.parent.mkdir(parents=True, exist_ok=True)
+    out_file.write_text("".join(chunks), encoding="utf-8")
+    return {
+        "slides": total,
+        "notesSlides": notes_count,
+        "ocrSlides": ocr_slides,
+        "emptySlides": empty_slides,
+        "templateImagesSkipped": len(template_blobs),
+    }
+
+
+def extract_docx_to_text(path: Path, out_file: Path):
+    doc = DocxDocument(str(path))
+    total_paras = len(doc.paragraphs)
+    total_tables = len(doc.tables)
+    chunks = [f"# FILE: {path.name} ({total_paras} paragraphs, {total_tables} tables)\n"]
+    non_empty = 0
+    for idx, p in enumerate(doc.paragraphs, start=1):
+        txt = p.text.strip()
+        if not txt:
+            continue
+        non_empty += 1
+        chunks.append(f"\n=== Paragraf {idx} ===\n{txt}\n")
+    for t_idx, table in enumerate(doc.tables, start=1):
+        chunks.append(f"\n=== Tablo {t_idx} (rows={len(table.rows)}) ===\n")
+        for r_idx, row in enumerate(table.rows, start=1):
+            row_txt = " | ".join(c.text.strip().replace("\n", " ") for c in row.cells)
+            chunks.append(f"Satır {r_idx}: {row_txt}\n")
+    out_file.parent.mkdir(parents=True, exist_ok=True)
+    out_file.write_text("".join(chunks), encoding="utf-8")
+    return {"paragraphs": total_paras, "nonEmptyParagraphs": non_empty, "tables": total_tables}
+
+
+def extract_text_lines(path: Path, out_file: Path):
+    lines = path.read_text(encoding="utf-8", errors="replace").splitlines()
+    chunks = [f"# FILE: {path.name} ({len(lines)} lines)\n"]
+    for idx, line in enumerate(lines, start=1):
+        chunks.append(f"\n=== Satır {idx} ===\n{line}\n")
+    out_file.parent.mkdir(parents=True, exist_ok=True)
+    out_file.write_text("".join(chunks), encoding="utf-8")
+    return {"lines": len(lines)}
 
 
 def build_manifest(course_dir: Path, course_code: str, excludes: set, contexts: set, duplicates: set):
@@ -176,13 +345,14 @@ def build_manifest(course_dir: Path, course_code: str, excludes: set, contexts: 
 
 def read_page_range(extracted_file: Path, start_page: int, end_page: int):
     content = extracted_file.read_text(encoding="utf-8")
-    parts = re.split(r"(?=\n=== Sayfa \d+ )", content)
-    header = parts[0] if parts and not parts[0].lstrip().startswith("=== Sayfa ") else ""
+    unit_re = r"(?:Sayfa|Slayt|Paragraf|Tablo|Satır)"
+    parts = re.split(rf"(?=\n=== {unit_re} \d+ )", content)
+    header = parts[0] if parts and not re.match(rf"\s*=== {unit_re} ", parts[0]) else ""
     out = []
     if header.strip():
         out.append(header.strip())
     for p in parts:
-        m = re.match(r"\s*=== Sayfa (\d+) ", p)
+        m = re.match(rf"\s*=== {unit_re} (\d+) ", p)
         if not m:
             continue
         pnum = int(m.group(1))
@@ -240,18 +410,38 @@ def main():
         for root, _, filenames in os.walk(course_dir):
             for fn in sorted(filenames):
                 fp = Path(root) / fn
-                if fp.suffix.lower() != ".pdf":
+                ext = fp.suffix.lower()
+                if ext not in SUPPORTED_EXTS:
                     continue
                 rel = fp.relative_to(course_dir).as_posix()
                 if fn in excludes or rel in excludes or fn in contexts or rel in contexts or fn in duplicates or rel in duplicates:
                     continue
                 safe_name = fn + ".txt"
-                res = extract_pdf_to_text(fp, out_dir / safe_name, ocr_images=args.ocr_images)
+                out_file = out_dir / safe_name
+                if ext == ".pdf":
+                    res = extract_pdf_to_text(fp, out_file, ocr_images=args.ocr_images)
+                    print(
+                        f"Extracted PDF: {rel} -> {res['pages']}p | "
+                        f"ocrPages={res['ocrPages']} | emptyPages={res['emptyPages']} | "
+                        f"tplSkipped={res['templateImagesSkipped']}"
+                    )
+                elif ext == ".pptx":
+                    res = extract_pptx_to_text(fp, out_file, ocr_images=args.ocr_images)
+                    print(
+                        f"Extracted PPTX: {rel} -> {res['slides']}s (notes={res['notesSlides']}) | "
+                        f"ocrSlides={res['ocrSlides']} | emptySlides={res['emptySlides']} | "
+                        f"tplSkipped={res['templateImagesSkipped']}"
+                    )
+                elif ext == ".docx":
+                    res = extract_docx_to_text(fp, out_file)
+                    print(
+                        f"Extracted DOCX: {rel} -> {res['paragraphs']}p ({res['nonEmptyParagraphs']} non-empty) | "
+                        f"tables={res['tables']}"
+                    )
+                else:
+                    res = extract_text_lines(fp, out_file)
+                    print(f"Extracted TXT/CSV: {rel} -> {res['lines']} lines")
                 report.append((rel, res))
-                print(
-                    f"Extracted: {rel} -> {res['pages']}p | "
-                    f"ocrPages={res['ocrPages']} | emptyPages={res['emptyPages']}"
-                )
         (out_dir / "_extract_report.json").write_text(
             json.dumps({r[0]: r[1] for r in report}, ensure_ascii=False, indent=2),
             encoding="utf-8",

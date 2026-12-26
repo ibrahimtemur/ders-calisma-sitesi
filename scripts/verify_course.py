@@ -19,6 +19,14 @@ import sys
 from pathlib import Path
 
 import pymupdf
+try:
+    from pptx import Presentation
+except ImportError:
+    Presentation = None
+try:
+    from docx import Document as DocxDocument
+except ImportError:
+    DocxDocument = None
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
@@ -203,6 +211,8 @@ def verify_course(course_code: str, check_clean: bool = False) -> int:
             errors.append(f"Diskte bulunmayan manifest dosyaları: {extra}")
 
     pdf_page_counts = {}
+    pptx_slide_counts = {}
+    docx_info = {}
     txt_line_counts = {}
     file_name_to_path = {}
     for rel, fp in disk_files.items():
@@ -212,11 +222,18 @@ def verify_course(course_code: str, check_clean: bool = False) -> int:
             actual_hash = sha256_file(fp)
             if actual_hash != mf.get("sha256"):
                 errors.append(f"SHA-256 uyuşmazlığı: {rel}")
-        if fp.suffix.lower() == ".pdf":
+        ext = fp.suffix.lower()
+        if ext == ".pdf":
             doc = pymupdf.open(str(fp))
             pdf_page_counts[fp.name] = len(doc)
             doc.close()
-        elif fp.suffix.lower() in {".txt", ".csv"}:
+        elif ext == ".pptx" and Presentation is not None:
+            prs = Presentation(str(fp))
+            pptx_slide_counts[fp.name] = len(prs.slides)
+        elif ext == ".docx" and DocxDocument is not None:
+            d = DocxDocument(str(fp))
+            docx_info[fp.name] = (len(d.paragraphs), [len(t.rows) for t in d.tables])
+        elif ext in {".txt", ".csv"}:
             with fp.open("r", encoding="utf-8", errors="replace") as fh:
                 txt_line_counts[fp.name] = sum(1 for _ in fh)
 
@@ -265,6 +282,39 @@ def verify_course(course_code: str, check_clean: bool = False) -> int:
                 for a, b in ranges:
                     if a < 1 or b < a or b > total_p:
                         errors.append(f"Geçersiz sayfa aralığı ({ctx}): {fn} {loc} (1..{total_p})")
+            elif fn in pptx_slide_counts:
+                total_s = pptx_slide_counts[fn]
+                ranges = parse_locations(loc)
+                if not ranges:
+                    errors.append(f"Slayt numarası okunamadı ({ctx}): {fn} -> {loc}")
+                for a, b in ranges:
+                    if a < 1 or b < a or b > total_s:
+                        errors.append(f"Geçersiz slayt aralığı ({ctx}): {fn} {loc} (1..{total_s})")
+            elif fn in docx_info:
+                n_paras, table_rows = docx_info[fn]
+                matched_any = False
+                pm = re.search(r"Paragraf\s+(\d+)(?:\s*[–-]\s*(\d+))?", loc, re.IGNORECASE)
+                if pm:
+                    matched_any = True
+                    a = int(pm.group(1))
+                    b = int(pm.group(2)) if pm.group(2) else a
+                    if a < 1 or b < a or b > n_paras:
+                        errors.append(f"Geçersiz paragraf aralığı ({ctx}): {fn} {loc} (1..{n_paras})")
+                tm = re.search(r"Tablo\s+(\d+)", loc, re.IGNORECASE)
+                if tm:
+                    matched_any = True
+                    t_idx = int(tm.group(1))
+                    if t_idx < 1 or t_idx > len(table_rows):
+                        errors.append(f"Geçersiz tablo numarası ({ctx}): {fn} {loc} (1..{len(table_rows)})")
+                    else:
+                        rm = re.search(r"Satır\s+(\d+)(?:\s*[–-]\s*(\d+))?", loc, re.IGNORECASE)
+                        if rm:
+                            ra = int(rm.group(1))
+                            rb = int(rm.group(2)) if rm.group(2) else ra
+                            if ra < 1 or rb < ra or rb > table_rows[t_idx - 1]:
+                                errors.append(f"Geçersiz tablo satır aralığı ({ctx}): {fn} {loc} (1..{table_rows[t_idx - 1]})")
+                if not matched_any:
+                    errors.append(f"DOCX konumu okunamadı ({ctx}): {fn} -> {loc}")
             elif fn in txt_line_counts:
                 total_l = txt_line_counts[fn]
                 ranges = parse_locations(loc)
@@ -296,7 +346,7 @@ def verify_course(course_code: str, check_clean: bool = False) -> int:
 
     for sm in data.get("summaries", []):
         check_id(sm.get("id"), "summary")
-        if course_code == "cse305":
+        if course_code in {"cse305", "cse414"}:
             if not sm.get("topics"):
                 errors.append(f"{sm.get('id')}: topics boş")
             if not sm.get("definitions"):
@@ -309,8 +359,10 @@ def verify_course(course_code: str, check_clean: bool = False) -> int:
             for i, item in enumerate(sm.get(grp, [])):
                 check_source(item.get("source"), f"{sm['id']}.{grp}[{i}]")
         for i, d in enumerate(sm.get("definitions", [])):
+            if course_code == "cse414":
+                check_en_field(d.get("termEn", ""), f"{sm['id']}.definitions[{i}].termEn")
             check_tr_field(d.get("textTr"), f"{sm['id']}.definitions[{i}].textTr")
-            if course_code == "cse305" and not TR_CHARS.search(d.get("textTr", "")):
+            if course_code in {"cse305", "cse414"} and not TR_CHARS.search(d.get("textTr", "")):
                 warnings.append(f"{sm['id']}.definitions[{i}].textTr Türkçe karakter içermiyor")
         for i, h in enumerate(sm.get("highlights", [])):
             check_tr_field(h.get("textTr"), f"{sm['id']}.highlights[{i}].textTr")
@@ -337,6 +389,8 @@ def verify_course(course_code: str, check_clean: bool = False) -> int:
 
     ex_mcq_counts = collections.defaultdict(collections.Counter)
     exam_mcq_counts = collections.defaultdict(collections.Counter)
+    per_exam_mcq_summary = []
+    all_question_tokens = []
 
     for ex in data.get("exercises", []):
         check_id(ex.get("id"), "exercise")
@@ -346,6 +400,7 @@ def verify_course(course_code: str, check_clean: bool = False) -> int:
         if stem_key in seen_stems:
             errors.append(f"Tekrar alıştırma sorusu: {ex['id']}")
         seen_stems.add(stem_key)
+        all_question_tokens.append((ex["id"], set(re.findall(r"[a-z0-9]+", stem_key))))
         check_tr_field(ex.get("explanationTr"), f"{ex['id']}.explanationTr")
         if ex.get("type") == "mcq":
             opts = ex.get("options", [])
@@ -367,18 +422,20 @@ def verify_course(course_code: str, check_clean: bool = False) -> int:
                                 errors.append(f"{ex['id']}: doğru şık ({oi}) için optionExplanationsTr null/boş olmalı")
                         elif not (isinstance(oe, str) and len(oe.strip()) >= 5):
                             errors.append(f"{ex['id']}: yanlış şık açıklaması eksik (index {oi})")
+        else:
+            check_en_field(str(ex.get("correctAnswer", "")), f"{ex['id']}.correctAnswer")
 
     exams = data.get("exams", [])
-    if course_code in {"cse317", "cse305"}:
+    if course_code in {"cse317", "cse305", "cse414"}:
         if len(exams) != 5:
             errors.append(f"{course_code.upper()} tam olarak 5 deneme olmalı, bulunan: {len(exams)}")
-    if course_code == "cse305":
+    if course_code in {"cse305", "cse414"}:
         exp_nums = [1, 2, 3, 4, 5]
-        exp_ids = [f"cse305-e{i}" for i in exp_nums]
+        exp_ids = [f"{course_code}-e{i}" for i in exp_nums]
         if [e.get("number") for e in exams] != exp_nums:
-            errors.append(f"CSE305 exams number dizisi [1,2,3,4,5] olmalı")
+            errors.append(f"{course_code.upper()} exams number dizisi [1,2,3,4,5] olmalı")
         if [e.get("id") for e in exams] != exp_ids:
-            errors.append(f"CSE305 exams id dizisi {exp_ids} olmalı")
+            errors.append(f"{course_code.upper()} exams id dizisi {exp_ids} olmalı")
     total_parts = 0
     total_rubric_items = 0
     for exam in exams:
@@ -392,6 +449,15 @@ def verify_course(course_code: str, check_clean: bool = False) -> int:
             q_sum = sum(q.get("points", 0) for q in qs)
             if q_sum != 100:
                 errors.append(f"{exam['id']}: soru puanları toplamı ({q_sum}) != 100")
+        elif course_code == "cse414":
+            if len(qs) != 25:
+                errors.append(f"{exam['id']}: 25 çoktan seçmeli soru olmalı, bulunan: {len(qs)}")
+            if exam.get("totalPoints") != 100:
+                errors.append(f"{exam['id']}: totalPoints 100 olmalı")
+            q_sum = sum(q.get("points", 0) for q in qs)
+            if q_sum != 100:
+                errors.append(f"{exam['id']}: soru puanları toplamı ({q_sum}) != 100")
+        this_exam_counts = collections.defaultdict(collections.Counter)
         for q in qs:
             check_id(q.get("id"), exam["id"])
             check_source(q.get("source"), q["id"])
@@ -400,6 +466,7 @@ def verify_course(course_code: str, check_clean: bool = False) -> int:
                 corr = q.get("correctIndex")
                 if isinstance(corr, int) and 0 <= corr < len(opts):
                     exam_mcq_counts[len(opts)][corr] += 1
+                    this_exam_counts[len(opts)][corr] += 1
                 else:
                     errors.append(f"{q['id']}: geçersiz correctIndex ({corr})")
                 oex = q.get("optionExplanationsTr")
@@ -412,6 +479,25 @@ def verify_course(course_code: str, check_clean: bool = False) -> int:
                                 errors.append(f"{q['id']}: doğru şık ({oi}) için optionExplanationsTr null/boş olmalı")
                         elif not (isinstance(oe, str) and len(oe.strip()) >= 5):
                             errors.append(f"{q['id']}: yanlış şık açıklaması eksik (index {oi})")
+                        elif course_code == "cse414" and (len(oe.strip()) < 12 or not TR_CHARS.search(oe)):
+                            errors.append(f"{q['id']}: yanlış şık açıklaması çok kısa veya Türkçe karakter eksik (index {oi})")
+                if course_code == "cse414":
+                    if q.get("points") != 4:
+                        errors.append(f"{q['id']}: points 4 olmalı, bulunan: {q.get('points')}")
+                    if len(opts) != 4:
+                        errors.append(f"{q['id']}: tam olarak 4 şık olmalı, bulunan: {len(opts)}")
+                    q_txt = q.get("question", "")
+                    check_en_field(q_txt, f"{q['id']}.question")
+                    for oi, opt in enumerate(opts):
+                        check_en_field(opt, f"{q['id']}.options[{oi}]")
+                    check_tr_field(q.get("explanationTr"), f"{q['id']}.explanationTr")
+                    if not TR_CHARS.search(q.get("explanationTr", "")):
+                        errors.append(f"{q['id']}.explanationTr Türkçe karakter içermiyor")
+                    skey = re.sub(r"\s+", " ", q_txt.strip().lower())
+                    if skey in seen_stems:
+                        errors.append(f"Tekrar sınav sorusu: {q['id']}")
+                    seen_stems.add(skey)
+                    all_question_tokens.append((q["id"], set(re.findall(r"[a-z0-9]+", skey))))
             if course_code == "cse317":
                 if q.get("type") != "multipart":
                     errors.append(f"{q['id']}: type 'multipart' olmalı")
@@ -472,6 +558,29 @@ def verify_course(course_code: str, check_clean: bool = False) -> int:
                         for ti, term in enumerate(terms):
                             check_en_field(term, f"{q['id']} rubrik {r.get('id')}.termsEn[{ti}]")
                     check_source(r.get("source"), f"{q['id']} rubrik {r.get('id')}")
+            elif course_code == "cse414":
+                if q.get("type") != "mcq":
+                    errors.append(f"{q['id']}: type 'mcq' olmalı")
+        if course_code == "cse414" and this_exam_counts:
+            p_str = check_mcq_balance(this_exam_counts, f"{exam['id']} MCQ")
+            per_exam_mcq_summary.append(f"{exam['id']}: [{p_str}]")
+            cnt4 = this_exam_counts.get(4, {})
+            if len(qs) == 25 and any(cnt4.get(i, 0) not in {6, 7} for i in range(4)):
+                errors.append(f"{exam['id']}: 25 soruluk MCQ denemede her şık 6 veya 7 olmalı, bulunan: {dict(cnt4)}")
+
+    if course_code == "cse414":
+        for i in range(len(all_question_tokens)):
+            id1, t1 = all_question_tokens[i]
+            if not t1:
+                continue
+            for j in range(i + 1, len(all_question_tokens)):
+                id2, t2 = all_question_tokens[j]
+                if not t2:
+                    continue
+                inter = len(t1 & t2)
+                union = len(t1 | t2)
+                if union and (inter / union) > 0.82:
+                    errors.append(f"Yakın kopya soru tespit edildi ({inter/union:.2f}): {id1} <-> {id2}")
 
     ex_dist_str = check_mcq_balance(ex_mcq_counts, "alıştırma MCQ")
     exam_dist_str = check_mcq_balance(exam_mcq_counts, "sınav MCQ")
@@ -496,12 +605,16 @@ def verify_course(course_code: str, check_clean: bool = False) -> int:
     print(f"Alıştırma soruları : {len(data.get('exercises', []))}")
     if course_code == "cse305":
         print(f"Deneme sınavları   : {len(exams)} (toplam {sum(len(e.get('questions', [])) for e in exams)} senaryo sorusu, {total_rubric_items} rubrik maddesi)")
+    elif course_code == "cse414":
+        print(f"Deneme sınavları   : {len(exams)} (toplam {sum(len(e.get('questions', [])) for e in exams)} çoktan seçmeli soru)")
     else:
         print(f"Deneme sınavları   : {len(exams)} (toplam {sum(len(e.get('questions', [])) for e in exams)} ana soru, {total_parts} alt şık)")
     if ex_dist_str:
         print(f"Alıştırma MCQ dağıt.: {ex_dist_str}")
     if exam_dist_str:
         print(f"Sınav MCQ dağıt.   : {exam_dist_str}")
+    for line in per_exam_mcq_summary:
+        print(f"  - {line}")
     print(f"Doğrulanan kaynak  : {src_checked} referans (tümü diskte ve sayfa/satır aralığında)")
     print(f"KaTeX render testi : {katex_count} ifade yerel katex.min.js ile sınandı")
     print(f"İsim sızıntı testi : {len(excluded_names)} hariç listedeki ad tarandı, sızıntı={len(leaked_names)}")

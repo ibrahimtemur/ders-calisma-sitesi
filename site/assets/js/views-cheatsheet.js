@@ -83,12 +83,22 @@
     desk.appendChild(buildSheet("ARKA YÜZ — SAYFA 2/2 (ÖNCELİK 2–3)", backItems, "back"));
     container.appendChild(desk);
 
-    /* Render sonrası A4 taşma kontrolü */
+    /* Render sonrası A4 taşma ve doluluk kontrolü */
     window.requestAnimationFrame(function () {
       desk.querySelectorAll(".a4-page").forEach(function (page) {
-        var warn = page.parentElement && page.parentElement.querySelector(".a4-overflow-warn");
-        if (warn) {
-          warn.hidden = page.scrollHeight <= page.clientHeight + 2;
+        var wrap = page.parentElement;
+        var warn = wrap && wrap.querySelector(".a4-overflow-warn");
+        var fillEl = wrap && wrap.querySelector(".a4-fill-pct");
+        var overflow = page.scrollHeight > page.clientHeight + 2 || page.scrollWidth > page.clientWidth + 2;
+        if (warn) warn.hidden = !overflow;
+        if (fillEl) {
+          var cs = window.getComputedStyle(page);
+          var padY = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
+          var head = page.querySelector(".a4-page-head");
+          var cols = page.querySelector(".a4-columns");
+          var used = padY + (head ? head.offsetHeight + 5 : 0) + (cols ? cols.offsetHeight : 0);
+          var pct = page.clientHeight ? Math.min(100, Math.round((used / page.clientHeight) * 100)) : 0;
+          fillEl.textContent = "· %" + pct + " dolu";
         }
       });
     });
@@ -96,8 +106,12 @@
 
   function buildSheet(title, items, side) {
     var warn = C.el("span", { class: "a4-overflow-warn", hidden: true, text: "TAŞMA VAR" });
+    var fill = C.el("span", { class: "a4-fill-pct muted", text: "" });
     var label = C.el("div", { class: "a4-sheet-label" }, [
-      C.el("span", { text: side === "front" ? "Ön Yüz (210×297 mm)" : "Arka Yüz (210×297 mm)" }),
+      C.el("span", {}, [
+        (side === "front" ? "Ön Yüz (210×297 mm · 3 Sütun) " : "Arka Yüz (210×297 mm · 3 Sütun) "),
+        fill
+      ]),
       warn
     ]);
 

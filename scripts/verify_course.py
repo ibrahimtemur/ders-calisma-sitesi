@@ -21,8 +21,9 @@ import pymupdf
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
 TR_CHARS = re.compile(r"[ğĞıİşŞçÇöÖüÜ]")
-PAGE_RANGE_RE = re.compile(r"(?:Sayfa|Slayt)\s+(\d+)(?:\s*[–-]\s*(\d+))?", re.IGNORECASE)
+PAGE_RANGE_RE = re.compile(r"(?:Sayfa|Slayt|Satır)\s+(\d+)(?:\s*[–-]\s*(\d+))?", re.IGNORECASE)
 EXT_URL_RE = re.compile(r"(https?://|\bfetch\s*\()", re.IGNORECASE)
+MATH_TOKEN_RE = re.compile(r"(\$\$[\s\S]+?\$\$|\$(?!\s)[^$\n]+?(?<!\s)\$)")
 
 
 def sha256_file(path: Path) -> str:
@@ -47,13 +48,58 @@ def load_course_data(course_code: str):
 
 def parse_locations(loc_str: str):
     nums = []
-    for part in re.split(r"[,;]+", loc_str):
-        m = re.search(r"(\d+)\s*(?:[–-]\s*(\d+))?", part)
-        if m:
-            start = int(m.group(1))
-            end = int(m.group(2)) if m.group(2) else start
-            nums.append((start, end))
+    if not loc_str or not re.search(r"\b(?:Sayfa|Slayt|Satır)\b", loc_str, re.IGNORECASE):
+        return nums
+    for m in re.finditer(r"(\d+)(?:\s*[–-]\s*(\d+))?", loc_str):
+        start = int(m.group(1))
+        end = int(m.group(2)) if m.group(2) else start
+        nums.append((start, end))
     return nums
+
+
+def verify_katex_render(course_code: str, data: dict, errors: list):
+    """Validate every math expression using local site/vendor/katex/katex.min.js."""
+    katex_path = SITE / "vendor" / "katex" / "katex.min.js"
+    if not katex_path.exists():
+        errors.append("Yerel katex.min.js bulunamadı")
+        return 0
+    tokens = []
+
+    def collect(txt, ctx):
+        if not txt or not isinstance(txt, str):
+            return
+        for m in MATH_TOKEN_RE.finditer(txt):
+            tok = m.group(0)
+            is_display = tok.startswith("$$")
+            expr = tok[2:-2].strip() if is_display else tok[1:-1].strip()
+            tokens.append({"ctx": ctx, "expr": expr, "display": is_display})
+
+    walk_strings(data, course_code, collect)
+    if not tokens:
+        return 0
+    node_script = (
+        "const fs=require('fs');"
+        f"const katex=require({json.dumps(str(katex_path))});"
+        "const items=JSON.parse(fs.readFileSync(0,'utf8'));"
+        "const errs=[];"
+        "for(const it of items){"
+        "  try{katex.renderToString(it.expr,{displayMode:it.display,throwOnError:true});}"
+        "  catch(e){errs.push(it.ctx+': '+e.message);}"
+        "}"
+        "console.log(JSON.stringify(errs));"
+    )
+    proc = subprocess.run(
+        ["node", "-e", node_script],
+        input=json.dumps(tokens),
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        check=True,
+    )
+    render_errs = json.loads(proc.stdout)
+    for re_err in render_errs:
+        errors.append(f"KaTeX render hatası: {re_err}")
+    return len(tokens)
 
 
 def extract_excluded_names(course_dir: Path, manifest: dict):
@@ -155,6 +201,7 @@ def verify_course(course_code: str, check_clean: bool = False) -> int:
             errors.append(f"Diskte bulunmayan manifest dosyaları: {extra}")
 
     pdf_page_counts = {}
+    txt_line_counts = {}
     file_name_to_path = {}
     for rel, fp in disk_files.items():
         file_name_to_path[fp.name] = fp
@@ -167,6 +214,9 @@ def verify_course(course_code: str, check_clean: bool = False) -> int:
             doc = pymupdf.open(str(fp))
             pdf_page_counts[fp.name] = len(doc)
             doc.close()
+        elif fp.suffix.lower() in {".txt", ".csv"}:
+            with fp.open("r", encoding="utf-8", errors="replace") as fh:
+                txt_line_counts[fp.name] = sum(1 for _ in fh)
 
     # 2. Summary coverage & exclusion checks
     included_rels = {f["path"] for f in manifest["files"] if f["status"] == "included"}
@@ -213,6 +263,14 @@ def verify_course(course_code: str, check_clean: bool = False) -> int:
                 for a, b in ranges:
                     if a < 1 or b < a or b > total_p:
                         errors.append(f"Geçersiz sayfa aralığı ({ctx}): {fn} {loc} (1..{total_p})")
+            elif fn in txt_line_counts:
+                total_l = txt_line_counts[fn]
+                ranges = parse_locations(loc)
+                if not ranges:
+                    errors.append(f"Satır numarası okunamadı ({ctx}): {fn} -> {loc}")
+                for a, b in ranges:
+                    if a < 1 or b < a or b > total_l:
+                        errors.append(f"Geçersiz satır aralığı ({ctx}): {fn} {loc} (1..{total_l})")
 
     # 4. Walk summaries, exercises, exams for ID uniqueness, sources, language
     seen_ids = set()
@@ -236,11 +294,22 @@ def verify_course(course_code: str, check_clean: bool = False) -> int:
 
     for sm in data.get("summaries", []):
         check_id(sm.get("id"), "summary")
+        if course_code == "cse305":
+            if not sm.get("topics"):
+                errors.append(f"{sm.get('id')}: topics boş")
+            if not sm.get("definitions"):
+                errors.append(f"{sm.get('id')}: definitions boş")
+            if not sm.get("highlights"):
+                errors.append(f"{sm.get('id')}: highlights boş")
+            if not sm.get("formulas") and not sm.get("noFormulas"):
+                errors.append(f"{sm.get('id')}: formulas boş ve noFormulas işaretli değil")
         for grp in ("topics", "definitions", "formulas", "highlights"):
             for i, item in enumerate(sm.get(grp, [])):
                 check_source(item.get("source"), f"{sm['id']}.{grp}[{i}]")
         for i, d in enumerate(sm.get("definitions", [])):
             check_tr_field(d.get("textTr"), f"{sm['id']}.definitions[{i}].textTr")
+            if course_code == "cse305" and not TR_CHARS.search(d.get("textTr", "")):
+                warnings.append(f"{sm['id']}.definitions[{i}].textTr Türkçe karakter içermiyor")
         for i, h in enumerate(sm.get("highlights", [])):
             check_tr_field(h.get("textTr"), f"{sm['id']}.highlights[{i}].textTr")
 
@@ -265,18 +334,29 @@ def verify_course(course_code: str, check_clean: bool = False) -> int:
                         errors.append(f"{ex['id']}: yanlış şık açıklaması eksik (index {oi})")
 
     exams = data.get("exams", [])
-    if course_code == "cse317":
+    if course_code in {"cse317", "cse305"}:
         if len(exams) != 5:
-            errors.append(f"CSE317 tam olarak 5 deneme olmalı, bulunan: {len(exams)}")
+            errors.append(f"{course_code.upper()} tam olarak 5 deneme olmalı, bulunan: {len(exams)}")
+    if course_code == "cse305":
+        exp_nums = [1, 2, 3, 4, 5]
+        exp_ids = [f"cse305-e{i}" for i in exp_nums]
+        if [e.get("number") for e in exams] != exp_nums:
+            errors.append(f"CSE305 exams number dizisi [1,2,3,4,5] olmalı")
+        if [e.get("id") for e in exams] != exp_ids:
+            errors.append(f"CSE305 exams id dizisi {exp_ids} olmalı")
     total_parts = 0
+    total_rubric_items = 0
     for exam in exams:
         check_id(exam.get("id"), "exam")
         qs = exam.get("questions", [])
-        if course_code == "cse317":
+        if course_code in {"cse317", "cse305"}:
             if len(qs) != 5:
                 errors.append(f"{exam['id']}: 5 ana soru olmalı, bulunan: {len(qs)}")
             if exam.get("totalPoints") != 100:
                 errors.append(f"{exam['id']}: totalPoints 100 olmalı")
+            q_sum = sum(q.get("points", 0) for q in qs)
+            if q_sum != 100:
+                errors.append(f"{exam['id']}: soru puanları toplamı ({q_sum}) != 100")
         for q in qs:
             check_id(q.get("id"), exam["id"])
             check_source(q.get("source"), q["id"])
@@ -297,9 +377,53 @@ def verify_course(course_code: str, check_clean: bool = False) -> int:
                     check_source(p.get("source"), f"{q['id']}({p['label']})")
                     check_en_field(p.get("question", ""), f"{q['id']}({p['label']}).question")
                     check_tr_field(p.get("solutionTr"), f"{q['id']}({p['label']}).solutionTr")
+            elif course_code == "cse305":
+                if q.get("type") != "classic":
+                    errors.append(f"{q['id']}: type 'classic' olmalı")
+                if q.get("points") != 20:
+                    errors.append(f"{q['id']}: points 20 olmalı, bulunan: {q.get('points')}")
+                scen = q.get("scenario", "")
+                ques = q.get("question", "")
+                m_ans = q.get("modelAnswerEn", "")
+                if len(scen.strip()) < 40:
+                    errors.append(f"{q['id']}: scenario çok kısa/eksik")
+                if len(ques.strip()) < 20:
+                    errors.append(f"{q['id']}: question çok kısa/eksik")
+                if len(m_ans.strip()) < 50:
+                    errors.append(f"{q['id']}: modelAnswerEn çok kısa/eksik")
+                check_en_field(scen, f"{q['id']}.scenario")
+                check_en_field(ques, f"{q['id']}.question")
+                check_en_field(m_ans, f"{q['id']}.modelAnswerEn")
+                check_tr_field(q.get("explanationTr"), f"{q['id']}.explanationTr")
+                if not TR_CHARS.search(q.get("explanationTr", "")):
+                    errors.append(f"{q['id']}.explanationTr Türkçe karakter içermiyor")
+                skey = re.sub(r"\s+", " ", (scen + " " + ques).strip().lower())
+                if skey in seen_stems:
+                    errors.append(f"Tekrar sınav senaryosu/sorusu: {q['id']}")
+                seen_stems.add(skey)
+                rubric = q.get("rubric", [])
+                if len(rubric) < 3:
+                    errors.append(f"{q['id']}: en az 3 rubrik maddesi olmalı")
+                r_sum = sum(r.get("points", 0) for r in rubric)
+                if r_sum != q.get("points"):
+                    errors.append(f"{q['id']}: rubrik toplamı ({r_sum}) != soru puanı ({q.get('points')})")
+                for r in rubric:
+                    total_rubric_items += 1
+                    check_id(r.get("id"), f"{q['id']}.rubric")
+                    if not isinstance(r.get("points"), int) or r.get("points") <= 0:
+                        errors.append(f"{q['id']} rubrik {r.get('id')}: geçersiz puan")
+                    check_tr_field(r.get("textTr"), f"{q['id']} rubrik {r.get('id')}.textTr")
+                    terms = r.get("termsEn", [])
+                    if not isinstance(terms, list) or len(terms) == 0:
+                        errors.append(f"{q['id']} rubrik {r.get('id')}: termsEn boş")
+                    else:
+                        for ti, term in enumerate(terms):
+                            check_en_field(term, f"{q['id']} rubrik {r.get('id')}.termsEn[{ti}]")
+                    check_source(r.get("source"), f"{q['id']} rubrik {r.get('id')}")
 
     # 5. KaTeX & offline hygiene
     walk_strings(data, course_code, lambda txt, ctx: check_katex_string(txt, ctx, errors))
+    katex_count = verify_katex_render(course_code, data, errors)
     if EXT_URL_RE.search(raw_js):
         errors.append("Harici URL (http/https) veya fetch() çağrısı tespit edildi!")
 
@@ -315,8 +439,12 @@ def verify_course(course_code: str, check_clean: bool = False) -> int:
     print(f"Manifest dosyaları : {manifest['fileCount']} (included={manifest['includedCount']}, context={manifest['contextCount']}, excluded={manifest['excludedCount']})")
     print(f"Özet kartları      : {len(data.get('summaries', []))} / {len(included_rels)}")
     print(f"Alıştırma soruları : {len(data.get('exercises', []))}")
-    print(f"Deneme sınavları   : {len(exams)} (toplam {sum(len(e.get('questions', [])) for e in exams)} ana soru, {total_parts} alt şık)")
-    print(f"Doğrulanan kaynak  : {src_checked} referans (tümü diskte ve sayfa aralığında)")
+    if course_code == "cse305":
+        print(f"Deneme sınavları   : {len(exams)} (toplam {sum(len(e.get('questions', [])) for e in exams)} senaryo sorusu, {total_rubric_items} rubrik maddesi)")
+    else:
+        print(f"Deneme sınavları   : {len(exams)} (toplam {sum(len(e.get('questions', [])) for e in exams)} ana soru, {total_parts} alt şık)")
+    print(f"Doğrulanan kaynak  : {src_checked} referans (tümü diskte ve sayfa/satır aralığında)")
+    print(f"KaTeX render testi : {katex_count} ifade yerel katex.min.js ile sınandı")
     print(f"İsim sızıntı testi : {len(excluded_names)} hariç listedeki ad tarandı, sızıntı={len(leaked_names)}")
     print(f"Benzersiz id sayısı: {len(seen_ids)}")
     for w in warnings:

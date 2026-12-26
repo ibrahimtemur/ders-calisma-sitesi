@@ -1,0 +1,129 @@
+{
+  "course": "cse305",
+  "courseFolder": "CSE305 _Software_Engineering",
+  "updatedAt": "2026-12-26T21:38:03+03:00",
+  "fileCount": 13,
+  "includedCount": 12,
+  "contextCount": 1,
+  "excludedCount": 0,
+  "files": [
+    {
+      "path": "Agıle Process & Scrum..pdf",
+      "fileName": "Agıle Process & Scrum..pdf",
+      "sha256": "99a7276465e16faa97df7f02769f7155ddaa0710f7855c9e307e2a6eec5cd1fe",
+      "sizeBytes": 1445120,
+      "status": "included",
+      "summarized": true,
+      "pages": 36
+    },
+    {
+      "path": "Agılıty and Process..pdf",
+      "fileName": "Agılıty and Process..pdf",
+      "sha256": "315f1f106ce08a3da5f21eae986e17344a7b0abb6d3620ae4bb115918fe48550",
+      "sizeBytes": 866634,
+      "status": "included",
+      "summarized": true,
+      "pages": 15
+    },
+    {
+      "path": "Association_Aggregation_Composition.txt",
+      "fileName": "Association_Aggregation_Composition.txt",
+      "sha256": "fdc0361c00c48eff2c08c424636692f670c9d3f7fac3bea652010e765835bee2",
+      "sizeBytes": 76,
+      "status": "included",
+      "summarized": true,
+      "lines": 1
+    },
+    {
+      "path": "Desıgn Concepts, Archıtectural Defınıtıons..pdf",
+      "fileName": "Desıgn Concepts, Archıtectural Defınıtıons..pdf",
+      "sha256": "f6f593d7b3fe2bd86648c901ae214be368665528c5255221f30c938dad43cb07",
+      "sizeBytes": 1406035,
+      "status": "included",
+      "summarized": true,
+      "pages": 23
+    },
+    {
+      "path": "Elaboratıon & Domaın Model..pdf",
+      "fileName": "Elaboratıon & Domaın Model..pdf",
+      "sha256": "9073357e8c5fe1c26bf104603f97b7fab39037a69f66235360bb88c132195b2d",
+      "sizeBytes": 1245670,
+      "status": "included",
+      "summarized": true,
+      "pages": 40
+    },
+    {
+      "path": "GRASP Patterns..pdf",
+      "fileName": "GRASP Patterns..pdf",
+      "sha256": "e6aae297ea91cc1fd6f0c1333f7b7bda140dade9ed68cf42290a27ae9dfec6db",
+      "sizeBytes": 836540,
+      "status": "included",
+      "summarized": true,
+      "pages": 15
+    },
+    {
+      "path": "Object Orıented Analysıs & Desıgn..pdf",
+      "fileName": "Object Orıented Analysıs & Desıgn..pdf",
+      "sha256": "2bb345f8c8915c032c41a1604ab293ceed807e3398b2535df2e203faca88ff72",
+      "sizeBytes": 853690,
+      "status": "included",
+      "summarized": true,
+      "pages": 18
+    },
+    {
+      "path": "Process Models..pdf",
+      "fileName": "Process Models..pdf",
+      "sha256": "c294650b48f41d413c0e39fd5fa27cda8b1aca12a1c29b012a2d82d80ee7f0c2",
+      "sizeBytes": 671399,
+      "status": "included",
+      "summarized": true,
+      "pages": 12
+    },
+    {
+      "path": "Software & Software Engıneerıng..pdf",
+      "fileName": "Software & Software Engıneerıng..pdf",
+      "sha256": "f8421973b551a9edced4d65c5235dcbe5b60e07f710d0f3f2d5b4b815a77e191",
+      "sizeBytes": 419442,
+      "status": "included",
+      "summarized": true,
+      "pages": 19
+    },
+    {
+      "path": "Syllabus - Course Content..pdf",
+      "fileName": "Syllabus - Course Content..pdf",
+      "sha256": "5378fc93cc6890e47aec4a031c4eb2e82d73276a7556e94b7e638d28335bd930",
+      "sizeBytes": 1198278,
+      "status": "context",
+      "summarized": false,
+      "pages": 15,
+      "notes": "Bağlam dosyası (Syllabus / Organizational Issues); özet ve soru üretilmez."
+    },
+    {
+      "path": "Unıfıed Process..pdf",
+      "fileName": "Unıfıed Process..pdf",
+      "sha256": "ce7420c13b99b3364c00d8f2164620245a83a7faf696f80be3a281f189d55bca",
+      "sizeBytes": 1214082,
+      "status": "included",
+      "summarized": true,
+      "pages": 41
+    },
+    {
+      "path": "Use Cases..pdf",
+      "fileName": "Use Cases..pdf",
+      "sha256": "fdedb4e15590d5623b011f8382478a54b868ed9e948f3daee95ac4351e3255e9",
+      "sizeBytes": 915196,
+      "status": "included",
+      "summarized": true,
+      "pages": 16
+    },
+    {
+      "path": "Week#07_InteractionAndClassDiagram.pdf",
+      "fileName": "Week#07_InteractionAndClassDiagram.pdf",
+      "sha256": "d1cd064196b6f82d55ee34d1e6272410d2c485bf893c8692cf74bc57bd73bbce",
+      "sizeBytes": 864035,
+      "status": "included",
+      "summarized": true,
+      "pages": 22
+    }
+  ]
+}

@@ -27,6 +27,7 @@ Bir dersin konularını pekiştirmek için yalnızca ders dosyalarına dayalı, 
 3. Çoktan seçmeli sorularda:
    - Yalnızca **tek doğru şık** bulunur.
    - Doğru şıkkın neden doğru olduğu ve yanlış şıkların neden yanlış olduğu Türkçe (İngilizce terimlerle) açıklanır.
+   - Doğru cevaplar (`correctAnswer`) tek bir harfe yığılmamalı, şıklar arasında (`A/B/C/D`) dengeli dağıtılmalıdır. Şıklar yeniden sıralanırken `optionExplanationsTr` eşleşmesi (`null` değeri yeni doğru şık indeksinde kalacak biçimde) mutlaka birlikte döndürülür.
 4. Sayısal hesaplama içeren alıştırmalarda tüm sonuçlar Python ile doğrulanır.
 
 ## Veri Alanları (`site/data/<ders>.js`)
@@ -45,5 +46,6 @@ Her alıştırma nesnesi en az şu alanları içermelidir:
 ## Doğrulama
 
 - Tüm soruların İngilizce, tüm açıklamaların Türkçe (İngilizce terimli) olduğunu kontrol et.
+- MCQ doğru şık dağılımının (`A/B/C/D`) dengeli olduğunu ve `optionExplanationsTr` dizisi mevcutsa doğru şık indeksinin `null`/boş olduğunu kontrol et.
 - Her sorunun benzersiz `id` ve geçerli `source` alanına sahip olduğunu doğrula.
 - Cevapların varsayılan olarak gizli gösterildiğini arayüz veri sözleşmesiyle doğrula.

@@ -8,8 +8,10 @@ Kullanım:
   python scripts/verify_course.py --course cse317 --check-clean
 """
 import argparse
+import collections
 import hashlib
 import json
+import math
 import os
 import re
 import subprocess
@@ -313,6 +315,29 @@ def verify_course(course_code: str, check_clean: bool = False) -> int:
         for i, h in enumerate(sm.get("highlights", [])):
             check_tr_field(h.get("textTr"), f"{sm['id']}.highlights[{i}].textTr")
 
+    def check_mcq_balance(counts_by_k: dict, label: str):
+        """Ensure MCQ correct answers are balanced across options when N >= 8."""
+        summary_parts = []
+        for k, counter in sorted(counts_by_k.items()):
+            total = sum(counter.values())
+            if total == 0:
+                continue
+            dist = {i: counter.get(i, 0) for i in range(k)}
+            letters = "ABCDE"
+            dist_str = ", ".join(f"{letters[i] if i < len(letters) else i}:{dist[i]}" for i in range(k))
+            summary_parts.append(dist_str)
+            if total >= 8 and k > 1:
+                hi_limit = math.ceil(total / k) + 1
+                lo_limit = max(0, math.floor(total / k) - 1)
+                if max(dist.values()) > hi_limit or min(dist.values()) < lo_limit:
+                    errors.append(
+                        f"Dengesiz MCQ şık dağılımı ({label}, N={total}, sınır {lo_limit}..{hi_limit}): {dist_str}"
+                    )
+        return " | ".join(summary_parts)
+
+    ex_mcq_counts = collections.defaultdict(collections.Counter)
+    exam_mcq_counts = collections.defaultdict(collections.Counter)
+
     for ex in data.get("exercises", []):
         check_id(ex.get("id"), "exercise")
         check_source(ex.get("source"), ex.get("id", "exercise"))
@@ -323,15 +348,25 @@ def verify_course(course_code: str, check_clean: bool = False) -> int:
         seen_stems.add(stem_key)
         check_tr_field(ex.get("explanationTr"), f"{ex['id']}.explanationTr")
         if ex.get("type") == "mcq":
-            for oi, opt in enumerate(ex.get("options", [])):
+            opts = ex.get("options", [])
+            corr = ex.get("correctAnswer")
+            for oi, opt in enumerate(opts):
                 check_en_field(opt, f"{ex['id']}.options[{oi}]")
-            oex = ex.get("optionExplanationsTr", [])
-            if len(oex) != len(ex.get("options", [])):
-                errors.append(f"{ex['id']}: optionExplanationsTr uzunluk hatası")
+            if isinstance(corr, int) and 0 <= corr < len(opts):
+                ex_mcq_counts[len(opts)][corr] += 1
             else:
-                for oi, oe in enumerate(oex):
-                    if oi != ex.get("correctAnswer") and not (isinstance(oe, str) and len(oe.strip()) >= 5):
-                        errors.append(f"{ex['id']}: yanlış şık açıklaması eksik (index {oi})")
+                errors.append(f"{ex['id']}: geçersiz correctAnswer ({corr})")
+            if "optionExplanationsTr" in ex and ex.get("optionExplanationsTr") is not None:
+                oex = ex.get("optionExplanationsTr")
+                if not isinstance(oex, list) or len(oex) != len(opts):
+                    errors.append(f"{ex['id']}: optionExplanationsTr uzunluk hatası")
+                else:
+                    for oi, oe in enumerate(oex):
+                        if oi == corr:
+                            if oe is not None and (not isinstance(oe, str) or oe.strip() != ""):
+                                errors.append(f"{ex['id']}: doğru şık ({oi}) için optionExplanationsTr null/boş olmalı")
+                        elif not (isinstance(oe, str) and len(oe.strip()) >= 5):
+                            errors.append(f"{ex['id']}: yanlış şık açıklaması eksik (index {oi})")
 
     exams = data.get("exams", [])
     if course_code in {"cse317", "cse305"}:
@@ -360,6 +395,23 @@ def verify_course(course_code: str, check_clean: bool = False) -> int:
         for q in qs:
             check_id(q.get("id"), exam["id"])
             check_source(q.get("source"), q["id"])
+            if q.get("type") == "mcq":
+                opts = q.get("options", [])
+                corr = q.get("correctIndex")
+                if isinstance(corr, int) and 0 <= corr < len(opts):
+                    exam_mcq_counts[len(opts)][corr] += 1
+                else:
+                    errors.append(f"{q['id']}: geçersiz correctIndex ({corr})")
+                oex = q.get("optionExplanationsTr")
+                if not isinstance(oex, list) or len(oex) != len(opts):
+                    errors.append(f"{q['id']}: sınav MCQ optionExplanationsTr zorunlu ve şık sayısıyla eşleşmeli")
+                else:
+                    for oi, oe in enumerate(oex):
+                        if oi == corr:
+                            if oe is not None and (not isinstance(oe, str) or oe.strip() != ""):
+                                errors.append(f"{q['id']}: doğru şık ({oi}) için optionExplanationsTr null/boş olmalı")
+                        elif not (isinstance(oe, str) and len(oe.strip()) >= 5):
+                            errors.append(f"{q['id']}: yanlış şık açıklaması eksik (index {oi})")
             if course_code == "cse317":
                 if q.get("type") != "multipart":
                     errors.append(f"{q['id']}: type 'multipart' olmalı")
@@ -421,6 +473,9 @@ def verify_course(course_code: str, check_clean: bool = False) -> int:
                             check_en_field(term, f"{q['id']} rubrik {r.get('id')}.termsEn[{ti}]")
                     check_source(r.get("source"), f"{q['id']} rubrik {r.get('id')}")
 
+    ex_dist_str = check_mcq_balance(ex_mcq_counts, "alıştırma MCQ")
+    exam_dist_str = check_mcq_balance(exam_mcq_counts, "sınav MCQ")
+
     # 5. KaTeX & offline hygiene
     walk_strings(data, course_code, lambda txt, ctx: check_katex_string(txt, ctx, errors))
     katex_count = verify_katex_render(course_code, data, errors)
@@ -443,6 +498,10 @@ def verify_course(course_code: str, check_clean: bool = False) -> int:
         print(f"Deneme sınavları   : {len(exams)} (toplam {sum(len(e.get('questions', [])) for e in exams)} senaryo sorusu, {total_rubric_items} rubrik maddesi)")
     else:
         print(f"Deneme sınavları   : {len(exams)} (toplam {sum(len(e.get('questions', [])) for e in exams)} ana soru, {total_parts} alt şık)")
+    if ex_dist_str:
+        print(f"Alıştırma MCQ dağıt.: {ex_dist_str}")
+    if exam_dist_str:
+        print(f"Sınav MCQ dağıt.   : {exam_dist_str}")
     print(f"Doğrulanan kaynak  : {src_checked} referans (tümü diskte ve sayfa/satır aralığında)")
     print(f"KaTeX render testi : {katex_count} ifade yerel katex.min.js ile sınandı")
     print(f"İsim sızıntı testi : {len(excluded_names)} hariç listedeki ad tarandı, sızıntı={len(leaked_names)}")

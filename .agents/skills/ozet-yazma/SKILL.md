@@ -13,7 +13,7 @@ Her kaynak dosya (PDF, PPTX, DOCX) için öğrencinin hızlıca tekrar edebilece
 
 ## Zorunlu Kurallar
 
-- **Yalnızca Ders Kaynağı:** Özetlerde tek bir dış bilgi, web kaynağı veya varsayım bulunmaz. Kaynakta yer almayan bir başlık/formül sorulursa `"kaynakta yok"` olarak belirtilir.
+- **Yalnızca Ders Kaynağı:** Özetlerde tek bir dış bilgi, web kaynağı veya varsayım bulunmaz. Kaynakta yer almayan bir başlık/formül sorulursa `"kaynakta yok"` olarak belirtilir. Yalnızca harici bağlantı içeren dosyalar için dış web içeriği çekilmeden dürüst bir özet kartı oluşturulur (`noFormulas: true` uygulanabilir); alan adı veya yol anılacaksa literal `http://`/`https://` yazılmaz.
 - **Dil:** Anlatım açık ve akıcı **Türkçe**; teknik terimler, kavram adları, algoritma/yöntem adları ve formül sembolleri **İngilizce** yazılır (ör. *"Encapsulation, sınıf içi verilerin dışarıdan doğrudan erişime kapatılmasıdır."*).
 - **Zorunlu Kaynak Etiketi:** Her özet maddesi, her tanım, her formül ve her sınav ipucu mutlaka kaynak taşır:
   - Örnek: `04_Gauss_Pivoting_LU_r.pdf, Sayfa 12` veya `Lecture #3.pptx, Slayt 8`.

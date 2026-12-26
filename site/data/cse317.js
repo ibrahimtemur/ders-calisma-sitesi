@@ -2121,18 +2121,18 @@ window.COURSE_DATA.cse317 = {
       "type": "mcq",
       "question": "Which notation denotes the set of all functions whose derivatives up to the n-th order are continuous on an interval I?",
       "options": [
-        "$C(I)$",
-        "$C^1(I)$",
         "$C^n(I)$",
-        "$O(I^n)$"
+        "$O(I^n)$",
+        "$C(I)$",
+        "$C^1(I)$"
       ],
-      "correctAnswer": 2,
+      "correctAnswer": 0,
       "explanationTr": "$C^n(I)$, $I$ aralığında $n$. mertebeye kadar tüm türevleri sürekli olan fonksiyonların kümesini gösterir.",
       "optionExplanationsTr": [
-        "$C(I)$ yalnızca sürekli fonksiyonlar kümesidir; türev sürekliliği koşulu içermez.",
-        "$C^1(I)$ yalnızca birinci türevi sürekli olan fonksiyonlar kümesidir.",
         null,
-        "$O(I^n)$ bir fonksiyon uzayı değil, Big-O asimptotik yaklaşım gösterimini çağrıştıran hatalı bir seçenektir."
+        "$O(I^n)$ bir fonksiyon uzayı değil, Big-O asimptotik yaklaşım gösterimini çağrıştıran hatalı bir seçenektir.",
+        "$C(I)$ yalnızca sürekli fonksiyonlar kümesidir; türev sürekliliği koşulu içermez.",
+        "$C^1(I)$ yalnızca birinci türevi sürekli olan fonksiyonlar kümesidir."
       ],
       "source": {
         "file": "01_Preliminaries.pdf",
@@ -2172,18 +2172,18 @@ window.COURSE_DATA.cse317 = {
       "type": "mcq",
       "question": "Given matrices $A_{2\\times 3}$, $B_{2\\times 3}$, and $C_{3\\times 2}$, which of the following operations is defined?",
       "options": [
-        "$AB$",
         "$A + BC$",
         "$BC$",
-        "$A + C$"
+        "$A + C$",
+        "$AB$"
       ],
-      "correctAnswer": 2,
+      "correctAnswer": 1,
       "explanationTr": "$B$ ($2\\times 3$) ile $C$ ($3\\times 2$) çarpımında iç boyutlar eşit ($3=3$) olduğundan $BC$ tanımlıdır ve $2\\times 2$ boyutundadır.",
       "optionExplanationsTr": [
-        "$A$ ($2\\times 3$) ve $B$ ($2\\times 3$) için $3 \\ne 2$ olduğundan $AB$ tanımsızdır.",
         "$BC$ ($2\\times 2$) ile $A$ ($2\\times 3$) farklı boyutlarda olduğundan toplamları tanımsızdır.",
         null,
-        "$A$ ($2\\times 3$) ve $C$ ($3\\times 2$) aynı boyutta olmadığından toplanamaz."
+        "$A$ ($2\\times 3$) ve $C$ ($3\\times 2$) aynı boyutta olmadığından toplanamaz.",
+        "$A$ ($2\\times 3$) ve $B$ ($2\\times 3$) için $3 \\ne 2$ olduğundan $AB$ tanımsızdır."
       ],
       "source": {
         "file": "01_Preliminaries.pdf",
@@ -2197,18 +2197,18 @@ window.COURSE_DATA.cse317 = {
       "type": "mcq",
       "question": "An $n \\times n$ real matrix $A$ is nonsingular (invertible) if and only if:",
       "options": [
+        "$a_{ij} = 0$ for $i > j$",
         "$A = A^T$",
         "$\\det(A) \\ne 0$",
-        "$a_{ii} = 1$ for all $i$",
-        "$a_{ij} = 0$ for $i > j$"
+        "$a_{ii} = 1$ for all $i$"
       ],
-      "correctAnswer": 1,
+      "correctAnswer": 2,
       "explanationTr": "Ders notundaki gözleme göre bir kare matrisin tersinin var olması (nonsingular) için gerek ve yeter koşul $\\det(A) \\ne 0$ olmasıdır.",
       "optionExplanationsTr": [
+        "Bu üst üçgensel (upper triangular) matris tanımıdır; köşegeninde 0 varsa tekildir.",
         "$A = A^T$ simetrik matris tanımıdır; simetrik ama tekil ($\\det=0$) matrisler vardır.",
         null,
-        "Köşegen elemanların 1 olması tek başına tersinirlik koşulu değildir.",
-        "Bu üst üçgensel (upper triangular) matris tanımıdır; köşegeninde 0 varsa tekildir."
+        "Köşegen elemanların 1 olması tek başına tersinirlik koşulu değildir."
       ],
       "source": {
         "file": "01_Preliminaries.pdf",
@@ -2222,18 +2222,18 @@ window.COURSE_DATA.cse317 = {
       "type": "mcq",
       "question": "Which sequence of integers is produced by `range(2, 13, 3)` in Python?",
       "options": [
-        "`2, 5, 8, 11, 14`",
-        "`2, 5, 8, 11`",
         "`2, 3, 5, 8, 11`",
-        "`0, 3, 6, 9, 12`"
+        "`0, 3, 6, 9, 12`",
+        "`2, 5, 8, 11, 14`",
+        "`2, 5, 8, 11`"
       ],
-      "correctAnswer": 1,
+      "correctAnswer": 3,
       "explanationTr": "`range(start, stop, step)` 2'den başlar, 3'er artar ve üst sınır 13'ten küçük kalır: `2, 5, 8, 11`.",
       "optionExplanationsTr": [
-        "`14`, `stop=13` sınırını aştığı için üretilmez.",
-        null,
         "Adım değeri 3 olduğu için 2'den sonra 3 değil 5 gelir.",
-        "Başlangıç değeri 0 değil 2 olarak belirtilmiştir."
+        "Başlangıç değeri 0 değil 2 olarak belirtilmiştir.",
+        "`14`, `stop=13` sınırını aştığı için üretilmez.",
+        null
       ],
       "source": {
         "file": "02_Introduction_to_python.pdf",
@@ -2260,18 +2260,18 @@ window.COURSE_DATA.cse317 = {
       "type": "mcq",
       "question": "Which NumPy function performs standard matrix multiplication (as opposed to element-wise multiplication)?",
       "options": [
-        "`np.multiply(mx1, mx2)`",
-        "`np.add(mx1, mx2)`",
         "`np.matmul(mx1, mx2)`",
-        "`np.array(mx1, mx2)`"
+        "`np.array(mx1, mx2)`",
+        "`np.multiply(mx1, mx2)`",
+        "`np.add(mx1, mx2)`"
       ],
-      "correctAnswer": 2,
+      "correctAnswer": 0,
       "explanationTr": "Standart matris çarpımı `np.matmul` ile yapılır; eleman bazlı çarpım için `np.multiply` kullanılır.",
       "optionExplanationsTr": [
-        "`np.multiply` standart matris çarpımı değil, element-wise (eleman bazlı) çarpım yapar.",
-        "`np.add` iki matrisi toplar.",
         null,
-        "`np.array` matris/dizi oluşturur; çarpım yapmaz."
+        "`np.array` matris/dizi oluşturur; çarpım yapmaz.",
+        "`np.multiply` standart matris çarpımı değil, element-wise (eleman bazlı) çarpım yapar.",
+        "`np.add` iki matrisi toplar."
       ],
       "source": {
         "file": "02_Introduction_to_python.pdf",
@@ -2285,18 +2285,18 @@ window.COURSE_DATA.cse317 = {
       "type": "mcq",
       "question": "Which of the following is a valid Python variable name according to the course rules?",
       "options": [
-        "`2nd_value`",
         "`total sum`",
         "`_temp_1`",
-        "`temp` and `Temp` are identical"
+        "`temp` and `Temp` are identical",
+        "`2nd_value`"
       ],
-      "correctAnswer": 2,
+      "correctAnswer": 1,
       "explanationTr": "Python değişken isimleri harf, rakam ve alt çizgi (`_`) içerebilir, boşluk içeremez, rakamla başlayamaz ve büyük/küçük harf duyarlıdır.",
       "optionExplanationsTr": [
-        "Değişken ismi rakamla başlayamaz.",
         "Değişken ismi boşluk içeremez.",
         null,
-        "Python büyük/küçük harfe duyarlıdır (case-sensitive); `temp` ve `Temp` farklı değişkenlerdir."
+        "Python büyük/küçük harfe duyarlıdır (case-sensitive); `temp` ve `Temp` farklı değişkenlerdir.",
+        "Değişken ismi rakamla başlayamaz."
       ],
       "source": {
         "file": "02_Introduction_to_python.pdf",
@@ -2310,18 +2310,18 @@ window.COURSE_DATA.cse317 = {
       "type": "mcq",
       "question": "Approximating $\\sin x \\approx x$ for small $x$ or replacing an infinite series by its partial sum $S_N$ produces which type of error?",
       "options": [
+        "Pivoting error",
         "Roundoff error",
         "Truncation error",
-        "Input data error",
-        "Pivoting error"
+        "Input data error"
       ],
-      "correctAnswer": 1,
+      "correctAnswer": 2,
       "explanationTr": "Bir seriyi sonlu terimle kesmek veya yaklaşık bir formül kullanmak hesaplama yönteminden doğan truncation error üretir.",
       "optionExplanationsTr": [
+        "Pivoting error bu hata sınıflandırmasında yer almaz.",
         "Roundoff error sonlu basamak temsili ve yuvarlamadan doğar.",
         null,
-        "Input data error hatalı ölçüm veya gözlem verisinden kaynaklanır; nümerik analizin kapsamı dışındadır.",
-        "Pivoting error bu hata sınıflandırmasında yer almaz."
+        "Input data error hatalı ölçüm veya gözlem verisinden kaynaklanır; nümerik analizin kapsamı dışındadır."
       ],
       "source": {
         "file": "03_Errors_Linear_System.pdf",
@@ -2387,18 +2387,18 @@ window.COURSE_DATA.cse317 = {
       "type": "mcq",
       "question": "Which algebraically equivalent form avoids loss of significance when evaluating $\\sqrt{1+x^2} - 1$ for $x$ close to $0$?",
       "options": [
-        "$\\frac{x^2}{\\sqrt{1+x^2} + 1}$",
         "$1 - \\sqrt{1+x^2}$",
         "$\\sqrt{1+x^2 + 1}$",
-        "$\\frac{1}{\\sqrt{1+x^2} - 1}$"
+        "$\\frac{1}{\\sqrt{1+x^2} - 1}$",
+        "$\\frac{x^2}{\\sqrt{1+x^2} + 1}$"
       ],
-      "correctAnswer": 0,
+      "correctAnswer": 3,
       "explanationTr": "Pay ve payda eşlenik $(\\sqrt{1+x^2}+1)$ ile çarpıldığında birbirine yakın iki sayının çıkarılması ortadan kalkar ve $\\frac{x^2}{\\sqrt{1+x^2}+1}$ elde edilir.",
       "optionExplanationsTr": [
-        null,
         "İşaret ters çevrilmiştir; çıkarma iptali devam eder.",
         "Matematiksel olarak verilen ifadeye eşit değildir.",
-        "Çarpmaya göre tersidir; ayrıca paydada yine cancellation vardır."
+        "Çarpmaya göre tersidir; ayrıca paydada yine cancellation vardır.",
+        null
       ],
       "source": {
         "file": "03_Errors_Linear_System.pdf",
@@ -2412,18 +2412,18 @@ window.COURSE_DATA.cse317 = {
       "type": "mcq",
       "question": "What is the Big-O order of $\\sin h - h$ as $h \\to 0$?",
       "options": [
-        "$O(h)$",
-        "$O(h^2)$",
         "$O(h^3)$",
-        "$O(h^5)$"
+        "$O(h^5)$",
+        "$O(h)$",
+        "$O(h^2)$"
       ],
-      "correctAnswer": 2,
+      "correctAnswer": 0,
       "explanationTr": "$\\sin h = h - \\frac{h^3}{6} + O(h^5)$ olduğundan $\\sin h - h = -\\frac{h^3}{6} + O(h^5) = O(h^3)$ ($h \\to 0$).",
       "optionExplanationsTr": [
-        "$h$ terimi birbirini götürür.",
-        "$h^2$ terimi sıfırdır.",
         null,
-        "En büyük kalan terim $h^5$ değil $-h^3/6$'dır."
+        "En büyük kalan terim $h^5$ değil $-h^3/6$'dır.",
+        "$h$ terimi birbirini götürür.",
+        "$h^2$ terimi sıfırdır."
       ],
       "source": {
         "file": "03_Errors_Linear_System.pdf",
@@ -2487,18 +2487,18 @@ window.COURSE_DATA.cse317 = {
       "type": "mcq",
       "question": "Why does $A = \\begin{bmatrix} 2 & 4 & 1 \\\\ 3 & 6 & 5 \\\\ 1 & -1 & 2 \\end{bmatrix}$ fail to have a direct $LU$ factorization without row interchanges?",
       "options": [
-        "$A$ is singular ($\\det(A)=0$)",
-        "The leading principal submatrix $A_2$ is singular ($\\det(A_2)=0$)",
         "The matrix is not symmetric",
-        "$a_{11} = 0$"
+        "$a_{11} = 0$",
+        "$A$ is singular ($\\det(A)=0$)",
+        "The leading principal submatrix $A_2$ is singular ($\\det(A_2)=0$)"
       ],
-      "correctAnswer": 1,
+      "correctAnswer": 3,
       "explanationTr": "$\\det(A_1)=2 \\ne 0$, fakat $A_2 = \\begin{bmatrix} 2 & 4 \\\\ 3 & 6 \\end{bmatrix}$ için $\\det(A_2) = 12 - 12 = 0$'dır. Satır değişimi olmadan $LU$ ayrıştırması yapılamaz.",
       "optionExplanationsTr": [
-        "$\\det(A) \\ne 0$, yani $A$ nonsingular bir matristir.",
-        null,
         "LU ayrıştırması için simetri koşulu gerekmez (simetri Cholesky için gerekir).",
-        "$a_{11} = 2 \\ne 0$'dır."
+        "$a_{11} = 2 \\ne 0$'dır.",
+        "$\\det(A) \\ne 0$, yani $A$ nonsingular bir matristir.",
+        null
       ],
       "source": {
         "file": "05_Permutation_Iterative_2026.pdf",
@@ -2512,18 +2512,18 @@ window.COURSE_DATA.cse317 = {
       "type": "mcq",
       "question": "Which statement correctly distinguishes Doolittle and Crout $LU$ factorizations?",
       "options": [
-        "Doolittle has $u_{ii}=1$; Crout has $l_{ii}=1$",
         "Doolittle has $l_{ii}=1$; Crout has $u_{ii}=1$",
         "Both require $A$ to be symmetric positive definite",
-        "Crout requires $L = U^T$"
+        "Crout requires $L = U^T$",
+        "Doolittle has $u_{ii}=1$; Crout has $l_{ii}=1$"
       ],
-      "correctAnswer": 1,
+      "correctAnswer": 0,
       "explanationTr": "Doolittle ayrıştırmasında $L$ birim köşegenlidir ($l_{ii}=1$); Crout ayrıştırmasında ise $U$ birim köşegenlidir ($u_{ii}=1$).",
       "optionExplanationsTr": [
-        "Koşullar ters yazılmıştır.",
         null,
         "Simetrik positive definite koşulu Cholesky ($GG^T$) içindir.",
-        "$L = U^T$ (daha doğrusu $GG^T$) Cholesky ayrıştırmasının özelliğidir."
+        "$L = U^T$ (daha doğrusu $GG^T$) Cholesky ayrıştırmasının özelliğidir.",
+        "Koşullar ters yazılmıştır."
       ],
       "source": {
         "file": "04_Gauss_Pivoting_LU_r.pdf",
@@ -2550,18 +2550,18 @@ window.COURSE_DATA.cse317 = {
       "type": "mcq",
       "question": "For a $2 \\times 2$ matrix $A = \\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix}$, which set of conditions guarantees that $A$ is symmetric positive definite?",
       "options": [
+        "$a = d$ and $b = -c$",
         "$b = c$, $a > 0$, and $ad - b^2 > 0$",
         "$a \\ne 0$ and $ad - bc \\ne 0$",
-        "$|a| > |b|$ and $|d| > |c|$",
-        "$a = d$ and $b = -c$"
+        "$|a| > |b|$ and $|d| > |c|$"
       ],
-      "correctAnswer": 0,
+      "correctAnswer": 1,
       "explanationTr": "Simetri için $b=c$, Cholesky ($g_{11}=\\sqrt{a}>0$, $g_{22}=\\sqrt{d-b^2/a}>0$) varlığı için $a>0$ ve $ad-b^2>0$ gerekir.",
       "optionExplanationsTr": [
+        "Bu antisimetrik/farklı bir yapıdır; positive definite garantilemez.",
         null,
         "Bu yalnızca $LU$ ayrıştırmasının varlık koşuludur.",
-        "Bu strictly diagonally dominant koşuludur.",
-        "Bu antisimetrik/farklı bir yapıdır; positive definite garantilemez."
+        "Bu strictly diagonally dominant koşuludur."
       ],
       "source": {
         "file": "CSE317_2024_25_fall_Midterm.pdf",
@@ -2575,18 +2575,18 @@ window.COURSE_DATA.cse317 = {
       "type": "mcq",
       "question": "Which property holds for every permutation matrix $P$?",
       "options": [
+        "Entries can be any real number",
         "$P^{-1} = -P$",
         "$P^{-1} = P^T$",
-        "$\\det(P) = 0$",
-        "Entries can be any real number"
+        "$\\det(P) = 0$"
       ],
-      "correctAnswer": 1,
+      "correctAnswer": 2,
       "explanationTr": "Her satır ve sütunda tam olarak bir adet `1` bulunduran permutation matrix $P$ daima nonsingular'dır ve $P^{-1} = P^T$ eşitliğini sağlar.",
       "optionExplanationsTr": [
+        "Permutation matrix elemanları yalnızca `0` veya `1` olabilir.",
         "Tersi $-P$ değil $P^T$'dir.",
         null,
-        "$P$ nonsingular olduğundan determinantı sıfır olamaz.",
-        "Permutation matrix elemanları yalnızca `0` veya `1` olabilir."
+        "$P$ nonsingular olduğundan determinantı sıfır olamaz."
       ],
       "source": {
         "file": "05_Permutation_Iterative_2026.pdf",
@@ -2600,18 +2600,18 @@ window.COURSE_DATA.cse317 = {
       "type": "mcq",
       "question": "In the $PA = LU$ procedure, when rows $R_2$ and $R_3$ are interchanged during Gaussian elimination, what happens to the partial lower-triangular matrix $L$?",
       "options": [
-        "The entire rows $R_2$ and $R_3$ of $L$ are swapped including the diagonal 1's",
-        "Only the previously computed multipliers ($m_{jk}$) in those rows are swapped",
         "$L$ is reset to the identity matrix",
-        "$L$ is unchanged"
+        "$L$ is unchanged",
+        "The entire rows $R_2$ and $R_3$ of $L$ are swapped including the diagonal 1's",
+        "Only the previously computed multipliers ($m_{jk}$) in those rows are swapped"
       ],
-      "correctAnswer": 1,
+      "correctAnswer": 3,
       "explanationTr": "Ders notunda özellikle vurgulandığı üzere $L$ matrisinde yalnızca önceden hesaplanan çarpanlar ($m_{jk}$) yer değiştirilir; köşegendeki 1'ler ve üstteki 0'lar korunur.",
       "optionExplanationsTr": [
-        "Tüm satırlar değiştirilirse $L$ alt üçgensel birim köşegenli yapısını kaybeder.",
-        null,
         "Sıfırlamak önceki eliminasyon bilgisini kaybettirir.",
-        "$L$ güncellenmezse $PA = LU$ eşitliği bozulur."
+        "$L$ güncellenmezse $PA = LU$ eşitliği bozulur.",
+        "Tüm satırlar değiştirilirse $L$ alt üçgensel birim köşegenli yapısını kaybeder.",
+        null
       ],
       "source": {
         "file": "07_Review2026.pdf",
@@ -2664,18 +2664,18 @@ window.COURSE_DATA.cse317 = {
       "type": "mcq",
       "question": "Which sufficient condition guarantees convergence of the SOR method for any initial vector $x^{(0)}$?",
       "options": [
-        "$A$ is upper triangular and $w > 2$",
         "$A$ is symmetric positive definite and $0 < w < 2$",
         "$\\det(A) = 0$ and $w = 1$",
-        "$A$ is singular and $0 < w < 1$"
+        "$A$ is singular and $0 < w < 1$",
+        "$A$ is upper triangular and $w > 2$"
       ],
-      "correctAnswer": 1,
+      "correctAnswer": 0,
       "explanationTr": "Ders notundaki SOR yakınsaklık teoremine göre $A$ symmetric positive definite ve $0 < w < 2$ ise yöntem her başlangıç vektörü $x^{(0)}$ için yakınsar.",
       "optionExplanationsTr": [
-        "$w > 2$ yakınsaklığı garanti etmez; teorem $0 < w < 2$ şartını ister.",
         null,
         "$\\det(A)=0$ ise tek çözüm yoktur.",
-        "Tekil matrisler için bu teorem geçerli değildir."
+        "Tekil matrisler için bu teorem geçerli değildir.",
+        "$w > 2$ yakınsaklığı garanti etmez; teorem $0 < w < 2$ şartını ister."
       ],
       "source": {
         "file": "05_Permutation_Iterative_2026.pdf",
@@ -2753,18 +2753,18 @@ window.COURSE_DATA.cse317 = {
       "type": "mcq",
       "question": "Why does least-squares approximation minimize the sum of squared errors $\\sum (y_k - P_n(x_k))^2$ instead of $\\sum |y_k - P_n(x_k)|$?",
       "options": [
+        "Because it forces the curve to pass through every data point",
         "Because squared errors are always smaller than absolute errors",
         "Because differentiating squares is easier than differentiating absolute values",
-        "Because absolute errors can be negative",
-        "Because it forces the curve to pass through every data point"
+        "Because absolute errors can be negative"
       ],
-      "correctAnswer": 1,
+      "correctAnswer": 2,
       "explanationTr": "Kritik noktaları bulurken türev alınır; karelerin türevini alıp lineer normal equations kurmak, mutlak değerin türeviyle uğraşmaktan çok daha kolaydır.",
       "optionExplanationsTr": [
+        "Her noktadan geçen yöntem interpolation'dır; least squares yaklaşım sağlar.",
         "$|e|>1$ olduğunda karesi mutlak değerden daha büyüktür.",
         null,
-        "Mutlak değer tanım gereği negatif olamaz.",
-        "Her noktadan geçen yöntem interpolation'dır; least squares yaklaşım sağlar."
+        "Mutlak değer tanım gereği negatif olamaz."
       ],
       "source": {
         "file": "07_Interpolation_Approximation_2026.pdf",
@@ -2817,18 +2817,18 @@ window.COURSE_DATA.cse317 = {
       "type": "mcq",
       "question": "The polynomial $f(x) = x^3 - 6x^2 + 12x - 8 = (x-2)^3$ has a root of order $M=3$ at $p=2$. What is the order of convergence and asymptotic error constant of Newton-Raphson near $p=2$?",
       "options": [
-        "Quadratic ($R=2$), $A = 0$",
-        "Linear ($R=1$), $A = \\frac{2}{3}$",
         "Linear ($R=1$), $A = \\frac{1}{2}$",
-        "Superlinear ($R \\approx 1.618$)"
+        "Superlinear ($R \\approx 1.618$)",
+        "Quadratic ($R=2$), $A = 0$",
+        "Linear ($R=1$), $A = \\frac{2}{3}$"
       ],
-      "correctAnswer": 1,
+      "correctAnswer": 3,
       "explanationTr": "Çok katlı ($M>1$) kökte Newton-Raphson doğrusal ($R=1$) yakınsar ve asimptotik hata sabiti $A = \\frac{M-1}{M} = \\frac{3-1}{3} = \\frac{2}{3}$ olur.",
       "optionExplanationsTr": [
-        "Quadratic yakınsaklık yalnızca simple root ($M=1$) için geçerlidir.",
-        null,
         "$1/2$ değeri double root ($M=2$) içindir.",
-        "$R \\approx 1.618$ Secant metodunun basit kökteki mertebesidir."
+        "$R \\approx 1.618$ Secant metodunun basit kökteki mertebesidir.",
+        "Quadratic yakınsaklık yalnızca simple root ($M=1$) için geçerlidir.",
+        null
       ],
       "source": {
         "file": "10_Root_finding_2025.pdf",
@@ -2855,18 +2855,18 @@ window.COURSE_DATA.cse317 = {
       "type": "mcq",
       "question": "Which comparison between Newton-Raphson and the Secant method is TRUE?",
       "options": [
-        "Secant requires computing $f'(p_k)$; Newton-Raphson does not",
-        "Newton-Raphson requires 2 starting points; Secant requires 1",
         "Secant avoids computing $f'(p_k)$ and has convergence order $R = \\frac{1+\\sqrt{5}}{2} \\approx 1.618$ at a simple root",
-        "Both require $f(a)f(b) < 0$ at every step"
+        "Both require $f(a)f(b) < 0$ at every step",
+        "Secant requires computing $f'(p_k)$; Newton-Raphson does not",
+        "Newton-Raphson requires 2 starting points; Secant requires 1"
       ],
-      "correctAnswer": 2,
+      "correctAnswer": 0,
       "explanationTr": "Secant method türev yerine iki ardışık noktadaki eğim yaklaşımını kullanır, iki başlangıç noktası ister ve basit kökte $R \\approx 1.618$ mertebesinde yakınsar.",
       "optionExplanationsTr": [
-        "Durum tam tersidir: Newton-Raphson türev ister, Secant istemez.",
-        "Başlangıç noktası sayıları ters yazılmıştır.",
         null,
-        "Bracketing ($f(a)f(b)<0$) koşulu Bisection metoduna aittir."
+        "Bracketing ($f(a)f(b)<0$) koşulu Bisection metoduna aittir.",
+        "Durum tam tersidir: Newton-Raphson türev ister, Secant istemez.",
+        "Başlangıç noktası sayıları ters yazılmıştır."
       ],
       "source": {
         "file": "10_Root_finding_2025.pdf",
@@ -2957,18 +2957,18 @@ window.COURSE_DATA.cse317 = {
       "type": "mcq",
       "question": "What are the degrees of precision of the Midpoint rule, Trapezoidal rule, and Simpson's rule, respectively?",
       "options": [
+        "1, 1, 4",
         "1, 2, 3",
         "1, 1, 3",
-        "0, 1, 2",
-        "1, 1, 4"
+        "0, 1, 2"
       ],
-      "correctAnswer": 1,
+      "correctAnswer": 2,
       "explanationTr": "Ders notunda $1, x, x^2, x^3, x^4$ test polinomlarıyla gösterildiği üzere Midpoint = 1, Trapezoidal = 1 ve Simpson's = 3 derece kesinliğe sahiptir.",
       "optionExplanationsTr": [
+        "Simpson's rule $x^4$ için tam değildir; derecesi 3'tür.",
         "Trapezoidal rule $x^2$ için tam değildir; derecesi 1'dir.",
         null,
-        "Midpoint $x$ için tamdır (derece 1); Simpson $x^3$ için tamdır (derece 3).",
-        "Simpson's rule $x^4$ için tam değildir; derecesi 3'tür."
+        "Midpoint $x$ için tamdır (derece 1); Simpson $x^3$ için tamdır (derece 3)."
       ],
       "source": {
         "file": "12_Numerical_Integration_2025.pdf",
@@ -3021,18 +3021,18 @@ window.COURSE_DATA.cse317 = {
       "type": "mcq",
       "question": "For $A = \\begin{bmatrix} 5 & 1 & -1 \\\\ 0 & 2 & 1 \\\\ 1 & 0 & -4 \\end{bmatrix}$, which Gershgorin disk is isolated from the other two, guaranteeing exactly one eigenvalue inside it?",
       "options": [
+        "All three disks overlap",
         "$R_1: |z - 5| \\le 2$ only",
         "$R_2: |z - 2| \\le 1$ only",
-        "$R_3: |z + 4| \\le 1$",
-        "All three disks overlap"
+        "$R_3: |z + 4| \\le 1$"
       ],
-      "correctAnswer": 2,
+      "correctAnswer": 3,
       "explanationTr": "Diskler: $R_1: |z-5| \\le 2$ (reel eksende $[3,7]$), $R_2: |z-2| \\le 1$ ($[1,3]$ — $R_1$ ile $z=3$ noktasında değer!), $R_3: |z+4| \\le 1$ ($[-5,-3]$). $R_3$ diğer ikisinden tamamen ayrıktır ve tam olarak 1 özdeğer içerir.",
       "optionExplanationsTr": [
+        "$R_3$ ($[-5,-3]$) pozitif eksendeki $R_1$ ve $R_2$ ile hiç kesişmez.",
         "$R_1$ ($[3,7]$) ve $R_2$ ($[1,3]$) $z=3$ noktasında kesişir.",
         "$R_2$ ($[1,3]$) $R_1$ ile $z=3$ noktasında temas halindedir.",
-        null,
-        "$R_3$ ($[-5,-3]$) pozitif eksendeki $R_1$ ve $R_2$ ile hiç kesişmez."
+        null
       ],
       "source": {
         "file": "13_Eigenvalue_Problem_2025.pdf",

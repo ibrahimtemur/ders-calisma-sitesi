@@ -16,7 +16,7 @@ Ders klasöründeki tüm kaynak belgeleri **salt okunur** olarak okur, her metin
 
 - **Salt Okunur Klasör:** Ders klasörlerine asla geçici dosya, görsel veya çıktı yazma. Geçici dosyalar gerekiyorsa `.tmp/` veya `%TEMP%` kullan ve işlem sonunda temizle.
 - **Hariç Tutulan Dosyalar:** Not listeleri (ör. `CSE317_MT+HW1_Grades.pdf`) ve **sınav salon/oturma listeleri** `excluded` olarak işaretlenir; metin/özet/soru çıkarımına dahil edilmez ve ileride `scripts/verify_course.py` isim sızıntısı taramasında kullanılır.
-- **Dış Bilgi Yasağı:** Yalnızca dosya içeriğini çıkar; eksik metni kendi bilginle tamamlama.
+- **Dış Bilgi Yasağı:** Yalnızca dosya içeriğini çıkar; eksik metni kendi bilginle tamamlama. Yalnızca harici URL içeren dosyalar (ör. `.txt`) internetten çekilmez; içerik türü olduğu gibi raporlanır ve `ozet-yazma` adımında `Satır 1` kaynağıyla not edilir.
 - **Sayfa/Slayt Numarası Koruma:** Çıkarılan her içerik bloğunda kaynak dosya adı ve 1-tabanlı sayfa/slayt numarası (ör. `Lecture #2.pptx | Slayt 11`, `03_Errors_Linear_System.pdf | Sayfa 4`) kesin olarak yer almalıdır.
 
 ## Adımlar

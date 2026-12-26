@@ -4,7 +4,7 @@ Bu proje, çalışma alanındaki ders klasörlerinden statik ve çevrimdışı �
 
 ## Zorunlu Kurallar
 
-1. **Yalnızca Ders Dosyaları (Kapalı Kaynak İlkesi):** Sitedeki her bilgi, özet, soru, şık, cevap ve açıklama **yalnızca** ilgili dersin klasöründeki dosyalardan gelir. İnternet, web araması (`search_web`), Tavily ve genel model bilgisi **kesinlikle kullanılmaz**.
+1. **Yalnızca Ders Dosyaları (Kapalı Kaynak İlkesi):** Sitedeki her bilgi, özet, soru, şık, cevap ve açıklama **yalnızca** ilgili dersin klasöründeki dosyalardan gelir. İnternet, web araması (`search_web`), Tavily ve genel model bilgisi **kesinlikle kullanılmaz**. Yalnızca harici web bağlantısı içeren kaynak dosyalarında (ör. tek satırlık `.txt`) dış içerik çekilmez; durum özette dürüstçe belirtilir ve `site/data/<ders>.js` içine çevrimdışı/URL kuralını bozan literal `http://` veya `https://` yazılmaz.
 2. **Zorunlu Kaynak Gösterimi:** Her özet maddesi, her alıştırma sorusu, her sınav sorusu, her cevap ve her kopya kağıdı maddesi açık kaynak gösterir: `dosya adı + sayfa/slayt numarası` (ör. `Lecture #3.pptx, Slayt 14` veya `04_Gauss_Pivoting_LU_r.pdf, Sayfa 7`).
 3. **Uydurma Yasağı:** Kaynakta olmayan hiçbir tanımı, formülü, tarihi, örneği veya detayı uydurma. Eksik veya kaynakta geçmeyen bir bilgi istendiğinde bunu açıkça `"kaynakta yok"` diyerek kullanıcıya bildir.
 4. **Okunamayan Dosyaları Raporlama:** Okuyamadığın dosyayı (taranmış PDF, bozuk/şifreli dosya, açılmayan slayt vb.) asla sessizce atlama; tam dosya yolu ve neden okunamadığıyla birlikte kullanıcıya listele.

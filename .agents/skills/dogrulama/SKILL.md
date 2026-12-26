@@ -17,12 +17,12 @@ Bir dersin `site/data/<ders>.js` içeriğinin kaynaklara sadakatini, cevap anaht
    - Her özet maddesi, alıştırma sorusu, sınav sorusu ve kopya kağıdı maddesindeki `source` (`dosya adı + sayfa/slayt numarası`) bilgisini al.
    - İlgili dosyayı ve belirtilen sayfa/slayt numarasını **tekrar açıp** kontrol et:
      - Dosya adı ders klasöründe birebir mevcut mu?
-     - Belirtilen sayfa/slayt numarası geçerli aralıkta mı?
+     - Belirtilen sayfa/slayt numarası geçerli aralıkta mı? Virgülle ayrılmış ve aralıklı tüm referanslar (`"Sayfa 5–6, 8, 10"`, `"Satır 1"`) yalnızca ilk sayı üzerinden değil, her bir numara/aralık ayrı ayrı dosyanın gerçek uzunluğuna karşı doğrulanır.
      - Sorudaki/özetteki tanım, formül veya bilgi gerçekten o sayfada/slaytta yer alıyor mu?
    - Kaynakta bulunmayan veya yanlış sayfa/slayt gösteren her maddeyi **hata** olarak işaretle.
 2. **Bağımsız Yeniden Çözüm (Cevap Anahtarı Sınaması):**
    - Mevcut cevap anahtarına bakmadan her soruyu **baştan çöz** ve kendi çözümünü kayıtlı cevap anahtarıyla karşılaştır:
-     - **Çoktan Seçmeli (`sinav-test`, `sinav-mimari` test, alıştırma):** Tek doğru şık olduğunu, doğru şıkkın işaretlenenle eşleştiğini ve her yanlış şıkkın Türkçe açıklamasının tutarlı olduğunu doğrula.
+     - **Çoktan Seçmeli (`sinav-test`, `sinav-mimari` test, alıştırma):** Tek doğru şık olduğunu, doğru şıkkın işaretlenenle eşleştiğini, doğru şık dağılımının (`A/B/C/D`) dengeli olduğunu (`N >= 8` olduğunda tek bir şıkka yığılma olmadığını) ve her yanlış şıkkın Türkçe açıklamasının (`optionExplanationsTr`, alıştırmalarda alan mevcutsa doğru indekste `null`/boş; sınav MCQ'larında zorunlu) tutarlı olduğunu doğrula.
      - **Sayısal / Mühendislik Hesapları (`CSE317`, `CSE321`, `CSE309` problemler):** Her hesabı **Python ile bağımsız olarak tekrar çalıştır** (`Fraction` veya yüksek hassasiyetli `Decimal`); yalnızca nihai cevap (`answer`) değil, `solutionTr` içindeki **ara adım değerleri ve ara yuvarlama/kesme tutarlılığı** da birebir doğrulanmalı (yuvarlanmış ara değerlerden çıkarma/bölme yapıldığında oluşabilecek farkları önlemek için tam değerler açıkça gösterilmelidir).
      - **Klasik / Senaryo (`CSE305`, `CSE309` klasik):** Örnek cevabın ve rubrik maddelerinin ders kaynaklarıyla çelişmediğini ve rubrik puan toplamının doğru olduğunu doğrula.
 3. **Yapısal ve Kural Denetimi:**
@@ -37,7 +37,7 @@ Bir dersin `site/data/<ders>.js` içeriğinin kaynaklara sadakatini, cevap anaht
      - `CSE309`: 5 deneme × 15 soru (8 test + 4 klasik + 3 problem) + her denemede en az 3 `Homeworks/` türevi soru + çift yüz (ön + arka = 2 sayfa) A4 kopya kağıdı + `period` etiketi
      - `CSE305`: 5 deneme × 5 senaryo klasik soru
    - **Tekrarsızlık ve Kimlik:** Tüm `id` değerleri benzersiz; denemeler arasında tekrar soru yok.
-   - **Dil Politikası:** Sorular İngilizce; özetler ve açıklamalar Türkçe (teknik terimler İngilizce).
+   - **Dil Politikası:** Sorular İngilizce; özetler ve açıklamalar Türkçe (teknik terimler İngilizce). İngilizce metin alanlarında (`question`, `options`, `scenario`, `modelAnswerEn`, `termsEn` ve kısa yanıt `correctAnswer`) Türkçe karakter (`ğ, Ğ, ı, İ, ş, Ş, ç, Ç, ö, Ö, ü, Ü`) sızıntısı bulunamaz; buna karşılık disk dosya adlarındaki orijinal karakterler (ör. `ı`) `source.file` ve `summary.file` alanlarında birebir korunur.
    - **Çevrimdışı Çalışma ve KaTeX Kontrolü:** `site/data/<ders>.js` geçerli JavaScript sözdizimine sahip, harici `fetch`/CDN bağımlılığı yok; tüm KaTeX ifadeleri yerel `site/vendor/katex/katex.min.js` (`throwOnError: true`) ve `site/assets/js/core.js` satır içi matematik regex'iyle test edilmeli (`0` hata, `0` kapanmamış `$`).
    - **Kalıcı Doğrulama Araçları:** Yeni tek seferlik doğrulayıcı yazmak yerine her ders sonunda `node scripts/validate_data.js` ve `python scripts/verify_course.py --course <ders> --check-clean` çalıştırılır.
 

@@ -20,7 +20,7 @@ Hedef dersler: **`CSE414`** (`CSE414_System_Analysis_and_Design`) ve **`CSE321`*
   - Soru kökü ve şıklar: **İngilizce**.
   - Geri bildirim ve açıklamalar: **Türkçe**, teknik terimler **İngilizce**.
 - **Soru Kalıbı:** İlgili dersin `Quiz_ve_Sinavlar/` klasöründeki geçmiş sınav ve quizlerin soru stiline, zorluk düzeyine ve ifade biçimine sadık kalınır.
-- **Tek Doğru Şık:** Her soruda tartışmasız biçimde **tek bir doğru şık** bulunur.
+- **Tek Doğru Şık ve Dengeli Dağılım:** Her soruda tartışmasız biçimde **tek bir doğru şık** bulunur. Her denemede ve toplamda doğru şıklar (`correctIndex`) `A/B/C/D` arasında dengeli dağıtılır; şıklar yeniden sıralandığında `optionExplanationsTr` eşleşmesi (`null` değeri yeni doğru şık indeksinde kalacak biçimde) mutlaka korunur.
 - **Konu Dengesi ve Tekrarsızlık:**
   - Her 25 soruluk deneme dersin tüm kaynak konularını dengeli temsil eder.
   - 5 deneme arasında aynı soru veya sadece kelimeleri değiştirilmiş kopya soru **bulunmaz**.
@@ -46,5 +46,5 @@ Hedef dersler: **`CSE414`** (`CSE414_System_Analysis_and_Design`) ve **`CSE321`*
 
 - Tam olarak 5 deneme ve her denemede 25 soru (toplam 125) olduğunu say.
 - 5 deneme arasında tekrar soru olmadığını ve `id` değerlerinin benzersiz olduğunu kontrol et.
-- Her soruda tüm yanlış şıklar için ayrı Türkçe açıklama bulunduğunu doğrula.
+- Her soruda tüm yanlış şıklar için ayrı Türkçe açıklama bulunduğunu ve doğru şık dağılımının (`A/B/C/D`) dengeli olduğunu doğrula.
 - CSE321 hesaplamalarının tamamının Python çıktısıyla eşleştiğini doğrula.

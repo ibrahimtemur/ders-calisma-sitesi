@@ -1,0 +1,211 @@
+{
+  "course": "cse321",
+  "courseFolder": "CSE321_PM_EE",
+  "updatedAt": "2026-12-27T02:37:03+03:00",
+  "fileCount": 22,
+  "includedCount": 21,
+  "contextCount": 0,
+  "excludedCount": 0,
+  "duplicateCount": 1,
+  "files": [
+    {
+      "path": "Quiz_ve_Sinavlar/00_Engineering_Economics_Dictionary.csv",
+      "fileName": "00_Engineering_Economics_Dictionary.csv",
+      "sha256": "5cb359e5028451866ed58a656c369c41a1723046ad6907e9f1436a2da0065813",
+      "sizeBytes": 1562,
+      "status": "included",
+      "summarized": true,
+      "lines": 12
+    },
+    {
+      "path": "Quiz_ve_Sinavlar/Engineering_Economics_Quiz_Questions.docx",
+      "fileName": "Engineering_Economics_Quiz_Questions.docx",
+      "sha256": "fe5c0f03111cde9ad0445735326644fc877f06a0c45381c6b7e1f86173c15de7",
+      "sizeBytes": 79272,
+      "status": "included",
+      "summarized": true,
+      "paragraphs": 135
+    },
+    {
+      "path": "Quiz_ve_Sinavlar/Engineering_Economics_Student_Solutions.docx",
+      "fileName": "Engineering_Economics_Student_Solutions.docx",
+      "sha256": "1262859d5e8f38ffd16faf385dd96c431229421877921c5f03bcf429e29fcfbd",
+      "sizeBytes": 46078,
+      "status": "included",
+      "summarized": true,
+      "paragraphs": 68
+    },
+    {
+      "path": "Quiz_ve_Sinavlar/FORMULA_SHEET.pdf",
+      "fileName": "FORMULA_SHEET.pdf",
+      "sha256": "89285738b193e849a4739eb1d7cb4cf861135f84c1f81063b0cff701eefa1f33",
+      "sizeBytes": 55658,
+      "status": "included",
+      "summarized": true,
+      "pages": 1
+    },
+    {
+      "path": "Quiz_ve_Sinavlar/Interest_Factors_For_Discrete_Compounding.pdf",
+      "fileName": "Interest_Factors_For_Discrete_Compounding.pdf",
+      "sha256": "c2b4cab003965e97248bddb486e8260efacc5ce96df7e0c5ea9d7c4dd1959aaa",
+      "sizeBytes": 23774636,
+      "status": "included",
+      "summarized": true,
+      "pages": 25
+    },
+    {
+      "path": "Quiz_ve_Sinavlar/Interest_Rate_Tables_For_Midterm_Exam.pdf",
+      "fileName": "Interest_Rate_Tables_For_Midterm_Exam.pdf",
+      "sha256": "0572f8b0514b365e3854b88eea0828ddfa814ac58d67ac0988fd04d5eaaaeaec",
+      "sizeBytes": 4085422,
+      "status": "included",
+      "summarized": true,
+      "pages": 4
+    },
+    {
+      "path": "Quiz_ve_Sinavlar/Interest_Rates_Tables_for_Midterm_and_Final_EXAMS.pdf",
+      "fileName": "Interest_Rates_Tables_for_Midterm_and_Final_EXAMS.pdf",
+      "sha256": "a209f2a81643c91cfa65c5168091443875977a40e035457c7b50a838fe2a5baf",
+      "sizeBytes": 1696759,
+      "status": "included",
+      "summarized": true,
+      "pages": 34
+    },
+    {
+      "path": "Sunumlar/EngineeringEconomy.pptx",
+      "fileName": "EngineeringEconomy.pptx",
+      "sha256": "2fcaa7931bdefe305b5735c3ca5dce555d8492a8ee9a596cbc46c51710a15ed8",
+      "sizeBytes": 1255082,
+      "status": "included",
+      "summarized": true,
+      "slides": 13
+    },
+    {
+      "path": "Sunumlar/EngineeringEconomy_SALİHCAN_AYDOĞDU.pdf",
+      "fileName": "EngineeringEconomy_SALİHCAN_AYDOĞDU.pdf",
+      "sha256": "c3bf4d7fc0e8af0db8dcc876f703c532142ec8e1c96e897de0323fb35dc83897",
+      "sizeBytes": 1413214,
+      "status": "duplicate",
+      "summarized": false,
+      "pages": 13,
+      "notes": "Mükerrer kopya; tekrar özetlenmez."
+    },
+    {
+      "path": "Sunumlar/Lecture_01_Engineering_Economic_Decisions.pdf",
+      "fileName": "Lecture_01_Engineering_Economic_Decisions.pdf",
+      "sha256": "35577c76bc901a23aa000509047ce6a8d63074e5dc915fc469cae159e93b090b",
+      "sizeBytes": 715150,
+      "status": "included",
+      "summarized": true,
+      "pages": 39
+    },
+    {
+      "path": "Sunumlar/Lecture_02_Accounting_and_Financial_Decisions.pdf",
+      "fileName": "Lecture_02_Accounting_and_Financial_Decisions.pdf",
+      "sha256": "5bf64f4f50de040bfd16633eb20c742a125aea617d05247663c64f31ecf7b9d5",
+      "sizeBytes": 1727632,
+      "status": "included",
+      "summarized": true,
+      "pages": 106
+    },
+    {
+      "path": "Sunumlar/Lecture_04_Time_Value_of_Money.pptx",
+      "fileName": "Lecture_04_Time_Value_of_Money.pptx",
+      "sha256": "8c800f8619af3c9ca0c30d52845e9f86bd655b39b5f83705045c52c26b25b138",
+      "sizeBytes": 1020428,
+      "status": "included",
+      "summarized": true,
+      "slides": 25
+    },
+    {
+      "path": "Sunumlar/Lecture_05_Economic_Equivalence.pptx",
+      "fileName": "Lecture_05_Economic_Equivalence.pptx",
+      "sha256": "c74ff0066ca829d413cd7370e639d6317d8c921bc5150df3900ceb47ee4f2235",
+      "sizeBytes": 742431,
+      "status": "included",
+      "summarized": true,
+      "slides": 22
+    },
+    {
+      "path": "Sunumlar/Lecture_06_Single_Cash_Flow_Formulas.pptx",
+      "fileName": "Lecture_06_Single_Cash_Flow_Formulas.pptx",
+      "sha256": "b00c330344564f19d08178cf7eaf1d6f0113a467a41455dce5144d45dc9420ab",
+      "sizeBytes": 795513,
+      "status": "included",
+      "summarized": true,
+      "slides": 19
+    },
+    {
+      "path": "Sunumlar/Lecture_07_Equal_Payment_Series.pptx",
+      "fileName": "Lecture_07_Equal_Payment_Series.pptx",
+      "sha256": "299c8d48cb1eb0b83fc93b41b4c079cd5af3ed881235301141af5a165dffbd24",
+      "sizeBytes": 1294579,
+      "status": "included",
+      "summarized": true,
+      "slides": 28
+    },
+    {
+      "path": "Sunumlar/Lecture_08_Gradient_Series.pptx",
+      "fileName": "Lecture_08_Gradient_Series.pptx",
+      "sha256": "f4eaa88d3e008a3f0b990704f919dd7d404bebc20678ec574c87bcf21e4d2dbf",
+      "sizeBytes": 1198918,
+      "status": "included",
+      "summarized": true,
+      "slides": 23
+    },
+    {
+      "path": "Sunumlar/Lecture_09_Unconventional_Equivalence_Calculations.pptx",
+      "fileName": "Lecture_09_Unconventional_Equivalence_Calculations.pptx",
+      "sha256": "0fb2f9529ffc64958d7087d7d0363a1337a7d8f5745ddbdf99e49da2403e592c",
+      "sizeBytes": 555321,
+      "status": "included",
+      "summarized": true,
+      "slides": 17
+    },
+    {
+      "path": "Sunumlar/PROJECT_MANAGEMENT_CHAPTER_1.pptx",
+      "fileName": "PROJECT_MANAGEMENT_CHAPTER_1.pptx",
+      "sha256": "1ffc386f58c02b6fe8e632b4a006c06845be0ea886c9122cbf428217c06a5917",
+      "sizeBytes": 2682159,
+      "status": "included",
+      "summarized": true,
+      "slides": 30
+    },
+    {
+      "path": "Sunumlar/WEEK_11.pdf",
+      "fileName": "WEEK_11.pdf",
+      "sha256": "764a02ad1deeabfaa72c11f76d28634ef5e82984a6121ad27c414ac91fc3f5a7",
+      "sizeBytes": 4897394,
+      "status": "included",
+      "summarized": true,
+      "pages": 44
+    },
+    {
+      "path": "Sunumlar/WEEK_12_for_students.pdf",
+      "fileName": "WEEK_12_for_students.pdf",
+      "sha256": "4e3ee504e360f308f04ba7195a24650836eaa9481f5d899e59943742694fb828",
+      "sizeBytes": 5208506,
+      "status": "included",
+      "summarized": true,
+      "pages": 44
+    },
+    {
+      "path": "Sunumlar/WEEK_13_for_students.pdf",
+      "fileName": "WEEK_13_for_students.pdf",
+      "sha256": "3c4375750a182ef059f3868ddc0256218c8ca5eacc1ebe023c9fa3a50f99b906",
+      "sizeBytes": 3408163,
+      "status": "included",
+      "summarized": true,
+      "pages": 45
+    },
+    {
+      "path": "Sunumlar/WEEK_15.pptx",
+      "fileName": "WEEK_15.pptx",
+      "sha256": "64bf90fb7218b71b547291a63e3c63f6d250b87c310d774e1239c5238a71d188",
+      "sizeBytes": 3005397,
+      "status": "included",
+      "summarized": true,
+      "slides": 30
+    }
+  ]
+}

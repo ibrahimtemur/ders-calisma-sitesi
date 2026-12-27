@@ -13,10 +13,12 @@ import argparse
 import collections
 import datetime
 import hashlib
+import io
 import json
 import os
 import re
 import sys
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 try:
@@ -89,23 +91,41 @@ def ocr_pdf_page(page, dpi: int = 200) -> str:
 
 
 def upscale_image_bytes_if_needed(img_bytes: bytes, min_width: int = 900) -> bytes:
-    """Küçük gömülü PPTX görsellerini OCR öncesi yaklaşık 200 DPI eşdeğerine büyütür."""
-    if pymupdf is None:
-        return img_bytes
+    """Küçük gömülü PPTX görsellerini OCR öncesi yaklaşık 200 DPI eşdeğerine büyütür; WMF/EMF için Pillow yedeği kullanır."""
+    if pymupdf is not None:
+        try:
+            pix = pymupdf.Pixmap(img_bytes)
+            if pix.alpha:
+                pix = pymupdf.Pixmap(pymupdf.csRGB, pix)
+            if pix.width < min_width and pix.width > 0:
+                scale = min(4.0, max(2.0, min_width / float(pix.width)))
+                doc = pymupdf.open()
+                page = doc.new_page(width=pix.width, height=pix.height)
+                page.insert_image(page.rect, stream=img_bytes)
+                hi = page.get_pixmap(matrix=pymupdf.Matrix(scale, scale))
+                out = hi.tobytes("png")
+                doc.close()
+                return out
+            return pix.tobytes("png")
+        except Exception:
+            pass
     try:
-        pix = pymupdf.Pixmap(img_bytes)
-        if pix.alpha:
-            pix = pymupdf.Pixmap(pymupdf.csRGB, pix)
-        if pix.width < min_width and pix.width > 0:
-            scale = min(4.0, max(2.0, min_width / float(pix.width)))
-            doc = pymupdf.open()
-            page = doc.new_page(width=pix.width, height=pix.height)
-            page.insert_image(page.rect, stream=img_bytes)
-            hi = page.get_pixmap(matrix=pymupdf.Matrix(scale, scale))
-            out = hi.tobytes("png")
-            doc.close()
-            return out
-        return pix.tobytes("png")
+        from PIL import Image
+        im = Image.open(io.BytesIO(img_bytes))
+        im.load()
+        if im.mode in ("RGBA", "LA", "P"):
+            rgba = im.convert("RGBA")
+            bg = Image.new("RGB", rgba.size, (255, 255, 255))
+            bg.paste(rgba, mask=rgba.split()[-1])
+            im = bg
+        elif im.mode != "RGB":
+            im = im.convert("RGB")
+        if 0 < im.width < min_width:
+            scale = min(4.0, max(2.0, min_width / float(im.width)))
+            im = im.resize((int(im.width * scale), int(im.height * scale)), Image.LANCZOS)
+        buf = io.BytesIO()
+        im.save(buf, format="PNG")
+        return buf.getvalue()
     except Exception:
         return img_bytes
 
@@ -155,14 +175,13 @@ def extract_pdf_to_text(path: Path, out_file: Path, low_text_threshold: int = 35
 
 def _collect_pptx_shapes(shapes, texts: list, pic_blobs: list):
     for sh in shapes:
-        # Picture shape (MSO_SHAPE_TYPE.PICTURE == 13)
-        if getattr(sh, "shape_type", None) == 13:
-            try:
-                blob = sh.image.blob
-                digest = hashlib.sha256(blob).hexdigest()
-                pic_blobs.append((digest, blob))
-            except Exception:
-                pass
+        # Gömülü görsel: hem Picture (13) hem Placeholder (14) içindeki görselleri yakala
+        try:
+            blob = sh.image.blob
+            digest = hashlib.sha256(blob).hexdigest()
+            pic_blobs.append((digest, blob))
+        except Exception:
+            pass
         if getattr(sh, "has_text_frame", False):
             tf_txt = sh.text_frame.text.strip()
             if tf_txt:
@@ -176,6 +195,24 @@ def _collect_pptx_shapes(shapes, texts: list, pic_blobs: list):
             _collect_pptx_shapes(sh.shapes, texts, pic_blobs)
 
 
+def _extract_smartart_texts(slide) -> list:
+    parts = []
+    for rel in slide.part.rels.values():
+        if "diagramData" in getattr(rel, "reltype", ""):
+            try:
+                root = ET.fromstring(rel.target_part.blob)
+                nodes = [
+                    el.text.strip()
+                    for el in root.iter()
+                    if el.tag.endswith("}t") and el.text and el.text.strip()
+                ]
+                if nodes:
+                    parts.append(" | ".join(nodes))
+            except Exception:
+                pass
+    return parts
+
+
 def extract_pptx_to_text(path: Path, out_file: Path, low_text_threshold: int = 35, ocr_images: bool = False):
     prs = Presentation(str(path))
     total = len(prs.slides)
@@ -186,6 +223,8 @@ def extract_pptx_to_text(path: Path, out_file: Path, low_text_threshold: int = 3
         texts = []
         pic_blobs = []
         _collect_pptx_shapes(slide.shapes, texts, pic_blobs)
+        for dgm_txt in _extract_smartart_texts(slide):
+            texts.append("[SmartArt] " + dgm_txt)
         notes = ""
         if slide.has_notes_slide and slide.notes_slide.notes_text_frame is not None:
             notes = slide.notes_slide.notes_text_frame.text.strip()
@@ -252,6 +291,99 @@ def extract_pptx_to_text(path: Path, out_file: Path, low_text_threshold: int = 3
     }
 
 
+def _serialize_omml(elem) -> str:
+    tag = elem.tag.split("}")[-1]
+    if tag == "t":
+        return elem.text or ""
+    if tag == "f":
+        num = ""
+        den = ""
+        for ch in elem:
+            ct = ch.tag.split("}")[-1]
+            if ct == "num":
+                num = "".join(_serialize_omml(c) for c in ch)
+            elif ct == "den":
+                den = "".join(_serialize_omml(c) for c in ch)
+        return f"({num})/({den})"
+    if tag == "sSup":
+        base = ""
+        sup = ""
+        for ch in elem:
+            ct = ch.tag.split("}")[-1]
+            if ct == "e":
+                base = "".join(_serialize_omml(c) for c in ch)
+            elif ct == "sup":
+                sup = "".join(_serialize_omml(c) for c in ch)
+        return f"{base}^({sup})"
+    if tag == "sSub":
+        base = ""
+        sub = ""
+        for ch in elem:
+            ct = ch.tag.split("}")[-1]
+            if ct == "e":
+                base = "".join(_serialize_omml(c) for c in ch)
+            elif ct == "sub":
+                sub = "".join(_serialize_omml(c) for c in ch)
+        return f"{base}_({sub})"
+    if tag == "sSubSup":
+        base = ""
+        sub = ""
+        sup = ""
+        for ch in elem:
+            ct = ch.tag.split("}")[-1]
+            if ct == "e":
+                base = "".join(_serialize_omml(c) for c in ch)
+            elif ct == "sub":
+                sub = "".join(_serialize_omml(c) for c in ch)
+            elif ct == "sup":
+                sup = "".join(_serialize_omml(c) for c in ch)
+        return f"{base}_({sub})^({sup})"
+    if tag == "rad":
+        deg = ""
+        body = ""
+        for ch in elem:
+            ct = ch.tag.split("}")[-1]
+            if ct == "deg":
+                deg = "".join(_serialize_omml(c) for c in ch)
+            elif ct == "e":
+                body = "".join(_serialize_omml(c) for c in ch)
+        return f"root[{deg}]({body})" if deg.strip() else f"sqrt({body})"
+    return "".join(_serialize_omml(c) for c in elem)
+
+
+def _extract_docx_paragraph_with_math(paragraph) -> str:
+    parts = []
+    for ch in paragraph._element:
+        tag = ch.tag.split("}")[-1]
+        if tag in ("oMath", "oMathPara"):
+            math_txt = _serialize_omml(ch).strip()
+            if math_txt:
+                parts.append(f" [MATH: {math_txt}] ")
+        elif tag == "r":
+            for sub in ch:
+                st = sub.tag.split("}")[-1]
+                if st == "t" and sub.text:
+                    parts.append(sub.text)
+                elif st == "tab":
+                    parts.append("\t")
+                elif st == "br":
+                    parts.append("\n")
+        else:
+            # hyperlink vb. konteynerlar içindeki w:t / m:oMath öğelerini yakala
+            for sub in ch.iter():
+                st = sub.tag.split("}")[-1]
+                if st == "oMath":
+                    math_txt = _serialize_omml(sub).strip()
+                    if math_txt:
+                        parts.append(f" [MATH: {math_txt}] ")
+                elif st == "t" and sub.text and sub.tag.startswith("{http://schemas.openxmlformats.org/wordprocessingml/"):
+                    parts.append(sub.text)
+                elif st == "tab":
+                    parts.append("\t")
+    res = "".join(parts).strip()
+    return res if res else paragraph.text.strip()
+
+
 def extract_docx_to_text(path: Path, out_file: Path):
     doc = DocxDocument(str(path))
     total_paras = len(doc.paragraphs)
@@ -259,7 +391,7 @@ def extract_docx_to_text(path: Path, out_file: Path):
     chunks = [f"# FILE: {path.name} ({total_paras} paragraphs, {total_tables} tables)\n"]
     non_empty = 0
     for idx, p in enumerate(doc.paragraphs, start=1):
-        txt = p.text.strip()
+        txt = _extract_docx_paragraph_with_math(p)
         if not txt:
             continue
         non_empty += 1
@@ -339,6 +471,7 @@ def build_manifest(course_dir: Path, course_code: str, excludes: set, contexts: 
         "includedCount": sum(1 for f in files if f["status"] == "included"),
         "contextCount": sum(1 for f in files if f["status"] == "context"),
         "excludedCount": sum(1 for f in files if f["status"] == "excluded"),
+        "duplicateCount": sum(1 for f in files if f["status"] == "duplicate"),
         "files": files,
     }
 
@@ -370,6 +503,7 @@ def main():
     parser.add_argument("--exclude", action="append", default=[], help="Hariç tutulacak dosya adı veya göreli yol")
     parser.add_argument("--context", action="append", default=[], help="Bağlam dosyası adı veya göreli yol")
     parser.add_argument("--duplicate", action="append", default=[], help="Mükerrer dosya adı veya göreli yol")
+    parser.add_argument("--low-text-threshold", type=int, default=35, help="Düşük metinli sayfa/slayt OCR eşiği (karakter)")
     parser.add_argument("--ocr-images", action="store_true", help="Görsel içeren tüm sayfalara da OCR uygula")
     parser.add_argument("--read", type=str, help="Çıkarılmış metin dosyasından sayfa aralığı oku")
     parser.add_argument("--start-page", type=int, default=1)
@@ -400,7 +534,8 @@ def main():
         print(
             f"Manifest kaydedildi: {out_path} "
             f"(toplam={manifest['fileCount']}, included={manifest['includedCount']}, "
-            f"context={manifest['contextCount']}, excluded={manifest['excludedCount']})"
+            f"context={manifest['contextCount']}, excluded={manifest['excludedCount']}, "
+            f"duplicate={manifest['duplicateCount']})"
         )
 
     if args.extract_out:
@@ -419,14 +554,14 @@ def main():
                 safe_name = fn + ".txt"
                 out_file = out_dir / safe_name
                 if ext == ".pdf":
-                    res = extract_pdf_to_text(fp, out_file, ocr_images=args.ocr_images)
+                    res = extract_pdf_to_text(fp, out_file, low_text_threshold=args.low_text_threshold, ocr_images=args.ocr_images)
                     print(
                         f"Extracted PDF: {rel} -> {res['pages']}p | "
                         f"ocrPages={res['ocrPages']} | emptyPages={res['emptyPages']} | "
                         f"tplSkipped={res['templateImagesSkipped']}"
                     )
                 elif ext == ".pptx":
-                    res = extract_pptx_to_text(fp, out_file, ocr_images=args.ocr_images)
+                    res = extract_pptx_to_text(fp, out_file, low_text_threshold=args.low_text_threshold, ocr_images=args.ocr_images)
                     print(
                         f"Extracted PPTX: {rel} -> {res['slides']}s (notes={res['notesSlides']}) | "
                         f"ocrSlides={res['ocrSlides']} | emptySlides={res['emptySlides']} | "

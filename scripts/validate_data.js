@@ -160,7 +160,25 @@ function main() {
   } else {
     for (const c of courses) {
       loadScriptInSandbox(path.join(SITE, c.dataFile), sandbox);
-      validateCourseDataset(c.code, (sandbox.window.COURSE_DATA || {})[c.code], errors, warnings, false);
+      const data = (sandbox.window.COURSE_DATA || {})[c.code];
+      validateCourseDataset(c.code, data, errors, warnings, false);
+      if (data) {
+        const expected = {
+          summaries: (data.summaries || []).length,
+          exercises: (data.exercises || []).length,
+          exams: (data.exams || []).length
+        };
+        if (
+          !c.counts ||
+          c.counts.summaries !== expected.summaries ||
+          c.counts.exercises !== expected.exercises ||
+          c.counts.exams !== expected.exams
+        ) {
+          errors.push(
+            `${c.code}: courses.js counts (${JSON.stringify(c.counts || null)}) != gerçek veri (${JSON.stringify(expected)})`
+          );
+        }
+      }
     }
   }
 

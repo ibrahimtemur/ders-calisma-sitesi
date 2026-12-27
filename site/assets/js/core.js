@@ -95,7 +95,6 @@
 
   /* 4. Tembel veri yükleyici (file:// uyumlu <script> enjeksiyonu) */
   var loadedScripts = {};
-  var fixtureChecked = false;
 
   function loadScript(src, cb) {
     if (loadedScripts[src]) {
@@ -125,43 +124,20 @@
   }
 
   App.loader = {
-    ensureFixture: function (cb) {
-      if (fixtureChecked) {
-        cb();
-        return;
-      }
-      fixtureChecked = true;
-      loadScript("data/_fixture.js", function () {
-        cb();
-      });
-    },
     loadCourse: function (code, cb) {
       var course = App.getCourse(code);
       if (!course) {
         cb(null, false);
         return;
       }
-      App.loader.ensureFixture(function () {
-        loadScript(course.dataFile, function () {
-          var realData = window.COURSE_DATA && window.COURSE_DATA[code];
-          if (!isEmptyCourseData(realData)) {
-            cb(realData, false);
-            return;
-          }
-          var fx = window.FIXTURE_DATA && window.FIXTURE_DATA[code];
-          if (fx) {
-            cb(fx, true);
-            return;
-          }
-          cb(realData || { schemaVersion: 1, summaries: [], exercises: [], exams: [], cheatSheet: [] }, false);
-        });
+      loadScript(course.dataFile, function () {
+        var realData = window.COURSE_DATA && window.COURSE_DATA[code];
+        cb(realData || { schemaVersion: 1, summaries: [], exercises: [], exams: [], cheatSheet: [] }, false);
       });
     },
     getCourseDataSync: function (code) {
       var realData = window.COURSE_DATA && window.COURSE_DATA[code];
       if (!isEmptyCourseData(realData)) return { data: realData, isFixture: false };
-      var fx = window.FIXTURE_DATA && window.FIXTURE_DATA[code];
-      if (fx) return { data: fx, isFixture: true };
       return { data: null, isFixture: false };
     }
   };

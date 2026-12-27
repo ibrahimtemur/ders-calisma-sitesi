@@ -5,20 +5,32 @@
   var App = window.App;
   var C = App.components;
 
-  function getExamStats(code) {
+  function getExamStats(course) {
+    var code = course.code;
     var sync = App.loader.getCourseDataSync(code);
     var d = sync.data;
-    var summaries = d && d.summaries ? d.summaries.length : 0;
-    var exercises = d && d.exercises ? d.exercises.length : 0;
-    var exams = d && d.exams ? d.exams : [];
+    var counts = course.counts || {};
+    var summaries = d && d.summaries ? d.summaries.length : (counts.summaries || 0);
+    var exercises = d && d.exercises ? d.exercises.length : (counts.exercises || 0);
+    var exams = d && d.exams ? d.exams : null;
+    var examCount = exams ? exams.length : (counts.exams || 0);
     var best = null;
-    exams.forEach(function (ex) {
-      var saved = App.store.get("exam:" + ex.id, null);
-      if (saved && typeof saved.lastScore === "number") {
-        if (best === null || saved.lastScore > best) best = saved.lastScore;
+    if (exams) {
+      exams.forEach(function (ex) {
+        var saved = App.store.get("exam:" + ex.id, null);
+        if (saved && typeof saved.lastScore === "number") {
+          if (best === null || saved.lastScore > best) best = saved.lastScore;
+        }
+      });
+    } else {
+      for (var i = 1; i <= examCount; i++) {
+        var saved = App.store.get("exam:" + code + "-e" + i, null);
+        if (saved && typeof saved.lastScore === "number") {
+          if (best === null || saved.lastScore > best) best = saved.lastScore;
+        }
       }
-    });
-    return { summaries: summaries, exercises: exercises, examCount: exams.length, best: best };
+    }
+    return { summaries: summaries, exercises: exercises, examCount: examCount, best: best };
   }
 
   function sortCourses(courses, mode) {
@@ -55,7 +67,7 @@
     if (nextCourse) {
       var nextIso = App.dates.getForCourse(nextCourse);
       var nextDays = App.dates.daysLeft(nextIso);
-      var nextStats = getExamStats(nextCourse.code);
+      var nextStats = getExamStats(nextCourse);
 
       wrap.appendChild(
         C.el(
@@ -133,7 +145,7 @@
     sorted.forEach(function (course, idx) {
       var iso = App.dates.getForCourse(course);
       var days = App.dates.daysLeft(iso);
-      var st = getExamStats(course.code);
+      var st = getExamStats(course);
       var pct = st.best !== null ? Math.min(100, Math.max(0, st.best)) : 0;
       var isEditing = App.state.editingDateCode === course.code;
 

@@ -11,7 +11,8 @@ window.COURSES = [
     examTime: "16:00–17:30",
     examFormat: "multipart",
     hasCheatSheet: false,
-    hasPeriod: false
+    hasPeriod: false,
+    counts: { summaries: 13, exercises: 50, exams: 5 }
   },
   {
     code: "cse305",
@@ -24,7 +25,8 @@ window.COURSES = [
     examTime: "08:30–10:00",
     examFormat: "classic",
     hasCheatSheet: false,
-    hasPeriod: false
+    hasPeriod: false,
+    counts: { summaries: 12, exercises: 44, exams: 5 }
   },
   {
     code: "cse414",
@@ -37,7 +39,8 @@ window.COURSES = [
     examTime: "15:30–17:00",
     examFormat: "mcq",
     hasCheatSheet: false,
-    hasPeriod: false
+    hasPeriod: false,
+    counts: { summaries: 6, exercises: 44, exams: 5 }
   },
   {
     code: "cse309",
@@ -50,7 +53,8 @@ window.COURSES = [
     examTime: "15:45–17:15",
     examFormat: "mixed",
     hasCheatSheet: true,
-    hasPeriod: true
+    hasPeriod: true,
+    counts: { summaries: 8, exercises: 48, exams: 5 }
   },
   {
     code: "cse321",
@@ -63,6 +67,7 @@ window.COURSES = [
     examTime: "14:30–16:00",
     examFormat: "mcq",
     hasCheatSheet: false,
-    hasPeriod: false
+    hasPeriod: false,
+    counts: { summaries: 21, exercises: 48, exams: 5 }
   }
 ];

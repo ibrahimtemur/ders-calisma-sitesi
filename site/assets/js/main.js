@@ -14,12 +14,10 @@
 
     if (route.view === "home") {
       document.body.removeAttribute("data-course");
-      App.loader.ensureFixture(function () {
-        App.state.usingFixture = Boolean(window.FIXTURE_DATA);
-        App.components.renderTopbar(route);
-        root.textContent = "";
-        App.renderHome(root);
-      });
+      App.state.usingFixture = false;
+      App.components.renderTopbar(route);
+      root.textContent = "";
+      App.renderHome(root);
       return;
     }
 

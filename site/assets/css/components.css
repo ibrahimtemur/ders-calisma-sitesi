@@ -870,3 +870,6 @@ kbd {
 .video-row small { display: block; margin-top: 3px; }
 .video-row[aria-current] { background: var(--accent-soft); }
 .video-row button:hover, .video-row[aria-current] button { color: var(--accent); }
+.video-plan .video-filters { flex-wrap: wrap; }
+.video-plan .video-source { font-size: 12px; overflow-wrap: anywhere; }
+.video-plan summary span { margin-left: 8px; }

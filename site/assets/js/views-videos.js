@@ -2,8 +2,11 @@
   "use strict";
   const App = window.App;
   const el = App.components.el;
-  const periods = { all: "Vize + Final", midterm: "Vize", final: "Final" };
-  const periodOf = week => week < 8 ? "midterm" : "final";
+  const periods = { all: "Vize + Final", midterm: "Vize", final: "Final", extra: "Ek örnekler" };
+  function includesGroup(w, period) {
+    if (period === "all") return w.period !== "extra";
+    return w.period === period || (w.shared && period === "midterm");
+  }
 
   // YouTube API'sini yalnızca oynatma istendiğinde yükle.
   let playerReady;
@@ -40,12 +43,18 @@
     const area = el("section", { class: "video-plan", "aria-label": "Çalışma videoları" });
     root.append(area);
 
+    const groups = App.videoWeeks[course.code];
+    const queues = {};
+    for (const id of Object.keys(periods)) {
+      queues[id] = groups.filter(w => includesGroup(w, id)).flatMap(w => w.videos);
+    }
+
     function render(period) {
       App.store.set(key + ":period", period);
-      const weeks = App.videoWeeks[course.code].filter(w => period === "all" || periodOf(w.week) === period);
-      const queue = weeks.flatMap(w => w.videos);
+      const weeks = groups.filter(w => includesGroup(w, period));
+      const queue = queues[period];
       const ids = queue.map(video => video.id).join(",");
-      const filters = el("div", { class: "segmented", role: "group", "aria-label": "Video dönemi" },
+      const filters = el("div", { class: "segmented video-filters", role: "group", "aria-label": "Video dönemi" },
         Object.entries(periods).map(([id, text]) => el("button", {
           text, "aria-pressed": String(period === id), onclick: () => render(id)
         })));
@@ -57,7 +66,9 @@
       let current;
       area.replaceChildren(
         el("div", { class: "video-line" }, [filters, stats]), progress,
-        el("p", { text: "Vize 1–7. haftaları, final 9–14. haftaları gösterir. Ders planında finalin önceki haftaları kapsayıp kapsamadığı belirtilmiyor." }),
+        el("p", { text: period === "extra"
+          ? "BUders listesindeki ek çözümler ve ilgili konu anlatımları. Bu bölüm sınav ilerlemeni etkilemez."
+          : "İnterpolasyon vize tekrarında da yer aldığı için iki listede var. Birlikte izlerken ortak videolar bir kez sayılır. Diğer çözümler Ek örnekler bölümünde." }),
         stage,
         el("p", { text: "İzlediklerini kutucuklarla işaretle. İlerlemen bu tarayıcıda saklanır. Videolar internet gerektirir." })
       );
@@ -88,15 +99,24 @@
         row.setAttribute("aria-current", "true");
         row.closest("details").open = true;
         App.store.set(key + ":current:" + period, v.id);
-        const link = el("a", {
-          href: "https://www.youtube.com/watch_videos?video_ids=" + ids + "&index=" + index,
-          target: "_blank", rel: "noopener noreferrer",
-          class: local ? "btn btn-primary" : "btn", text: "YouTube’da listeyi aç ↗"
+        // YouTube'da uzun kuyruklar kesilebildiği için birleşik görünümde iki bağlantı sun.
+        const lists = period === "all" ? ["midterm", "final"] : [period];
+        const links = lists.map(id => {
+          const videos = queues[id];
+          const position = videos.indexOf(v);
+          const firstUnwatched = videos.findIndex(item => !done.has(item.id));
+          const offset = position >= 0 ? position : Math.max(0, firstUnwatched);
+          return el("a", {
+            href: "https://www.youtube.com/watch_videos?video_ids=" + videos.map(item => item.id).join(",") + "&index=" + offset,
+            target: "_blank", rel: "noopener noreferrer",
+            class: local && position >= 0 ? "btn btn-primary" : "btn",
+            text: "YouTube · " + periods[id] + " (" + videos.length + ") ↗"
+          });
         });
         const start = el("button", { class: "btn btn-primary", text: "▶ Listeyi oynat", onclick: () => select(v, true) });
         const next = queue[index + 1];
         const controls = el("div", { class: "video-line" }, [
-          !local && !play && start, link,
+          !local && !play && start, ...links,
           el("button", { class: "btn", text: "Önceki", disabled: !index, onclick: () => select(queue[index - 1], play) }),
           el("button", { class: "btn", text: "Sonraki", disabled: !next, onclick: () => select(next, play) }),
           el("button", { class: "btn", text: "İzledim ✓", onclick: () => {
@@ -130,15 +150,13 @@
       for (const w of weeks) {
         const count = el("span", { class: "mono" });
         counts.set(w, count);
+        const label = w.shared ? "Vize tekrarı + Final · 9. hafta" :
+          w.week ? periods[w.period] + " · " + w.week + ". hafta" : "Ek örnekler";
         const group = el("details", {}, [
-          el("summary", {}, [periods[periodOf(w.week)] + " · " + w.week + ". hafta · " + w.title, count])
+          el("summary", {}, [count, label + " · " + w.title])
         ]);
-        if (w.week === 5) group.append(el("p", {
-          text: "Ölçekleme ve pivotlama üçüncü videoda. Scaled Row Pivoting adımlarının tamamı başlıktan doğrulanamıyor."
-        }));
-        if (w.week === 14) group.append(el("p", {
-          text: "Destek videoları · Simetrik olmayan matrislerin sayısal çözümünü doğrudan ele alan Türkçe bir ders doğrulanamadı."
-        }));
+        if (w.note) group.append(el("p", { text: w.note }));
+        for (const source of w.sources || []) group.append(el("p", { class: "video-source", text: source }));
         for (const v of w.videos) {
           const check = el("input", { type: "checkbox", "aria-label": "İzledim · " + v.title,
             onchange: () => mark(v, check.checked) });

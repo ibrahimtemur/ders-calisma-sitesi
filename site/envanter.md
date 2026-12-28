@@ -96,8 +96,8 @@
 | `Sunumlar/04_Gauss_Pivoting_LU_r.pdf` | 96 sayfa | 822.1 KB | Okunabilir |
 | `Sunumlar/05_Permutation_Iterative_2026.pdf` | 98 sayfa | 857.4 KB | Okunabilir |
 | `Sunumlar/07_Interpolation_Approximation_2026.pdf` | 73 sayfa | 784.4 KB | Okunabilir |
-| `Sunumlar/07_Review2026.pdf` | 45 sayfa | 388.8 KB | Kısmen metinli (1/45 sayfa düşük metin — OCR önerilir) |
-| `Sunumlar/1-CSE317-Syllabus_2026.pptx` | 8 slayt | 99.5 KB | Okunabilir |
+| `Sunumlar/07_Review2026.pdf` | 45 sayfa | 388.8 KB | Okunabilir (45. sayfa kapanış, OCR ile kontrol edildi) |
+| `Sunumlar/1-CSE317-Syllabus_2026.pdf` | 8 sayfa | 169.1 KB | Okunabilir |
 | `Sunumlar/10_Root_finding_2025.pdf` | 73 sayfa | 955.9 KB | Okunabilir |
 | `Sunumlar/11_Numerical_Differentiation_2025.pdf` | 49 sayfa | 614.5 KB | Okunabilir |
 | `Sunumlar/12_Numerical_Integration_2025.pdf` | 57 sayfa | 983.6 KB | Okunabilir |
@@ -126,7 +126,7 @@
 
 - **`Sunumlar/07_Review2026.pdf`** (1/45 sayfa): 45
 
-> **Not:** `Sinav_Calisma/CSE317_MT+HW1_Grades.pdf` (not listesi) ve `Sinav_Calisma/CSE317 - Nümerik Analiz _Arasınav.pdf` (öğrenci sınav salon/yer listesi) sınav sorusu değildir; **hiçbir özet, soru veya site içeriğine alınmayacaktır (hariç tutuldu)**. `Sunumlar/1-CSE317-Syllabus_2026.pptx` yalnızca kapsam bağlamı içindir (özet/soru üretilmez).
+> **Not:** `Sinav_Calisma/CSE317_MT+HW1_Grades.pdf` (not listesi) ve `Sinav_Calisma/CSE317 - Nümerik Analiz _Arasınav.pdf` (öğrenci sınav salon/yer listesi) sınav sorusu değildir; **hiçbir özet, soru veya site içeriğine alınmayacaktır (hariç tutuldu)**. `Sunumlar/1-CSE317-Syllabus_2026.pdf` yalnızca kapsam bağlamı içindir (özet/soru üretilmez).
 
 ## CSE321 — Project Management & Engineering Economics
 

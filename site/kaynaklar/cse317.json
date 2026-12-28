@@ -1,7 +1,7 @@
 {
   "course": "cse317",
   "courseFolder": "CSE317_Numerical_Analysis",
-  "updatedAt": "2026-12-26T18:43:59+03:00",
+  "updatedAt": "2026-12-28T21:36:50+03:00",
   "fileCount": 16,
   "includedCount": 13,
   "contextCount": 1,
@@ -109,14 +109,14 @@
       "pages": 45
     },
     {
-      "path": "Sunumlar/1-CSE317-Syllabus_2026.pptx",
-      "fileName": "1-CSE317-Syllabus_2026.pptx",
-      "sha256": "19e4ea4849383764e1bed57eee718c69d9e40d7d745dc7245af1ed6613f0a591",
-      "sizeBytes": 101876,
+      "path": "Sunumlar/1-CSE317-Syllabus_2026.pdf",
+      "fileName": "1-CSE317-Syllabus_2026.pdf",
+      "sha256": "ebf98e3826056956e6c2828177e5bac9bab23e78209d7249b321ec0543a8ce64",
+      "sizeBytes": 173128,
       "status": "context",
       "summarized": false,
-      "slides": 8,
-      "notes": "Bağlam dosyası (Syllabus / Organizational Issues); özet ve soru üretilmez."
+      "notes": "Bağlam dosyası (Syllabus / Organizational Issues); özet ve soru üretilmez.",
+      "pages": 8
     },
     {
       "path": "Sunumlar/10_Root_finding_2025.pdf",

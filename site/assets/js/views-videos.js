@@ -92,8 +92,56 @@
       const rows = new Map();
       const counts = new Map();
       let current;
+      let lastUndo;
+
+      function bulkControls(getVideos, label) {
+        const notice = el("small", { role: "status" });
+        const undo = el("button", { class: "btn btn-sm", text: "Geri al" });
+        const feedback = el("div", { class: "video-line" });
+        function apply(watched) {
+          const changed = getVideos().filter(v => done.has(v.id) !== watched);
+          if (!changed.length) {
+            if (!feedback.contains(undo)) feedback.replaceChildren(notice);
+            notice.textContent = "Değişiklik yok.";
+            return;
+          }
+          if (lastUndo) lastUndo.replaceChildren();
+          saveMarks(changed, watched);
+          notice.textContent = changed.length + (watched ? " video işaretlendi." : " işaret kaldırıldı.");
+          undo.onclick = () => {
+            saveMarks(changed, !watched);
+            feedback.replaceChildren(notice);
+            notice.textContent = "İşlem geri alındı.";
+          };
+          feedback.replaceChildren(notice, undo);
+          lastUndo = feedback;
+        }
+        return el("div", { class: "video-line video-bulk", role: "group", "aria-label": label }, [
+          el("button", { class: "btn btn-sm", text: "İzlendi olarak işaretle", onclick: () => apply(true) }),
+          el("button", { class: "btn btn-sm", text: "İşaretleri kaldır", onclick: () => apply(false) }),
+          feedback
+        ]);
+      }
+
+      const scopes = [
+        { label: periods[period] + " · Tüm liste (" + queue.length + ")", videos: () => queue },
+        { label: "Seçili video dahil buraya kadar", videos: () => queue.slice(0, queue.indexOf(current) + 1) }
+      ];
+      if (lists.length > 1) {
+        for (const list of lists) {
+          scopes.push({ label: "YouTube · " + list.label + " (" + list.videos.length + ")", videos: () => list.videos });
+        }
+      }
+      const scope = el("select", { "aria-label": "İşaretlenecek videolar" },
+        scopes.map(item => el("option", { text: item.label })));
       area.replaceChildren(
         el("div", { class: "video-line" }, [filters, stats]), progress,
+        el("details", { class: "video-actions" }, [
+          el("summary", { text: "Toplu işaretleme" }),
+          scope,
+          bulkControls(() => scopes[scope.selectedIndex].videos(), "Seçilen videolar"),
+          el("p", { text: "Her konuyu kendi başlığından da topluca işaretleyebilirsin. Ortak videoların durumu iki listede de değişir." })
+        ]),
         el("p", { text: period === "extra"
           ? "BUders listesindeki ek çözümler ve ilgili konu anlatımları. Bu bölüm sınav ilerlemeni etkilemez."
           : "YouTube listelerini numara sırasıyla izle. İnterpolasyon iki dönemde de var. Site içinde ortak videolar bir kez sayılır." }),
@@ -112,11 +160,28 @@
         for (const [v, row] of rows) row.querySelector("input").checked = done.has(v.id);
       }
 
-      function mark(v, watched) {
-        if (watched) done.add(v.id);
-        else done.delete(v.id);
+      function saveMarks(videos, watched) {
+        for (const v of videos) {
+          if (watched) done.add(v.id);
+          else done.delete(v.id);
+        }
         App.store.set(key, Array.from(done));
         update();
+        refreshLinks();
+      }
+
+      function mark(v, watched) {
+        if (lastUndo) lastUndo.replaceChildren();
+        saveMarks([v], watched);
+      }
+
+      function refreshLinks() {
+        stage.querySelectorAll("a").forEach((link, i) => {
+          const { videos, ids } = lists[i];
+          const position = videos.indexOf(current);
+          const offset = position >= 0 ? position : Math.max(0, videos.findIndex(item => !done.has(item.id)));
+          link.href = "https://www.youtube.com/watch_videos?video_ids=" + ids + "&index=" + offset;
+        });
       }
 
       function select(v, play, activeFrame) {
@@ -127,12 +192,9 @@
         row.setAttribute("aria-current", "true");
         row.closest("details").open = true;
         App.store.set(key + ":current:" + period, v.id);
-        const links = lists.map(({ videos, label, ids }) => {
+        const links = lists.map(({ videos, label }) => {
           const position = videos.indexOf(v);
-          const firstUnwatched = videos.findIndex(item => !done.has(item.id));
-          const offset = position >= 0 ? position : Math.max(0, firstUnwatched);
           return el("a", {
-            href: "https://www.youtube.com/watch_videos?video_ids=" + ids + "&index=" + offset,
             target: "_blank", rel: "noopener noreferrer",
             class: position >= 0 ? "btn btn-primary" : "btn",
             title: videos[0].title + " → " + videos[videos.length - 1].title,
@@ -157,9 +219,11 @@
           stage.querySelector("small").textContent = info;
           stage.querySelector("h2").textContent = activeFrame.title = v.title;
           stage.querySelector(".video-line").replaceWith(controls);
+          refreshLinks();
           return;
         }
         stage.replaceChildren(el("small", { text: info }), el("h2", { text: v.title }), controls);
+        refreshLinks();
         if (play && !local) {
           const frame = el("iframe", {
             src: "https://www.youtube-nocookie.com/embed/" + v.id + "?enablejsapi=1&autoplay=1&index=" + index + "&playlist=" + ids,
@@ -179,7 +243,8 @@
         const label = w.shared ? "Vize tekrarı + Final · 9. hafta" :
           w.week ? periods[w.period] + " · " + w.week + ". hafta" : "Ek örnekler";
         const group = el("details", {}, [
-          el("summary", {}, [count, label + " · " + w.title])
+          el("summary", {}, [count, label + " · " + w.title]),
+          bulkControls(() => w.videos, w.title + " · " + w.videos.length + " video")
         ]);
         if (w.note) group.append(el("p", { text: w.note }));
         for (const source of w.sources || []) group.append(el("p", { class: "video-source", text: source }));

@@ -9,6 +9,7 @@ window.App.videoWeeks = {
       note: "Taylor kalan terimi ve integral biçimi için s. 10–18’i de incele.",
       period: "midterm",
       videos: [
+        { id: "t69PeA210U8", title: "Sayısal Analiz Nedir?", channel: "BUders", seconds: 787 },
         { id: "x5gre8Pf-ZY", title: "Limit", channel: "BUders", seconds: 870 },
         { id: "HsQV6bqmetU", title: "Süreklilik", channel: "BUders", seconds: 299 },
         { id: "Qa8A0qjh27Y", title: "Türevin tanımı", channel: "BUders", seconds: 927 },
@@ -89,7 +90,9 @@ window.App.videoWeeks = {
       sources: ["01_Preliminaries.pdf, Sayfa 36–41", "05_Permutation_Iterative_2026.pdf, Sayfa 5–37", "07_Review2026.pdf, Sayfa 20–30"],
       period: "midterm",
       videos: [
+        { id: "SV682ScLkHQ", title: "Gauss Jordan Yok Etme Metodu", channel: "BUders", seconds: 1010 },
         { id: "LJ3WzHna3SM", title: "Matrislerin Tersini Bulma", channel: "BUders", seconds: 1358 },
+        { id: "TvzkTc3x19Y", title: "Ters Matris Yardımıyla Lineer Denklem Sistemlerini Çözme", channel: "BUders", seconds: 1322 },
         { id: "Dqhw6AY_PAk", title: "PA = LU ayrışımı", channel: "BUders", seconds: 2229 },
         { id: "I7ZOVbvCdKw", title: "PA = LU ile denklem sistemi çözümü", channel: "BUders", seconds: 1074 },
       ]
@@ -115,8 +118,17 @@ window.App.videoWeeks = {
       videos: [
         { id: "X1oYUZppIjI", title: "İnterpolasyona Giriş", channel: "BUders", seconds: 601 },
         { id: "HYPGWUjzx6E", title: "Doğrusal İnterpolasyon Metodu", channel: "BUders", seconds: 888 },
+        { id: "cQg8_TAfjns", title: "Doğrusal İnterpolasyon Metodu · Örnek 1", channel: "BUders", seconds: 884 },
+        { id: "wTA42kdj4mg", title: "Doğrusal İnterpolasyon Metodu · Örnek 2", channel: "BUders", seconds: 497 },
+        { id: "gVlg06B9Fgo", title: "Eğrisel İnterpolasyon Metodu", channel: "BUders", seconds: 1847 },
+        { id: "srIPGm2KMiQ", title: "Eğrisel İnterpolasyon Metodu · Örnek 1", channel: "BUders", seconds: 886 },
+        { id: "P3izy-Cwy-I", title: "Eğrisel İnterpolasyon Metodu · Örnek 2", channel: "BUders", seconds: 467 },
         { id: "rR9mzBWXVfI", title: "Lagrange İnterpolasyon Polinomları", channel: "BUders", seconds: 2540 },
         { id: "Opb0jIvb10s", title: "Lagrange İnterpolasyon Polinomları · Örnek 1", channel: "BUders", seconds: 287 },
+        { id: "--gE0BwuciQ", title: "Lagrange İnterpolasyon Polinomları · Örnek 2", channel: "BUders", seconds: 577 },
+        { id: "p4ZR3oVrcl8", title: "Lagrange İnterpolasyon Polinomları · Örnek 3", channel: "BUders", seconds: 1071 },
+        { id: "kCrEG6LgFsU", title: "Lagrange İnterpolasyon Polinomları · Örnek 4", channel: "BUders", seconds: 842 },
+        { id: "07xMWQj50Os", title: "Lagrange İnterpolasyon Polinomları · Örnek 5", channel: "BUders", seconds: 1141 },
         { id: "8sr57I1zJQA", title: "Newton polinomları ve bölünmüş farklara giriş", channel: "BUders", seconds: 551 },
         { id: "6iXs3byXOzo", title: "Newton bölünmüş farklar formülü", channel: "BUders", seconds: 1787 },
         { id: "52uGSb-vvvQ", title: "Newton bölünmüş farklar · Örnek", channel: "BUders", seconds: 662 },
@@ -129,8 +141,12 @@ window.App.videoWeeks = {
       period: "final",
       videos: [
         { id: "CXk30OZwK-Y", title: "En Küçük Kareler Metodu", channel: "BUders", seconds: 2136 },
+        { id: "XBG2ZQCpm9k", title: "En Küçük Kareler Metodu ile Eğri Uydurma", channel: "BUders", seconds: 1223 },
         { id: "DOPSik_WHgw", title: "En küçük kareler ile doğru uydurma", channel: "BUders", seconds: 870 },
         { id: "frTIfua4PNA", title: "En küçük kareler ile parabol uydurma", channel: "BUders", seconds: 825 },
+        { id: "XdNG8yo-rOA", title: "En Küçük Kareler Metodu · Örnek 1", channel: "BUders", seconds: 856 },
+        { id: "h4UDhBKX6Ls", title: "En Küçük Kareler Metodu · Örnek 2", channel: "BUders", seconds: 316 },
+        { id: "YdJQRr_lUv8", title: "En Küçük Kareler Metodu · Örnek 3", channel: "BUders", seconds: 431 },
       ]
     },
     {
@@ -140,6 +156,8 @@ window.App.videoWeeks = {
       note: "Ek okuma · Newton için yeter koşul, katlı kökler ve yakınsama mertebesi s. 31–49, Secant yakınsaması s. 54, sabit nokta teoremi ve hata sınırı s. 61–72.",
       period: "final",
       videos: [
+        { id: "_5pSoqYr5uA", title: "Lineer Olmayan Bir Bilinmeyenli Denklem Nedir?", channel: "BUders", seconds: 623 },
+        { id: "3ECo58Gru6k", title: "Lineer Olmayan Bir Bilinmeyenli Denklemlerde Çözüm Durumları", channel: "BUders", seconds: 787 },
         { id: "JQyGeTrkWps", title: "Ara değer teoremi", channel: "BUders", seconds: 453 },
         { id: "psCjvV4Yi64", title: "Kök varlığını ara değer teoremiyle gösterme", channel: "BUders", seconds: 783 },
         { id: "6IMOAUfV1es", title: "İkiye Bölme Metodu", channel: "BUders", seconds: 2075 },
@@ -170,8 +188,11 @@ window.App.videoWeeks = {
         { id: "vBthLUp-5F0", title: "İkinci türev için orta nokta formülü", channel: "BUders", seconds: 665 },
         { id: "J3BvMpuKzYw", title: "Beş nokta formülleri", channel: "BUders", seconds: 1446 },
         { id: "NN5Q_Jprkfs", title: "Richardson extrapolation ile sayısal türev · Örnek", channel: "RecepEdu", seconds: 314 },
+        { id: "AgjDi-e10hs", title: "Adi Diferansiyel Denklemlerin Sayısal Yöntemler ile Çözümlerine Giriş", channel: "BUders", seconds: 1300 },
         { id: "Mf1qeE0uK0I", title: "Euler yöntemi", channel: "BUders", seconds: 805 },
         { id: "8ac4-AK4H0w", title: "Euler yöntemi · Örnek 1", channel: "BUders", seconds: 461 },
+        { id: "dxGAET-hJQA", title: "Euler Metodu · Örnek 2", channel: "BUders", seconds: 743 },
+        { id: "ZXTpcLKjvHw", title: "Euler Metodu · Örnek 3", channel: "BUders", seconds: 392 },
       ]
     },
     {
@@ -186,10 +207,13 @@ window.App.videoWeeks = {
         { id: "p7nCJ958gDU", title: "Sayısal integralde orta nokta yöntemi", channel: "Enve Dynamics", seconds: 2063 },
         { id: "YUgAWPFMYrM", title: "Yamuk Kuralı", channel: "BUders", seconds: 1125 },
         { id: "TRo91HxWbqU", title: "Yamuk Kuralı · Örnek 1", channel: "BUders", seconds: 848 },
+        { id: "kfpdR3CLHTI", title: "Yamuk Kuralı · Örnek 2", channel: "BUders", seconds: 332 },
         { id: "1al7Ov3BfJ4", title: "Simpson 1/3 Kuralı", channel: "BUders", seconds: 909 },
         { id: "_x2quxqxuDo", title: "Simpson 1/3 Kuralı · Örnek 1", channel: "BUders", seconds: 556 },
+        { id: "8Wge9uNIexs", title: "Simpson 1/3 Kuralı · Örnek 2", channel: "BUders", seconds: 1009 },
         { id: "r9NUTclKTao", title: "Simpson 3/8 Kuralı", channel: "BUders", seconds: 1134 },
         { id: "VFh4Fij6LRg", title: "Simpson 3/8 Kuralı · Örnek 1", channel: "BUders", seconds: 548 },
+        { id: "qXBekymaxYY", title: "Simpson 3/8 Kuralı · Örnek 2", channel: "BUders", seconds: 689 },
         { id: "aK-UpHE1BX4", title: "Bileşik yamuk ve Simpson kuralları · Örnek", channel: "Yıldırım Özdemir", seconds: 1132 },
       ]
     },
@@ -219,55 +243,13 @@ window.App.videoWeeks = {
       ]
     },
     {
-      title: "Doğrusal ve ikinci derece interpolasyon",
-      sources: ["07_Interpolation_Approximation_2026.pdf, Sayfa 7–22"],
+      title: "Matrisler ve ek çözüm yöntemleri",
       period: "extra",
       videos: [
-        { id: "cQg8_TAfjns", title: "Doğrusal İnterpolasyon Metodu · Örnek 1", channel: "BUders", seconds: 884 },
-        { id: "wTA42kdj4mg", title: "Doğrusal İnterpolasyon Metodu · Örnek 2", channel: "BUders", seconds: 497 },
-        { id: "gVlg06B9Fgo", title: "Eğrisel İnterpolasyon Metodu", channel: "BUders", seconds: 1847 },
-        { id: "srIPGm2KMiQ", title: "Eğrisel İnterpolasyon Metodu · Örnek 1", channel: "BUders", seconds: 886 },
-        { id: "P3izy-Cwy-I", title: "Eğrisel İnterpolasyon Metodu · Örnek 2", channel: "BUders", seconds: 467 },
-      ]
-    },
-    {
-      title: "Lagrange interpolasyonu",
-      sources: ["07_Interpolation_Approximation_2026.pdf, Sayfa 7–24"],
-      period: "extra",
-      videos: [
-        { id: "--gE0BwuciQ", title: "Lagrange İnterpolasyon Polinomları · Örnek 2", channel: "BUders", seconds: 577 },
-        { id: "p4ZR3oVrcl8", title: "Lagrange İnterpolasyon Polinomları · Örnek 3", channel: "BUders", seconds: 1071 },
-        { id: "kCrEG6LgFsU", title: "Lagrange İnterpolasyon Polinomları · Örnek 4", channel: "BUders", seconds: 842 },
-        { id: "07xMWQj50Os", title: "Lagrange İnterpolasyon Polinomları · Örnek 5", channel: "BUders", seconds: 1141 },
-      ]
-    },
-    {
-      title: "En küçük kareler",
-      sources: ["07_Interpolation_Approximation_2026.pdf, Sayfa 56–72"],
-      period: "extra",
-      videos: [
-        { id: "XdNG8yo-rOA", title: "En Küçük Kareler Metodu · Örnek 1", channel: "BUders", seconds: 856 },
-        { id: "h4UDhBKX6Ls", title: "En Küçük Kareler Metodu · Örnek 2", channel: "BUders", seconds: 316 },
-        { id: "YdJQRr_lUv8", title: "En Küçük Kareler Metodu · Örnek 3", channel: "BUders", seconds: 431 },
-      ]
-    },
-    {
-      title: "Euler yöntemi",
-      sources: ["11_Numerical_Differentiation_2025.pdf, Sayfa 42–48"],
-      period: "extra",
-      videos: [
-        { id: "dxGAET-hJQA", title: "Euler Metodu · Örnek 2", channel: "BUders", seconds: 743 },
-        { id: "ZXTpcLKjvHw", title: "Euler Metodu · Örnek 3", channel: "BUders", seconds: 392 },
-      ]
-    },
-    {
-      title: "Yamuk ve Simpson kuralları",
-      sources: ["12_Numerical_Integration_2025.pdf, Sayfa 14–19, 31"],
-      period: "extra",
-      videos: [
-        { id: "kfpdR3CLHTI", title: "Yamuk Kuralı · Örnek 2", channel: "BUders", seconds: 332 },
-        { id: "8Wge9uNIexs", title: "Simpson 1/3 Kuralı · Örnek 2", channel: "BUders", seconds: 1009 },
-        { id: "qXBekymaxYY", title: "Simpson 3/8 Kuralı · Örnek 2", channel: "BUders", seconds: 689 },
+        { id: "xahbkmO6T_4", title: "Elementer Matrisler", channel: "BUders", seconds: 1505 },
+        { id: "m8SeZ21cdDE", title: "Elementer Matrislerin Tersini Kısa Yoldan Bulma", channel: "BUders", seconds: 633 },
+        { id: "OIz-U_whMy8", title: "Kare Olmayan Matrislerin Tersini Bulma", channel: "BUders", seconds: 1781 },
+        { id: "Td0jkOhlLkQ", title: "Cramer Metodu", channel: "BUders", seconds: 1446 },
       ]
     },
     {
@@ -301,6 +283,19 @@ window.App.videoWeeks = {
         { id: "DK_34JuCzCo", title: "Picard İterasyon Yöntemi · Örnek 2", channel: "BUders", seconds: 859 },
         { id: "6ebKwcq00XU", title: "Picard İterasyon Yöntemi · Örnek 3", channel: "BUders", seconds: 1051 },
         { id: "laPvnHtfY-s", title: "Picard İterasyon Yöntemi · Örnek 4", channel: "BUders", seconds: 653 },
+      ]
+    },
+    {
+      title: "Runge–Kutta yöntemleri",
+      period: "extra",
+      videos: [
+        { id: "z3aAU99e9Oc", title: "Runge-Kutta Metoduna Giriş", channel: "BUders", seconds: 1229 },
+        { id: "IzbhtWuji90", title: "İkinci Derece Runge-Kutta Metodları", channel: "BUders", seconds: 1090 },
+        { id: "1bUtP9a7gH8", title: "Heun Metodu", channel: "BUders", seconds: 1219 },
+        { id: "28F6NR0dX3A", title: "Orta Nokta Metodu", channel: "BUders", seconds: 1230 },
+        { id: "Q596q-_wGCg", title: "Ralston Metodu", channel: "BUders", seconds: 1262 },
+        { id: "nfShaxzTaEE", title: "Üçüncü Derece Runge-Kutta Metodları", channel: "BUders", seconds: 1487 },
+        { id: "fmeD7RA-DyA", title: "Dördüncü Derece Runge-Kutta Metodları", channel: "BUders", seconds: 1620 },
       ]
     },
   ]

@@ -8,6 +8,32 @@
     return w.period === period || (w.shared && period === "midterm");
   }
 
+  // YouTube bağlantılarını mümkün olduğunca konu sınırlarından böl.
+  function youtubeParts(groups, id) {
+    const limit = 50;
+    const parts = [];
+    let part = [];
+    for (const group of groups.filter(w => includesGroup(w, id))) {
+      if (part.length && part.length + group.videos.length > limit) {
+        parts.push(part);
+        part = [];
+      }
+      for (const video of group.videos) {
+        if (part.length === limit) {
+          parts.push(part);
+          part = [];
+        }
+        part.push(video);
+      }
+    }
+    if (part.length) parts.push(part);
+    return parts.map((videos, i) => ({
+      videos,
+      label: periods[id] + (parts.length > 1 ? " " + (i + 1) + "/" + parts.length : ""),
+      ids: videos.map(v => v.id).join(",")
+    }));
+  }
+
   // YouTube API'sini yalnızca oynatma istendiğinde yükle.
   let playerReady;
   function followPlaylist(frame, onIndex) {
@@ -53,6 +79,8 @@
       App.store.set(key + ":period", period);
       const weeks = groups.filter(w => includesGroup(w, period));
       const queue = queues[period];
+      const lists = (period === "all" ? ["midterm", "final"] : [period])
+        .flatMap(id => youtubeParts(groups, id));
       const ids = queue.map(video => video.id).join(",");
       const filters = el("div", { class: "segmented video-filters", role: "group", "aria-label": "Video dönemi" },
         Object.entries(periods).map(([id, text]) => el("button", {
@@ -68,7 +96,7 @@
         el("div", { class: "video-line" }, [filters, stats]), progress,
         el("p", { text: period === "extra"
           ? "BUders listesindeki ek çözümler ve ilgili konu anlatımları. Bu bölüm sınav ilerlemeni etkilemez."
-          : "İnterpolasyon vize tekrarında da yer aldığı için iki listede var. Birlikte izlerken ortak videolar bir kez sayılır. Diğer çözümler Ek örnekler bölümünde." }),
+          : "YouTube listelerini numara sırasıyla izle. İnterpolasyon iki dönemde de var. Site içinde ortak videolar bir kez sayılır." }),
         stage,
         el("p", { text: "İzlediklerini kutucuklarla işaretle. İlerlemen bu tarayıcıda saklanır. Videolar internet gerektirir." })
       );
@@ -99,18 +127,16 @@
         row.setAttribute("aria-current", "true");
         row.closest("details").open = true;
         App.store.set(key + ":current:" + period, v.id);
-        // YouTube'da uzun kuyruklar kesilebildiği için birleşik görünümde iki bağlantı sun.
-        const lists = period === "all" ? ["midterm", "final"] : [period];
-        const links = lists.map(id => {
-          const videos = queues[id];
+        const links = lists.map(({ videos, label, ids }) => {
           const position = videos.indexOf(v);
           const firstUnwatched = videos.findIndex(item => !done.has(item.id));
           const offset = position >= 0 ? position : Math.max(0, firstUnwatched);
           return el("a", {
-            href: "https://www.youtube.com/watch_videos?video_ids=" + videos.map(item => item.id).join(",") + "&index=" + offset,
+            href: "https://www.youtube.com/watch_videos?video_ids=" + ids + "&index=" + offset,
             target: "_blank", rel: "noopener noreferrer",
-            class: local && position >= 0 ? "btn btn-primary" : "btn",
-            text: "YouTube · " + periods[id] + " (" + videos.length + ") ↗"
+            class: position >= 0 ? "btn btn-primary" : "btn",
+            title: videos[0].title + " → " + videos[videos.length - 1].title,
+            text: "YouTube · " + label + " (" + videos.length + ") ↗"
           });
         });
         const start = el("button", { class: "btn btn-primary", text: "▶ Listeyi oynat", onclick: () => select(v, true) });

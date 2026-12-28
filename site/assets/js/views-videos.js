@@ -5,6 +5,28 @@
   const periods = { all: "Vize + Final", midterm: "Vize", final: "Final" };
   const periodOf = week => week < 8 ? "midterm" : "final";
 
+  // YouTube API'sini yalnızca oynatma istendiğinde yükle.
+  let playerReady;
+  function followPlaylist(frame, onIndex) {
+    if (!playerReady) {
+      playerReady = new Promise(resolve => {
+        if (window.YT && window.YT.Player) return resolve();
+        window.onYouTubeIframeAPIReady = resolve;
+        document.head.append(el("script", { src: "https://www.youtube.com/iframe_api" }));
+      });
+    }
+    playerReady.then(() => {
+      if (!frame.isConnected) return;
+      new window.YT.Player(frame, { events: {
+        onStateChange(event) {
+          if (frame.isConnected && event.data === window.YT.PlayerState.PLAYING) {
+            onIndex(event.target.getPlaylistIndex());
+          }
+        }
+      } });
+    });
+  }
+
   function duration(seconds) {
     const hours = Math.floor(seconds / 3600);
     const minutes = Math.floor(seconds / 60) % 60;
@@ -22,6 +44,7 @@
       App.store.set(key + ":period", period);
       const weeks = App.videoWeeks[course.code].filter(w => period === "all" || periodOf(w.week) === period);
       const queue = weeks.flatMap(w => w.videos);
+      const ids = queue.map(video => video.id).join(",");
       const filters = el("div", { class: "segmented", role: "group", "aria-label": "Video dönemi" },
         Object.entries(periods).map(([id, text]) => el("button", {
           text, "aria-pressed": String(period === id), onclick: () => render(id)
@@ -57,7 +80,7 @@
         update();
       }
 
-      function select(v, play) {
+      function select(v, play, activeFrame) {
         if (current) rows.get(current).removeAttribute("aria-current");
         current = v;
         const index = queue.indexOf(v);
@@ -66,10 +89,11 @@
         row.closest("details").open = true;
         App.store.set(key + ":current:" + period, v.id);
         const link = el("a", {
-          href: "https://www.youtube.com/watch?v=" + v.id, target: "_blank", rel: "noopener noreferrer",
-          class: local ? "btn btn-primary" : "btn", text: "YouTube’da izle ↗"
+          href: "https://www.youtube.com/watch_videos?video_ids=" + ids + "&index=" + index,
+          target: "_blank", rel: "noopener noreferrer",
+          class: local ? "btn btn-primary" : "btn", text: "YouTube’da listeyi aç ↗"
         });
-        const start = el("button", { class: "btn btn-primary", text: "▶ Oynat", onclick: () => select(v, true) });
+        const start = el("button", { class: "btn btn-primary", text: "▶ Listeyi oynat", onclick: () => select(v, true) });
         const next = queue[index + 1];
         const controls = el("div", { class: "video-line" }, [
           !local && !play && start, link,
@@ -81,16 +105,25 @@
             select(remaining || v, play && !!remaining);
           } })
         ]);
-        stage.replaceChildren(
-          el("small", { text: (index + 1) + " / " + queue.length + " · " + v.channel + " · " + duration(v.seconds) }),
-          el("h2", { text: v.title }), controls
-        );
+        const info = (index + 1) + " / " + queue.length + " · " + v.channel + " · " + duration(v.seconds);
+        if (activeFrame) {
+          // Oynatıcı sıradaki videoya geçtiğinde iframe'i yeniden yükleme.
+          stage.querySelector("small").textContent = info;
+          stage.querySelector("h2").textContent = activeFrame.title = v.title;
+          stage.querySelector(".video-line").replaceWith(controls);
+          return;
+        }
+        stage.replaceChildren(el("small", { text: info }), el("h2", { text: v.title }), controls);
         if (play && !local) {
-          stage.insertBefore(el("iframe", {
-            src: "https://www.youtube-nocookie.com/embed/" + v.id + "?autoplay=1",
+          const frame = el("iframe", {
+            src: "https://www.youtube-nocookie.com/embed/" + v.id + "?enablejsapi=1&autoplay=1&index=" + index + "&playlist=" + ids,
             title: v.title, allow: "autoplay; encrypted-media; picture-in-picture; fullscreen",
             referrerpolicy: "strict-origin-when-cross-origin"
-          }), controls);
+          });
+          stage.insertBefore(frame, controls);
+          followPlaylist(frame, i => {
+            if (queue[i] && queue[i] !== current) select(queue[i], true, frame);
+          });
         }
       }
 

@@ -247,7 +247,8 @@
     if (!course) return { view: "home" };
     var tab = parts[1] || "summaries";
     if (tab === "cheatsheet" && !course.hasCheatSheet) tab = "summaries";
-    if (["summaries", "exercises", "exams", "cheatsheet"].indexOf(tab) === -1) tab = "summaries";
+    if (tab === "videos" && !App.videoWeeks[code]) tab = "summaries";
+    if (["summaries", "exercises", "exams", "cheatsheet", "videos"].indexOf(tab) === -1) tab = "summaries";
     var examNum = tab === "exams" && parts[2] ? parseInt(parts[2], 10) : null;
     var qIndex = tab === "exams" && parts[3] === "q" && parts[4] ? parseInt(parts[4], 10) : null;
     return {

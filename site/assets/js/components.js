@@ -39,6 +39,7 @@
       var tabLabels = {
         summaries: "Özetler",
         exercises: "Alıştırmalar",
+        videos: "Videolar",
         exams: "Örnek Sınavlar",
         cheatsheet: "A4 Kopya"
       };
@@ -85,6 +86,7 @@
       { id: "exams", label: "Örnek Sınavlar" }
     ];
     if (course.hasCheatSheet) tabs.push({ id: "cheatsheet", label: "A4 Kopya" });
+    if (App.videoWeeks[course.code]) tabs.push({ id: "videos", label: "Videolar" });
     return tabs;
   };
 

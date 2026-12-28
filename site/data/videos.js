@@ -1,0 +1,95 @@
+// Haftalar: 1-CSE317-Syllabus_2026.pdf, Sayfa 4. Süreler saniye cinsinden.
+window.App.videoWeeks = {
+  cse317: [
+    { week: 1, title: "Taylor serisi ve matris cebiri", videos: [
+      { id: "NqCPeLclcys", title: "Taylor ve Maclaurin Seri Açılımları", channel: "BUders", seconds: 1308 },
+      { id: "OWF8nwZpTTU", title: "Matris Nedir ve Temel Matris Kavramları Nelerdir?", channel: "BUders", seconds: 696 },
+      { id: "OBng_BSid4Y", title: "Matris Çeşitleri", channel: "BUders", seconds: 957 },
+      { id: "7Y_nm91IRJU", title: "Bir Matrisin Devriği", channel: "BUders", seconds: 324 },
+      { id: "p0wu5mU4JDQ", title: "Matrislerde Toplama, Çıkarma ve Çarpma", channel: "BUders", seconds: 1326 },
+      { id: "ndtNgoYqZtU", title: "Determinant Hesaplama", channel: "BUders", seconds: 2323 },
+    ] },
+    { week: 2, title: "Python ve matematik modülleri", videos: [
+      { id: "_wZUNiGtkcw", title: "Bir saatte Python’a giriş", channel: "Kavax", seconds: 3600 },
+      { id: "CXyJy5xvpNo", title: "Python’da math modülü", channel: "Tirendaz Academy", seconds: 390 },
+      { id: "XUMUImmk7wA", title: "NumPy eğitimi", channel: "Tirendaz Academy", seconds: 897 },
+    ] },
+    { week: 3, title: "Hata ölçümü", videos: [
+      { id: "wGvNOMdedrk", title: "Hata Kavramı ve Hata Çeşitleri", channel: "BUders", seconds: 476 },
+      { id: "S8H7kmFMULo", title: "Mutlak Hata", channel: "BUders", seconds: 366 },
+      { id: "KtXRpu6G6qc", title: "Bağıl Hata", channel: "BUders", seconds: 770 },
+      { id: "O6VIdgPebVo", title: "Kesme Hatası", channel: "BUders", seconds: 2463 },
+      { id: "Kj1tIKdHD-w", title: "Yuvarlama Hatası", channel: "BUders", seconds: 562 },
+    ] },
+    { week: 4, title: "Gauss eliminasyonu ve LU ayrışımı", videos: [
+      { id: "DJ7DoGoU9E0", title: "Lineer Denklem Sistemleri ve Matrisler ile Gösterimi", channel: "BUders", seconds: 966 },
+      { id: "HPANC4V4FkA", title: "Elementer satır işlemleri", channel: "BUders", seconds: 1000 },
+      { id: "APaxPQTy8HY", title: "Gauss Yok Etme Metodu", channel: "BUders", seconds: 2085 },
+      { id: "Nd2UHu-9K3w", title: "A=LU Ayrışımı", channel: "BUders", seconds: 1243 },
+      { id: "uf_KyDaPJbI", title: "LU Ayrışımı · Örnek", channel: "BUders", seconds: 855 },
+      { id: "_k_Kiji71Gk", title: "LU Ayrışımı ile Lineer Denklem Sistemlerini Çözme", channel: "BUders", seconds: 766 },
+    ] },
+    { week: 5, title: "Pivot seçimi ve satır ölçekleme", videos: [
+      { id: "DQP8TfrBTjI", title: "Gauss eliminasyonu · Trivial Pivoting", channel: "BUders", seconds: 506 },
+      { id: "CFWeBdkjM_0", title: "Gauss eliminasyonu · Partial Pivoting", channel: "BUders", seconds: 654 },
+      { id: "P5s14QqvA2o", title: "Gauss eliminasyonunda ölçekleme ve pivotlama", channel: "RecepEdu", seconds: 630 },
+    ] },
+    { week: 6, title: "Matrisin tersini bulma", videos: [
+      { id: "SV682ScLkHQ", title: "Gauss Jordan Yok Etme Metodu", channel: "BUders", seconds: 1009 },
+      { id: "LJ3WzHna3SM", title: "Matrislerin Tersini Bulma", channel: "BUders", seconds: 1358 },
+      { id: "TvzkTc3x19Y", title: "Ters Matris Yardımıyla Lineer Denklem Sistemlerini Çözme", channel: "BUders", seconds: 1321 },
+    ] },
+    { week: 7, title: "İteratif yöntemler", videos: [
+      { id: "De3hsj38SQg", title: "Jacobi İterasyon Metodu", channel: "BUders", seconds: 1098 },
+      { id: "TJQ5VApvprw", title: "Gauss Seidel İterasyon Metodu", channel: "BUders", seconds: 960 },
+    ] },
+    { week: 9, title: "Polinom interpolasyonu ve en küçük kareler", videos: [
+      { id: "X1oYUZppIjI", title: "İnterpolasyona Giriş", channel: "BUders", seconds: 601 },
+      { id: "HYPGWUjzx6E", title: "Doğrusal İnterpolasyon Metodu", channel: "BUders", seconds: 888 },
+      { id: "cQg8_TAfjns", title: "Doğrusal İnterpolasyon Metodu · Örnek", channel: "BUders", seconds: 884 },
+      { id: "gVlg06B9Fgo", title: "Eğrisel İnterpolasyon Metodu", channel: "BUders", seconds: 1847 },
+      { id: "srIPGm2KMiQ", title: "Eğrisel İnterpolasyon Metodu · Örnek", channel: "BUders", seconds: 886 },
+      { id: "rR9mzBWXVfI", title: "Lagrange İnterpolasyon Polinomları", channel: "BUders", seconds: 2540 },
+      { id: "Opb0jIvb10s", title: "Lagrange İnterpolasyon Polinomları · Örnek", channel: "BUders", seconds: 287 },
+      { id: "CXk30OZwK-Y", title: "En Küçük Kareler Metodu", channel: "BUders", seconds: 2136 },
+      { id: "XBG2ZQCpm9k", title: "En Küçük Kareler Metodu ile Eğri Uydurma", channel: "BUders", seconds: 1223 },
+      { id: "XdNG8yo-rOA", title: "En Küçük Kareler Metodu · Örnek", channel: "BUders", seconds: 856 },
+    ] },
+    { week: 10, title: "Denklemlerin kökleri", videos: [
+      { id: "6IMOAUfV1es", title: "İkiye Bölme Metodu", channel: "BUders", seconds: 2075 },
+      { id: "qrRKkbtdNbY", title: "İkiye Bölme Metodunda Durma Koşulları", channel: "BUders", seconds: 1566 },
+      { id: "_Iia25n1_Gc", title: "İkiye Bölme Metodu · Örnek", channel: "BUders", seconds: 1585 },
+      { id: "I7zpcF_kmew", title: "Newton Raphson Metodu", channel: "BUders", seconds: 2220 },
+      { id: "ePLwYAnGQOw", title: "Newton Raphson Metodu · Örnek", channel: "BUders", seconds: 1590 },
+      { id: "PVNU3BwxSPE", title: "Kiriş Metodu (Secant)", channel: "BUders", seconds: 1432 },
+      { id: "nBAoDpNdxI0", title: "Kiriş Metodu · Örnek", channel: "BUders", seconds: 716 },
+    ] },
+    { week: 11, title: "Sayısal türev ve Richardson ekstrapolasyonu", videos: [
+      { id: "q54_HhbMr4I", title: "Sayısal türeve giriş", channel: "BUders", seconds: 1285 },
+      { id: "RU4WvtU1g5A", title: "Birinci türev için sonlu fark formülleri", channel: "Enve Dynamics", seconds: 3134 },
+      { id: "EUodLr7SXMk", title: "Üç nokta formülleri", channel: "BUders", seconds: 1923 },
+      { id: "NN5Q_Jprkfs", title: "Richardson extrapolation ile sayısal türev · Örnek", channel: "RecepEdu", seconds: 314 },
+    ] },
+    { week: 12, title: "Sayısal integral", videos: [
+      { id: "dwEZmv9YVU4", title: "Sayısal İntegrasyon Kavramı ve Çeşitleri", channel: "BUders", seconds: 583 },
+      { id: "VynRtL3I5bI", title: "Newton–Cotes yöntemleri", channel: "RecepEdu", seconds: 669 },
+      { id: "YUgAWPFMYrM", title: "Yamuk Kuralı", channel: "BUders", seconds: 1125 },
+      { id: "TRo91HxWbqU", title: "Yamuk Kuralı · Örnek", channel: "BUders", seconds: 848 },
+      { id: "1al7Ov3BfJ4", title: "Simpson 1/3 Kuralı", channel: "BUders", seconds: 909 },
+      { id: "_x2quxqxuDo", title: "Simpson 1/3 Kuralı · Örnek", channel: "BUders", seconds: 556 },
+      { id: "r9NUTclKTao", title: "Simpson 3/8 Kuralı", channel: "BUders", seconds: 1134 },
+      { id: "VFh4Fij6LRg", title: "Simpson 3/8 Kuralı · Örnek", channel: "BUders", seconds: 548 },
+    ] },
+    { week: 13, title: "Simetrik matrislerde özdeğerler", videos: [
+      { id: "M7_Uj42CDq4", title: "Özdeğerler ve özvektörler", channel: "BUders", seconds: 1533 },
+      { id: "Jp3s2kSujEM", title: "Simetrik matris", channel: "BUders", seconds: 175 },
+      { id: "mA6USE68EMY", title: "Simetrik matrisler, özdeğer özellikleri ve Cayley–Hamilton", channel: "Random Variable", seconds: 2281 },
+      { id: "K8t70H2jc_E", title: "Ortogonal köşegenleştirme", channel: "Sürekli Matematik", seconds: 660 },
+    ] },
+    { week: 14, title: "Simetrik olmayan matrislerde özdeğerler", videos: [
+      { id: "0b8QoN_26jk", title: "2×2 matrislerde özdeğer ve özvektör bulma", channel: "BUders", seconds: 1197 },
+      { id: "2IPZa7o8_8c", title: "Köşegenleştirme", channel: "BUders", seconds: 1198 },
+      { id: "Pt7mFo2sU8k", title: "Karmaşık özdeğer ve özvektörler", channel: "Sürekli Matematik", seconds: 1204 },
+    ] },
+  ]
+};

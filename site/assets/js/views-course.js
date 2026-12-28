@@ -44,7 +44,9 @@
 
     var activePeriod = course.hasPeriod ? App.store.get("period:" + course.code, "all") : "all";
 
-    if (route.tab === "summaries") {
+    if (route.tab === "videos") {
+      App.renderVideos(inner, course);
+    } else if (route.tab === "summaries") {
       renderSummaries(inner, data, activePeriod);
     } else if (route.tab === "exercises") {
       renderExercises(inner, course, data, activePeriod);

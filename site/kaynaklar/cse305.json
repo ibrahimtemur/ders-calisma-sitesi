@@ -1,11 +1,12 @@
 {
   "course": "cse305",
   "courseFolder": "CSE305 _Software_Engineering",
-  "updatedAt": "2026-12-26T21:38:03+03:00",
-  "fileCount": 13,
-  "includedCount": 12,
+  "updatedAt": "2026-12-29T18:22:54+03:00",
+  "fileCount": 14,
+  "includedCount": 13,
   "contextCount": 1,
   "excludedCount": 0,
+  "duplicateCount": 0,
   "files": [
     {
       "path": "Agıle Process & Scrum..pdf",
@@ -97,6 +98,15 @@
       "summarized": false,
       "pages": 15,
       "notes": "Bağlam dosyası (Syllabus / Organizational Issues); özet ve soru üretilmez."
+    },
+    {
+      "path": "testing.pdf",
+      "fileName": "testing.pdf",
+      "sha256": "e43d3c6ee45e779996d776733de1d98765fffdcd15b101bf75d3ff5c6b7c8b3a",
+      "sizeBytes": 826404,
+      "status": "included",
+      "summarized": true,
+      "pages": 22
     },
     {
       "path": "Unıfıed Process..pdf",

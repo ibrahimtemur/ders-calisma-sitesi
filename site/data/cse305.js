@@ -2040,6 +2040,274 @@ window.COURSE_DATA.cse305 = {
           "isNew": false
         }
       ]
+    },
+    {
+      "id": "cse305-sum-13",
+      "file": "testing.pdf",
+      "title": "13 — Software Testing (Unit, Integration, Functional, Non-Functional & Testing Levels)",
+      "isNew": true,
+      "topics": [
+        {
+          "text": "Unit Testing vs Integration Testing vs Functional Testing, Test Pyramid (ROI) ve Mobil Telefon / Login Page örnekleri",
+          "range": "Sayfa 1–4",
+          "source": {
+            "file": "testing.pdf",
+            "location": "Sayfa 1–4"
+          },
+          "isNew": true
+        },
+        {
+          "text": "Unit Testing özellikleri, faydaları, araçları (JUnit, PHPUnit, NUnit) ve Integration Testing yaklaşımları (Big Bang, Top-Down / STUBS, Bottom-Up / DRIVERS)",
+          "range": "Sayfa 4–7",
+          "source": {
+            "file": "testing.pdf",
+            "location": "Sayfa 4–7"
+          },
+          "isNew": true
+        },
+        {
+          "text": "Functional Testing (black-box teknik, 6 test case bileşeni, Requirement-Based / Business scenario-based) ve karşılaştırma tabloları",
+          "range": "Sayfa 8–9",
+          "source": {
+            "file": "testing.pdf",
+            "location": "Sayfa 8–9"
+          },
+          "isNew": true
+        },
+        {
+          "text": "Functional vs Non-Functional Testing farkları ('what' vs 'how'), karşılaştırma tabloları ve kapsamları",
+          "range": "Sayfa 12–16",
+          "source": {
+            "file": "testing.pdf",
+            "location": "Sayfa 12–16"
+          },
+          "isNew": true
+        },
+        {
+          "text": "Functional Testing türleri (Unit, Component, Integration, System/E2E, Regression, Sanity, Smoke) ve Non-Functional Testing türleri (Performance, Security, Visual, Stress, Scalability, Responsive, Load)",
+          "range": "Sayfa 14–18",
+          "source": {
+            "file": "testing.pdf",
+            "location": "Sayfa 14–18"
+          },
+          "isNew": true
+        },
+        {
+          "text": "The Four Levels of Software Testing (Unit, Integration, System, Acceptance/UAT) ve Regression Testing'in ayrı bir seviye olmaması",
+          "range": "Sayfa 19–22",
+          "source": {
+            "file": "testing.pdf",
+            "location": "Sayfa 19–22"
+          },
+          "isNew": true
+        }
+      ],
+      "definitions": [
+        {
+          "termEn": "Unit Testing",
+          "textTr": "Uygulamanın en küçük test edilebilir parçasının (function, method, individual program veya procedure) bağımlılıklarından izole şekilde, çoğunlukla White-box Testing teknikleriyle yazılımcılar tarafından test edilmesidir; kodun 'işleri doğru yapıp yapmadığını' ('doing things right') doğrular. Popüler araçlar: JUnit (Java), PHPUnit (PHP), NUnit (.Net).",
+          "source": {
+            "file": "testing.pdf",
+            "location": "Sayfa 1, 4–5, 20"
+          },
+          "isNew": true
+        },
+        {
+          "termEn": "Integration Testing",
+          "textTr": "Önceden unit test edilmiş farklı modül veya birimlerin bir grup olarak birleştirildiğinde birlikte doğru, güvenilir ve performanslı çalışıp çalışmadığını test etme seviyesidir; özellikle modüller/fonksiyonlar arasındaki interface defect hatalarını bulmayı hedefler. Geliştiriciler veya bağımsız test uzmanları tarafından yapılabilir.",
+          "source": {
+            "file": "testing.pdf",
+            "location": "Sayfa 1, 5, 21"
+          },
+          "isNew": true
+        },
+        {
+          "termEn": "Functional Testing",
+          "textTr": "Sistemin belirli bir işlev dilimini (bağımlılıklarla etkileşebilen) gereksinimlere göre doğrulayan Black-box Testing tekniğidir; kodun 'doğru işi yapıp yapmadığını' ('doing the right thing') kontrol eder. Requirement-Based ve Business scenario-based olmak üzere iki biçimi vardır.",
+          "source": {
+            "file": "testing.pdf",
+            "location": "Sayfa 1, 8, 12–13"
+          },
+          "isNew": true
+        },
+        {
+          "termEn": "Big Bang Integration Approach",
+          "textTr": "Tüm modül/birimlerin tek seferde birleştirilip birlikte test edilmesi yaklaşımıdır (System Testing ile karıştırılmamalıdır; yalnızca modül entegrasyonu test edilir). Avantajı her şeyin aynı anda entegre edilip test edilmesi, dezavantajı ise hataların yerini tespit etmenin zor olmasıdır.",
+          "source": {
+            "file": "testing.pdf",
+            "location": "Sayfa 6"
+          },
+          "isNew": true
+        },
+        {
+          "termEn": "Top-Down Integration Approach (STUBS)",
+          "textTr": "Modüllerin yukarıdan aşağıya adım adım entegre edilerek test edildiği yaklaşımdır. İlk birim, test STUBS yazılarak tek başına test edilir; ardından alt katmanlar son katmana kadar tek tek entegre edilip test edilir. Gerçek ortama uyumludur; endişesi ana işlevselliğin sonda test edilmesidir.",
+          "source": {
+            "file": "testing.pdf",
+            "location": "Sayfa 6–7"
+          },
+          "isNew": true
+        },
+        {
+          "termEn": "Bottom-Up Integration Approach (DRIVERS)",
+          "textTr": "Modüllerin aşağıdan yukarıya adım adım birleştirildiği yaklaşımdır. Alt seviye birimleri çalıştırmak için DRIVERS adı verilen uyarıcı (stimulator) programlar kullanılır. Alt seviye hataları yakalamak kolaydır; dezavantajı üst seviye sorunların tüm birimler entegre edilene kadar fark edilememesidir.",
+          "source": {
+            "file": "testing.pdf",
+            "location": "Sayfa 7"
+          },
+          "isNew": true
+        },
+        {
+          "termEn": "Non-Functional Testing",
+          "textTr": "Sistemin ne yaptığından ziyade 'nasıl performans gösterdiğini' ('how well the system performs') değerlendiren test kategorisidir. Performance, scalability, security, usability, reliability ve görsel tutarlılık gibi kalite niteliklerini ölçer; çoğunlukla özel araçlarla otomatikleştirilir.",
+          "source": {
+            "file": "testing.pdf",
+            "location": "Sayfa 12–13, 15–17"
+          },
+          "isNew": true
+        },
+        {
+          "termEn": "Component Testing",
+          "textTr": "Tek bir yazılım modülünü izole edip doğrulayan ve o bileşen içindeki birden fazla unit'in birlikte amaçlandığı gibi çalıştığını kontrol eden functional test türüdür; unit testlere göre daha karmaşık script ve daha derin modül kapsamı gerektirir.",
+          "source": {
+            "file": "testing.pdf",
+            "location": "Sayfa 14"
+          },
+          "isNew": true
+        },
+        {
+          "termEn": "Regression Testing",
+          "textTr": "Hata düzeltme veya yeni özellik ekleme gibi kod değişikliklerinden sonra mevcut işlevselliğin bozulmadığını ve sistem kararlılığının korunduğunu doğrulayan test türüdür. Ayrı bir test seviyesi değildir; dört ana test seviyesinin herhangi birinde uygulanabilir.",
+          "source": {
+            "file": "testing.pdf",
+            "location": "Sayfa 14–15, 19"
+          },
+          "isNew": true
+        },
+        {
+          "termEn": "Sanity Testing vs Smoke Testing",
+          "textTr": "Sanity Testing yeni bir build sonrasında yalnızca değiştirilen veya düzeltilen alanlara odaklanarak son değişikliklerin doğruluğunu hızlıca kontrol eder. Smoke Testing ise build tamamlandığında kritik işlevlerin çalıştığını doğrulayan ön kontroldür ve UAT veya production release öncesinde bir geçit (gatekeeper) görevi görür.",
+          "source": {
+            "file": "testing.pdf",
+            "location": "Sayfa 15"
+          },
+          "isNew": true
+        },
+        {
+          "termEn": "Load Testing vs Stress Testing vs Scalability Testing",
+          "textTr": "Load Testing artan kullanıcı etkinliği veya eşzamanlı işlemlerde darboğazları ve tipik/zirve yük altındaki kararlılığı ölçer. Stress Testing sistemi normal çalışma sınırlarının ötesine zorlayarak kırılma noktasını (breaking point) ve kurtarma yeteneğini bulur. Scalability Testing ise daha fazla kullanıcı, veri veya işlem büyüdüğünde performansın tutarlı kalıp kalmadığını değerlendirir.",
+          "source": {
+            "file": "testing.pdf",
+            "location": "Sayfa 16–17"
+          },
+          "isNew": true
+        },
+        {
+          "termEn": "Performance, Security, Visual & Responsive Testing",
+          "textTr": "Performance Testing yükleme hızı, çökme sıklığı, bellek/CPU kullanımı ve yanıt süresini ölçer. Security Testing kimlik doğrulama, veri işleme ve erişim kontrolündeki açıkları tarar. Visual Testing UI yerleşimi, font, renk ve hizalama tutarlılığını cihaz/tarayıcılar arasında kontrol eder. Responsive Testing ise telefon, tablet ve masaüstü ekran boyutlarına uyumu doğrular.",
+          "source": {
+            "file": "testing.pdf",
+            "location": "Sayfa 16–17"
+          },
+          "isNew": true
+        },
+        {
+          "termEn": "System Testing (End-to-End / E2E)",
+          "textTr": "Tamamen entegre edilmiş uygulamanın bir bütün olarak ilk kez test edildiği seviyedir. Geliştirmede yer almamış bağımsız test uzmanları (independent testers) tarafından production ortamını yakından yansıtan bir ortamda yürütülür; teknik, işlevsel ve iş gereksinimleri ile Quality Standards uyumunu doğrular.",
+          "source": {
+            "file": "testing.pdf",
+            "location": "Sayfa 14, 21"
+          },
+          "isNew": true
+        },
+        {
+          "termEn": "Acceptance Testing (User Acceptance Testing / UAT)",
+          "textTr": "Dördüncü ve son test seviyesidir; sistemin yayına (release) hazır olup olmadığını belirlemek için son kullanıcı tarafından iş ihtiyaçlarına (business needs) uygunluğun test edilmesidir. Geçildiğinde yazılım production ortamına teslim edilir.",
+          "source": {
+            "file": "testing.pdf",
+            "location": "Sayfa 21–22"
+          },
+          "isNew": true
+        }
+      ],
+      "formulas": [
+        {
+          "expr": "Test Pyramid (ROI Optimization): Unit Testing (Most quantity, fastest, cheapest) → Integration Testing (Fewer) → Functional Testing (Least quantity, slowest, most expensive to write & maintain)",
+          "noteTr": "Yatırım getirisini (ROI) optimize etmek için en çok unit test, daha az integration test ve en az sayıda functional test bulunmalıdır.",
+          "source": {
+            "file": "testing.pdf",
+            "location": "Sayfa 2"
+          },
+          "isNew": true
+        },
+        {
+          "expr": "Four Levels of Software Testing: Unit Testing → Integration Testing → System Testing → Acceptance Testing (UAT)  [Regression Testing applies across any level]",
+          "noteTr": "Regression Testing ayrı bir 5. seviye değildir; dört seviyenin herhangi birinde çalıştırılabilen bir test türüdür.",
+          "source": {
+            "file": "testing.pdf",
+            "location": "Sayfa 19–22"
+          },
+          "isNew": true
+        }
+      ],
+      "highlights": [
+        {
+          "textTr": "Unit, Integration ve Functional testlerin hiçbiri diğerinin yerini tutmaz; tam kapsam (full coverage) için üçü birlikte gereklidir. Login Page örneğinde alan uzunluğu/buton aktifliği Unit, hoş geldiniz mesajının gösterilmesi ve welcome/home page'e yönlendirme Integration, geçersiz giriş hatası/cookie/deactivated user/'forgot password' Functional test kapsamındadır.",
+          "source": {
+            "file": "testing.pdf",
+            "location": "Sayfa 1, 3–4, 9"
+          },
+          "isNew": true
+        },
+        {
+          "textTr": "Bir Functional Test Case 6 temel bileşenden oluşur: Test Summary, Prerequisites (if any), Test case input steps, Test data (if any), Expected output ve Notes (if any). Başlıca dezavantajı olası test tekrarı (redundancy) ve bazı mantıksal hataların gözden kaçabilmesidir.",
+          "source": {
+            "file": "testing.pdf",
+            "location": "Sayfa 8"
+          },
+          "isNew": true
+        },
+        {
+          "textTr": "Unit Testing vs Integration Testing: Unit tek bileşeni izole test eder, hızlıdır, dış bağımlılık içermez (mock/stub kullanılır) ve basittir; Integration çoklu birim iş birliğini test eder, yavaş çalışabilir, DB/donanım gibi dış bağımlılıklar gerektirebilir ve daha karmaşıktır.",
+          "source": {
+            "file": "testing.pdf",
+            "location": "Sayfa 8"
+          },
+          "isNew": true
+        },
+        {
+          "textTr": "Functional vs Non-Functional: Functional 'sistem ne yapıyor?' (business logic, feature correctness; çoğunlukla manuel veya otomatik), Non-Functional 'sistem nasıl çalışıyor?' (speed, stability, scalability, security, UX; çoğunlukla özel araçlarla otomatik) sorusuna yanıt verir.",
+          "source": {
+            "file": "testing.pdf",
+            "location": "Sayfa 12–13"
+          },
+          "isNew": true
+        },
+        {
+          "textTr": "Gerçek hayat örnekleri: Sağlık uygulamasında 'Add to Cart' butonu Unit, GPS ile yakındaki merkezleri bulma Module, banka hesabından cüzdana transfer Integration testidir. Non-functional tarafta Black Friday trafiği Load/Recovery/Volume, yeni iPhone ekran/iOS uyumu Responsive/Portability, ana sayfa yeşil CTA butonu ise Visual test gerektirir.",
+          "source": {
+            "file": "testing.pdf",
+            "location": "Sayfa 15, 17"
+          },
+          "isNew": true
+        },
+        {
+          "textTr": "Kaynakta anılan araçlar: Unit testing için JUnit, PHPUnit ve NUnit; fonksiyonel/görsel/yük testleri için BrowserStack Live, BrowserStack Automate, BrowserStack Percy (visual testing) ve BrowserStack Load Testing.",
+          "source": {
+            "file": "testing.pdf",
+            "location": "Sayfa 5, 18"
+          },
+          "isNew": true
+        },
+        {
+          "textTr": "Test uzmanlarını sürece erken dahil etmek (bringing software testers in early) önemlidir; bir program daha kapsamlı test edildiğinde daha fazla hata tespit edilir ve bu da daha yüksek yazılım kalitesi sağlar.",
+          "source": {
+            "file": "testing.pdf",
+            "location": "Sayfa 22"
+          },
+          "isNew": true
+        }
+      ]
     }
   ],
   "exercises": [
@@ -3010,6 +3278,132 @@ window.COURSE_DATA.cse305 = {
         "location": "Sayfa 13"
       },
       "isNew": false
+    },
+    {
+      "id": "cse305-ex-045",
+      "topic": "Software Testing",
+      "type": "mcq",
+      "question": "According to the Test Pyramid shown for optimizing Return on Investment (ROI), how should a team distribute unit, integration, and functional tests in its codebase?",
+      "options": [
+        "As many unit tests as possible, fewer integration tests, and the least number of functional tests.",
+        "Equal numbers of unit, integration, and functional tests across every release cycle.",
+        "Mostly functional tests at the base because they execute fastest and cost the least to maintain.",
+        "Only integration tests, because combining unit and functional tests always creates redundant coverage."
+      ],
+      "correctAnswer": 0,
+      "explanationTr": "Test Pyramid diyagramına göre yatırım getirisini (ROI) optimize etmek için en fazla unit test, daha az integration test ve en az sayıda functional test yazılmalıdır. Unit testler daha hızlı çalışır, yazması ve bakımı daha kolaydır; functional testlere doğru çıkıldıkça maliyet ve yürütme süresi artar.",
+      "optionExplanationsTr": [
+        null,
+        "Kaynak eşit dağılım değil, piramit şeklinde azalan bir dağılım önerir (en çok unit, en az functional).",
+        "Functional testler piramidin tepesindedir; en yavaş çalışan ve yazıp bakımı en pahalı test türüdür.",
+        "Kaynak üç test türünün birbiriyle ilişkili olduğunu ve tam kapsam için üçünün de gerektiğini belirtir."
+      ],
+      "source": {
+        "file": "testing.pdf",
+        "location": "Sayfa 2, 9"
+      },
+      "isNew": true
+    },
+    {
+      "id": "cse305-ex-046",
+      "topic": "Software Testing",
+      "type": "mcq",
+      "question": "Which pairing correctly matches an integration testing approach with the temporary helper program it relies on?",
+      "options": [
+        "Big Bang integration uses STUBS to isolate each module before combining them all.",
+        "Top-Down integration uses test STUBS, while Bottom-Up integration uses DRIVERS.",
+        "Top-Down integration uses DRIVERS, while Bottom-Up integration uses test STUBS.",
+        "Bottom-Up integration requires neither STUBS nor DRIVERS because higher-level modules are tested first."
+      ],
+      "correctAnswer": 1,
+      "explanationTr": "Top-Down yaklaşımında ilk birim test STUBS yazılarak tek başına test edilir ve ardından alt modüller tek tek entegre edilir. Bottom-Up yaklaşımında ise alt seviye birimleri uyarmak/çalıştırmak için DRIVERS adı verilen uyarıcı (stimulator) programlar kullanılır.",
+      "optionExplanationsTr": [
+        "Big Bang yaklaşımında tüm modüller tek seferde birleştirilip test edilir; STUBS Top-Down yaklaşımına aittir.",
+        null,
+        "STUBS ve DRIVERS ters eşleştirilmiştir: STUBS Top-Down'da, DRIVERS Bottom-Up'ta kullanılır.",
+        "Bottom-Up yaklaşımında alt modüller önce test edilir ve DRIVERS adı verilen uyarıcı programlar kullanılır."
+      ],
+      "source": {
+        "file": "testing.pdf",
+        "location": "Sayfa 6–7"
+      },
+      "isNew": true
+    },
+    {
+      "id": "cse305-ex-047",
+      "topic": "Software Testing",
+      "type": "mcq",
+      "question": "After receiving a new software build, a QA team performs a quick preliminary check solely to confirm that critical functions work before starting deeper testing such as UAT. Which functional testing type is this?",
+      "options": [
+        "Regression Testing, because it verifies every previously working module after a code change.",
+        "Sanity Testing, because it focuses exclusively on debugging newly refactored UI colors.",
+        "Smoke Testing, because it acts as a preliminary gatekeeper confirming critical functions work.",
+        "Component Testing, because it executes unit-level scripts in isolation without dependencies."
+      ],
+      "correctAnswer": 2,
+      "explanationTr": "Smoke Testing yeni bir build tamamlandığında kritik işlevlerin çalışıp çalışmadığını doğrulayan ön kontroldür ve UAT veya production release gibi daha kapsamlı testlere geçmeden önce gatekeeper görevi görür.",
+      "optionExplanationsTr": [
+        "Regression Testing, değişiklik sonrası mevcut işlevselliğin bozulmadığını doğrulamak için yapılan testtir.",
+        "Sanity Testing yeni build'de yalnızca değiştirilen/düzeltilen alanların doğruluğuna odaklanır; kaynakta UI renk hatası ayıklama tanımı yoktur.",
+        null,
+        "Component Testing tek bir modülü izole edip o modül içindeki birden fazla unit'in birlikte çalışmasını doğrular."
+      ],
+      "source": {
+        "file": "testing.pdf",
+        "location": "Sayfa 14–15"
+      },
+      "isNew": true
+    },
+    {
+      "id": "cse305-ex-048",
+      "topic": "Software Testing",
+      "type": "mcq",
+      "question": "An engineering team pushes an application beyond its normal operating limits to find its breaking point and verify how it recovers from failures. Which type of non-functional testing are they performing?",
+      "options": [
+        "Responsive Testing",
+        "Visual Testing",
+        "Scalability Testing",
+        "Stress Testing"
+      ],
+      "correctAnswer": 3,
+      "explanationTr": "Stress Testing, sistemi normal çalışma sınırlarının ötesine zorlayarak aşırı koşullar altındaki davranışını, kırılma noktasını (breaking point) ve çökme/hatalardan kurtarma yeteneğini belirler.",
+      "optionExplanationsTr": [
+        "Responsive Testing uygulamanın farklı ekran boyutlarında (telefon, tablet, masaüstü) düzgün görüntülenip çalıştığını kontrol eder.",
+        "Visual Testing yerleşim, font, renk ve hizalama gibi UI öğelerinin cihaz ve tarayıcılardaki görsel tutarlılığını doğrular.",
+        "Scalability Testing daha fazla kullanıcı, veri veya işlem artışında performansın tutarlı kalıp kalmadığını değerlendirir.",
+        null
+      ],
+      "source": {
+        "file": "testing.pdf",
+        "location": "Sayfa 16–17"
+      },
+      "isNew": true
+    },
+    {
+      "id": "cse305-ex-049",
+      "topic": "Software Testing",
+      "type": "short",
+      "question": "List the six basic parts that comprise a Functional test case, and state the two forms of Functional Testing mentioned in the testing document.",
+      "correctAnswer": "Six parts: Test Summary, Prerequisites (if any), Test case input steps, Test data (if any), Expected output, and Notes (if any). Two forms: Requirement-Based and Business scenario-based functional testing.",
+      "explanationTr": "Kaynakta bir functional test case'in 6 bileşeni Test Summary, Prerequisites (if any), Test case input steps, Test data (if any), Expected output ve Notes (if any) olarak sıralanır. İki functional testing biçimi ise Requirement-Based ve Business scenario-based testlerdir.",
+      "source": {
+        "file": "testing.pdf",
+        "location": "Sayfa 8"
+      },
+      "isNew": true
+    },
+    {
+      "id": "cse305-ex-050",
+      "topic": "Software Testing",
+      "type": "short",
+      "question": "Name the four main levels of software testing in order, and explain why Regression Testing is not listed as a fifth separate level.",
+      "correctAnswer": "Unit Testing, Integration Testing, System Testing, and Acceptance Testing (User Acceptance Testing / UAT). Regression Testing is not a separate level; it is a type of testing that can be performed during any of the four main software testing stages.",
+      "explanationTr": "Dört ana test seviyesi sırasıyla Unit Testing, Integration Testing, System Testing ve Acceptance Testing (UAT)'tir. Regression Testing ayrı bir seviye değildir; bu dört seviyenin herhangi birinde uygulanabilen bir test türüdür.",
+      "source": {
+        "file": "testing.pdf",
+        "location": "Sayfa 19–22"
+      },
+      "isNew": true
     }
   ],
   "exams": [
@@ -4016,81 +4410,85 @@ window.COURSE_DATA.cse305 = {
           "isNew": false
         },
         {
-          "id": "cse305-e3-q4",
+          "id": "cse305-e3-q4-v2",
           "type": "classic",
-          "topic": "UML Composition, Aggregation & Domain vs Design Model",
+          "topic": "Unit, Integration & Functional Testing and Integration Approaches",
           "points": 20,
-          "scenario": "A smart-home security builder is reviewing three UML pairs in its class diagram: (Pair 1) FloorPlan and RoomWall, where a RoomWall exists exclusively inside one FloorPlan and is destroyed when the FloorPlan is deleted; (Pair 2) Invoice and InvoiceLineItem, where each line item belongs strictly to one Invoice; and (Pair 3) SecurityTechnician and InspectionTool, where technicians share tools across shifts and tools survive even if a technician leaves. The team also debates whether to show getTotal() and constructors in the Domain Model.",
-          "question": "(a) Define Composition in UML (both ownership and lifecycle rules) and classify all three pairs as Composition or regular Association (commenting on how the slides treat 'Aggregation'). (b) Specify proper multiplicities for Pair 1 and Pair 2, and contrast them with a classic class-diagram example from the slides (e.g., Board–Square or Hand–Finger). (c) Explain the difference between the Domain Model and the Design Model regarding methods, constructors, getters/setters, and navigability arrowheads.",
-          "modelAnswerEn": "(a) Composition is the 'strong' form of aggregation: (1) a part instance can belong to only one composite at a time, and (2) the composite has sole responsibility for managing its parts, especially creation and deletion. The slides explicitly note that Aggregation is NOT a distinctive term (it is treated the same as a regular association) and advise using Composition when appropriate. Pair 1 (FloorPlan–RoomWall) and Pair 2 (Invoice–InvoiceLineItem) are Composition (filled diamond on the whole side: FloorPlan and Invoice). Pair 3 (SecurityTechnician–InspectionTool) is a regular Association (not Composition) because tools are shared across technicians and survive independently. (b) Pair 1: FloorPlan 1 ◆── 1..* (or *) RoomWall. Pair 2: Invoice 1 ◆── 1..* InvoiceLineItem. This matches slide examples such as Hand (1) ◆── (0..7) Finger, Board (1) ◆── (40) Square, and Sale (1) ◆── (1..*) SalesLineItem. (c) In the Domain Model (conceptual perspective), do NOT show methods, no-argument constructors, or getters/setters. In the Design Model (DCD, software perspective), DO show methods, visibility, and navigability arrowheads on associations indicating which class holds a reference to the other.",
-          "explanationTr": "Slaytlar Aggregation'ı ayrı bir kavram olarak değil regular association gibi değerlendirir; güçlü bütün-parça bağımlılığında (tek sahiplik + oluşturma/silme sorumluluğu) Composition (içi dolu elmas) kullanılır. Pair 1 ve Pair 2 Composition, paylaşılan Pair 3 ise regular association'dır.",
+          "scenario": "A web startup is building a customer Login and Checkout application consisting of six modules (Unit 1 to Unit 6). The engineering manager suggests writing almost no unit tests, skipping functional tests once integration passes, and connecting all six modules together in a single step at the very end. Developers are also arguing whether to integrate modules from the top layer down or from the lowest database helpers upward.",
+          "question": "(a) Correct the manager's testing plan using the definitions of Unit, Integration, and Functional testing, the Test Pyramid (ROI), and at least two concrete Login-page test case examples for each of the three types. (b) Evaluate the manager's 'combine all six modules at once' plan (Big Bang Integration) against Top-Down and Bottom-Up approaches, clearly naming the helper programs (STUBS vs DRIVERS) and stating one advantage/concern of each approach. (c) Mention two popular unit testing tools named in the source and distinguish Unit Testing from Integration Testing on execution speed and external dependencies.",
+          "modelAnswerEn": "(a) None of the three testing types replaces the others; full coverage requires all three. Unit testing tests individual modules in isolation ('doing things right'); Integration testing verifies combined modules work together as a group; Functional testing is a black-box check verifying a slice of application functionality against requirements ('doing the right thing'). To optimize ROI using the Test Pyramid, the codebase should have the most unit tests (fastest, easiest to write and maintain), fewer integration tests, and the least functional tests (slowest, most expensive to write and maintain). Login-page examples: Unit tests -> checking username/password field length, valid input values, or enabling the login button only after valid format/length values. Integration tests -> verifying the welcome message appears after valid login and navigating to the welcome/home page. Functional tests -> verifying valid login behavior, error message on invalid login, stored site cookies, whether a deactivated user can log in, or presence of a 'forgot password' link. (b) Big Bang Integration combines and tests all six units at once: advantage -> everything integrated is tested at one time; disadvantage -> difficult to identify the root cause of failures (and it should not be confused with System Testing, since only module integration is tested). Top-Down Integration combines units step by step from top to bottom, testing the first unit individually with test STUBS before integrating lower levels one by one: it is organic and consistent with the real environment, though its main concern is that major functionality is tested at the end. Bottom-Up Integration combines units from bottom to top using stimulator programs called DRIVERS: it makes detecting lower-level errors easier, though higher-level issues are only found at the end when all units are integrated. (c) Popular unit testing tools listed include JUnit (Java), PHPUnit (PHP), and NUnit (.Net) (any two). Compared to Integration Testing, Unit Testing executes faster, is simpler, and has no external dependencies (dependencies are mocked or stubbed out), whereas Integration Testing can run slower, is more complex, and requires interaction with external dependencies such as databases or hardware.",
+          "explanationTr": "Bu soru testing.pdf'in ilk bölümünü (Unit vs Integration vs Functional Testing, Test Pyramid ROI, Login Page örnekleri, Big Bang / Top-Down STUBS / Bottom-Up DRIVERS, JUnit/PHPUnit/NUnit ve Unit vs Integration tablosu) senaryoya uygular.",
           "rubric": [
             {
-              "id": "cse305-e3-q4-r1",
-              "textTr": "Composition'ın iki temel kuralını (tek bütün sahipliği ve yaşam döngüsü/silme sorumluluğu) ve Aggregation'ın regular association sayıldığını belirtir.",
+              "id": "cse305-e3-q4-v2-r1",
+              "textTr": "Unit, Integration ve Functional test tanımlarını, Test Pyramid ROI dağılımını ve üçünün de gerekli olduğunu açıklar.",
               "termsEn": [
-                "one composite at a time",
-                "creation and deletion",
-                "regular association"
-              ],
-              "points": 6,
-              "source": {
-                "file": "Week#07_InteractionAndClassDiagram.pdf",
-                "location": "Sayfa 19"
-              }
-            },
-            {
-              "id": "cse305-e3-q4-r2",
-              "textTr": "Üç çifti (FloorPlan–RoomWall, Invoice–InvoiceLineItem, SecurityTechnician–InspectionTool) doğru sınıflandırır ve multiplicity yazar.",
-              "termsEn": [
-                "Composition",
-                "filled diamond",
-                "1..*",
-                "Association"
-              ],
-              "points": 6,
-              "source": {
-                "file": "Week#07_InteractionAndClassDiagram.pdf",
-                "location": "Sayfa 19"
-              }
-            },
-            {
-              "id": "cse305-e3-q4-r3",
-              "textTr": "Slaytlardaki klasik Composition örneklerinden (Hand–Finger, Board–Square, Sale–SalesLineItem) en az birini karşılaştırma için verir.",
-              "termsEn": [
-                "Board",
-                "Square",
-                "Sale",
-                "SalesLineItem",
-                "Hand"
-              ],
-              "points": 3,
-              "source": {
-                "file": "Week#07_InteractionAndClassDiagram.pdf",
-                "location": "Sayfa 19"
-              }
-            },
-            {
-              "id": "cse305-e3-q4-r4",
-              "textTr": "Domain Model'de metot/constructor/getter-setter bulunmadığını, DCD'de metot ve navigability oklarının gösterildiğini açıklar.",
-              "termsEn": [
-                "Domain model",
-                "Design model",
-                "navigability",
-                "getters/setters"
+                "in isolation",
+                "combined together",
+                "ROI",
+                "Test Pyramid",
+                "most unit tests"
               ],
               "points": 5,
               "source": {
-                "file": "Week#07_InteractionAndClassDiagram.pdf",
-                "location": "Sayfa 14"
+                "file": "testing.pdf",
+                "location": "Sayfa 1–2, 9"
+              }
+            },
+            {
+              "id": "cse305-e3-q4-v2-r2",
+              "textTr": "Login sayfası için Unit, Integration ve Functional testlerin her birine en az iki somut örnek verir.",
+              "termsEn": [
+                "field length",
+                "welcome message",
+                "invalid login",
+                "cookies",
+                "forgot password"
+              ],
+              "points": 4,
+              "source": {
+                "file": "testing.pdf",
+                "location": "Sayfa 3–4"
+              }
+            },
+            {
+              "id": "cse305-e3-q4-v2-r3",
+              "textTr": "Big Bang, Top-Down (STUBS) ve Bottom-Up (DRIVERS) yaklaşımlarını avantaj ve dezavantajlarıyla karşılaştırır.",
+              "termsEn": [
+                "Big Bang",
+                "Top-Down",
+                "STUBS",
+                "Bottom-Up",
+                "DRIVERS"
+              ],
+              "points": 7,
+              "source": {
+                "file": "testing.pdf",
+                "location": "Sayfa 6–7"
+              }
+            },
+            {
+              "id": "cse305-e3-q4-v2-r4",
+              "textTr": "İki unit testing aracı (JUnit/PHPUnit/NUnit) ve Unit vs Integration hız/dış bağımlılık farkını belirtir.",
+              "termsEn": [
+                "JUnit",
+                "PHPUnit",
+                "NUnit",
+                "external dependency",
+                "mocked or stubbed"
+              ],
+              "points": 4,
+              "source": {
+                "file": "testing.pdf",
+                "location": "Sayfa 5, 8"
               }
             }
           ],
           "source": {
-            "file": "Week#07_InteractionAndClassDiagram.pdf",
-            "location": "Sayfa 14, 19"
+            "file": "testing.pdf",
+            "location": "Sayfa 1–9"
           },
-          "isNew": false
+          "isNew": true
         },
         {
           "id": "cse305-e3-q5",
@@ -4330,78 +4728,80 @@ window.COURSE_DATA.cse305 = {
           "isNew": false
         },
         {
-          "id": "cse305-e4-q3",
+          "id": "cse305-e4-q3-v2",
           "type": "classic",
-          "topic": "Description Classes & Domain Model Integrity",
+          "topic": "Functional vs Non-Functional Testing Strategy",
           "points": 20,
-          "scenario": "An airline reservation team models every physical seat-ticketed scheduled instance as a Flight class containing attributes: flightNumber, departureTime, aircraftModelName, baseFare, mealPolicyDescription, and seatMapSpec. Whenever the airline temporarily cancels all scheduled flights on a winter route and deletes those Flight records, the route's baseFare, mealPolicyDescription, and seatMapSpec vanish from the system! Also, storing identical meal policy text on 500 flights causes massive duplication.",
-          "question": "(a) Diagnose the exact modeling flaw and apply the 'Description Class' guideline from the slides to redesign the Flight model (paralleling ProductDescription–Item and FlightDescription–Flight). (b) State all three conditions under which a Description Class should be added to a Domain Model. (c) Show the resulting UML conceptual classes, their association label, multiplicities, and attribute distribution (plus one derived attribute or optional attribute example using proper UML attribute syntax).",
-          "modelAnswerEn": "(a) Storing catalog-level descriptive data (aircraftModelName, baseFare, mealPolicyDescription, seatMapSpec) directly inside individual Flight instances causes both data redundancy and accidental information loss whenever all Flight instances for a route are deleted. The fix is to separate the specification/description into a dedicated Description Class named FlightDescription, keeping instance-specific data (flightNumber, departureTime) on Flight. (b) Three conditions to add a Description Class: (1) There needs to be a description about an item or service independent of the current existence of any examples of those items or services. (2) Deleting instances of the things they describe results in a loss of information that needs to be maintained, but was incorrectly associated with the deleted thing. (3) It reduces redundant or duplicated information. (c) Conceptual classes and association: FlightDescription (1) — Describes — (*) Flight. Attributes on FlightDescription: aircraftModelName, baseFare, mealPolicyDescription, seatMapSpec. Attributes on Flight: flightNumber, departureTime (and UML syntax examples such as '- departureTime : DateTime', '- / duration : Int' for a derived attribute, or 'gate : String [0..1]' for an optional attribute).",
-          "explanationTr": "Airline/Flight örneği Elaboration & Domain Model slaytlarındaki ProductDescription–Item ve Category List'teki FlightDescription–Flight kalıbına birebir karşılık gelir. Description sınıfı eklemenin 3 kuralı (bağımsız varlık, silinmede bilgi kaybını önleme, tekrarı azaltma) ve uygun multiplicity (`1 — Describes — *`) verilmelidir.",
+          "scenario": "An e-commerce company is preparing for a major Black Friday sale while also adapting its site to a newly released smartphone screen and updating its green homepage Call-to-Action (CTA) button. Last night, developers delivered a hotfix build to repair a broken checkout bug. A stakeholder says: 'If all feature checks pass manually, we can skip non-functional checks completely and go straight to production.'",
+          "question": "(a) Refute the stakeholder's claim by contrasting Functional Testing and Non-Functional Testing across objective, focus, typical test types, and execution method. (b) Explain which three change/build-related functional test types (Smoke, Sanity, and Regression Testing) the QA team should run on the new hotfix build, clearly distinguishing the purpose of each. (c) Recommend specific Non-Functional Testing types for (i) Black Friday heavy traffic, (ii) breaking-point recovery, (iii) future user/data growth, (iv) the new smartphone release, and (v) the green homepage CTA button.",
+          "modelAnswerEn": "(a) Functional testing alone cannot guarantee overall quality or user experience. Functional testing validates WHAT the system does (business logic and feature correctness, using unit, integration, system, and acceptance tests) and is often manual or automated. Non-functional testing evaluates HOW well the system performs (performance, usability, security, scalability, and reliability, using load, stress, security, and performance tests) and is mostly automated with specialized tools. Both are essential. (b) On the new hotfix build: (1) Smoke Testing is conducted once the build is completed as a preliminary check confirming critical functions work, acting as a gatekeeper before deeper testing (such as UAT or production release). (2) Sanity Testing verifies the correctness of the recent checkout bug fix by focusing specifically on the modified or fixed areas before deeper testing proceeds. (3) Regression Testing ensures that existing functionality remains unaffected and overall stability is preserved after the bug fix. (c) Non-functional recommendations: (i) Black Friday heavy traffic -> Load Testing (along with recovery and volume tests mentioned in the eCommerce Black Friday example) to measure stability and bottlenecks under peak demand. (ii) Breaking-point recovery -> Stress Testing pushes the system beyond normal operating limits to find its breaking point and recovery ability. (iii) Future user/data growth -> Scalability Testing verifies performance stays consistent as demand grows. (iv) New smartphone release -> Responsive Testing (plus portability testing) ensures proper display and compatibility across screen sizes and OS versions. (v) Green homepage CTA button -> Visual Testing verifies layout, color, visibility, and positioning across browsers, devices, and OSes.",
+          "explanationTr": "Bu senaryo testing.pdf'in ikinci bölümündeki Functional vs Non-Functional farklarını ('what' vs 'how'), yeni build/hotfix üzerinde Smoke, Sanity ve Regression testlerinin rollerini ve Black Friday / yeni telefon / CTA butonu örnekleri üzerinden Load, Stress, Scalability, Responsive ve Visual test seçimini ölçer.",
           "rubric": [
             {
-              "id": "cse305-e4-q3-r1",
-              "textTr": "Flight içinde tekrar eden ve silinmede kaybolan verilerin tasarım hatasını teşhis edip FlightDescription çözümünü önerir.",
+              "id": "cse305-e4-q3-v2-r1",
+              "textTr": "Functional ve Non-Functional testleri amaç, odak, test türleri ve yürütme yöntemi açısından doğru karşılaştırır.",
               "termsEn": [
-                "FlightDescription",
-                "redundancy",
-                "loss of information"
+                "what the system does",
+                "how the system performs",
+                "specialized tools",
+                "business logic"
               ],
               "points": 5,
               "source": {
-                "file": "Elaboratıon & Domaın Model..pdf",
-                "location": "Sayfa 18, 23"
+                "file": "testing.pdf",
+                "location": "Sayfa 12–13"
               }
             },
             {
-              "id": "cse305-e4-q3-r2",
-              "textTr": "Description Class eklemenin 3 resmi kriterini eksiksiz yazar.",
+              "id": "cse305-e4-q3-v2-r2",
+              "textTr": "Hotfix build için Smoke, Sanity ve Regression testlerinin amaçlarını net biçimde ayırt eder.",
               "termsEn": [
-                "independent of the current existence",
-                "Deleting instances",
-                "redundant or duplicated"
+                "Smoke Testing",
+                "gatekeeper",
+                "Sanity Testing",
+                "Regression Testing"
               ],
               "points": 6,
               "source": {
-                "file": "Elaboratıon & Domaın Model..pdf",
-                "location": "Sayfa 23"
+                "file": "testing.pdf",
+                "location": "Sayfa 14–15"
               }
             },
             {
-              "id": "cse305-e4-q3-r3",
-              "textTr": "FlightDescription (1) — Describes — (*) Flight ilişkisini ve attribute dağılımını doğru belirtir.",
+              "id": "cse305-e4-q3-v2-r3",
+              "textTr": "Black Friday trafiği için Load Testing (ve recovery/volume), kırılma noktası için Stress Testing ve büyüme için Scalability Testing seçer.",
               "termsEn": [
-                "Describes",
-                "1",
-                "*"
+                "Load Testing",
+                "Stress Testing",
+                "breaking point",
+                "Scalability Testing"
               ],
               "points": 5,
               "source": {
-                "file": "Elaboratıon & Domaın Model..pdf",
-                "location": "Sayfa 23"
+                "file": "testing.pdf",
+                "location": "Sayfa 16–17"
               }
             },
             {
-              "id": "cse305-e4-q3-r4",
-              "textTr": "En az bir geçerli UML attribute notasyonu (visibility, type, derived '/' veya optional '[0..1]') örneği gösterir.",
+              "id": "cse305-e4-q3-v2-r4",
+              "textTr": "Yeni telefon için Responsive Testing (ve portability), CTA butonu için Visual Testing önerir.",
               "termsEn": [
-                "visibility",
-                "derived",
-                "[0..1]",
-                "DateTime"
+                "Responsive Testing",
+                "portability",
+                "Visual Testing"
               ],
               "points": 4,
               "source": {
-                "file": "Elaboratıon & Domaın Model..pdf",
-                "location": "Sayfa 37"
+                "file": "testing.pdf",
+                "location": "Sayfa 16–17"
               }
             }
           ],
           "source": {
-            "file": "Elaboratıon & Domaın Model..pdf",
-            "location": "Sayfa 18, 23, 37"
+            "file": "testing.pdf",
+            "location": "Sayfa 12–18"
           },
-          "isNew": false
+          "isNew": true
         },
         {
           "id": "cse305-e4-q4",
@@ -4886,82 +5286,80 @@ window.COURSE_DATA.cse305 = {
           "isNew": false
         },
         {
-          "id": "cse305-e5-q5",
+          "id": "cse305-e5-q5-v2",
           "type": "classic",
-          "topic": "Analysis-to-Design Bridge, Design Class Categories & Architectural Styles",
+          "topic": "The Four Levels of Software Testing & Regression Testing",
           "points": 20,
-          "scenario": "A team is transitioning from the Analysis Model to the Design Model for an online parcel-tracking system. Their system needs browser screens for customers, core Shipment and Route logic, workflow managers coordinating multi-step customs approvals, database persistence handlers, and OS/network communication controllers. One engineer asks how analysis elements map into the four design layers, while another wants a checklist to verify each design class is well-formed and to pick between Call-and-Return, Object-Oriented, and Layered architectural styles.",
-          "question": "(a) Explain how the Analysis Model elements (scenario-based, class-based, behavioral) map into the four Design Model layers (data/class, architectural, interface, component-level) as shown in the slides. (b) Classify all five parcel-tracking class groups into the five Types of Design Classes from the slides, and state the four Characteristics of a Well-Formed Design Class. (c) Briefly contrast Call-and-Return, Object-Oriented, and Layered architectural styles as illustrated in the slides.",
-          "modelAnswerEn": "(a) Analysis -> Design Model mapping: Data/class design transforms analysis (class-based) classes into design classes plus required data structures. Architectural design defines relationships among major structural elements using architectural styles and design patterns. Interface design describes how the software communicates with interoperable systems and human users (informed by scenario-based/behavioral elements). Component-level design transforms structural elements into procedural descriptions of software components (informed by class-based and behavioral elements such as state/activity/sequence diagrams). (b) Five Types of Design Classes: (1) User interface classes -> browser screens for human-computer interaction; (2) Business domain classes -> Shipment and Route refined from analysis classes; (3) Process classes -> workflow managers coordinating customs approvals; (4) Persistent classes -> database persistence handlers representing data stores persisting beyond execution; (5) System classes -> OS/network communication controllers managing the computing environment and outside world. Four Characteristics of a Well-Formed Design Class: (1) Complete and sufficient, (2) Primitiveness (each method accomplishes one service), (3) High cohesion, and (4) Low coupling. (c) Architectural Styles: Call-and-Return organizes modules hierarchically (main program -> controller subprograms -> application subprograms). Object-Oriented architecture structures the system as interacting objects communicating via method/message invocations (e.g., SecurityLogon calling AccountDB.isValid()). Layered architecture groups components into stacked layers with clear separation of responsibility (User interface layer -> Application layer -> Utility layer -> Core layer).",
-          "explanationTr": "Bu soru Design Concepts sunumunun ikinci yarısındaki Analysis→Design köprüsünü (data/class, architectural, interface, component-level), 5 Design Class türünü (UI, Business domain, Process, Persistent, System), iyi biçimlendirilmiş sınıfın 4 özelliğini (Complete & sufficient, Primitiveness, High cohesion, Low coupling) ve Call-and-return / OO / Layered mimari stillerini kapsar.",
+          "scenario": "A software firm is preparing a new enterprise clinic scheduling application for release. The QA lead presents a roadmap listing 'five sequential testing levels,' placing Regression Testing as Level 5. To save time, the team also plans to have the exact same developers who wrote the code perform System Testing in a development setup that does not mirror production, and to skip client involvement before pushing to production.",
+          "question": "(a) Correct the roadmap by listing the true Four Levels of Software Testing in order and explaining why Regression Testing is NOT a separate level. (b) Describe the focus, typical testing method, and target defects of Unit Testing and Integration Testing. (c) Diagnose both process flaws in the firm's release plan using the official rules for System Testing and Acceptance Testing (UAT), and explain why bringing testers in early matters.",
+          "modelAnswerEn": "(a) The four main levels (stages) of software testing completed before release are: (1) Unit Testing, (2) Integration Testing, (3) System Testing, and (4) Acceptance Testing (User Acceptance Testing / UAT). Regression Testing is NOT a separate fifth level; it is simply a type of testing that can be performed during any of the four main software testing stages. (b) Unit Testing is the first round and focuses on specific units/components (a function, individual program, or procedure) to verify each works as designed, usually using White-box Testing methods; developers commonly run it whenever code changes to fix issues quickly before formal testing. Integration Testing combines the units and tests them as a group specifically to find interface defects between modules/functions and determine how efficiently the units run together; the specific integration testing method depends greatly on how the units are defined. (c) Process flaw 1 (System Testing): Developers should NOT run System Testing in a setup that does not mirror production. System Testing is the first level where the complete application is tested as a whole against outlined requirements and Quality Standards (technical, functional, and business requirements); it must be performed by independent testers who were not involved in development, in an environment that closely mirrors production. Process flaw 2 (Skipping client involvement / UAT): Acceptance Testing (UAT) is the final level where the user tests the system to verify it meets business needs (since requirements changes can be misinterpreted during the SDLC) and decides whether it is ready for release to production. Finally, the source emphasizes that bringing software testers in early is important because when a program is more thoroughly tested, a greater number of bugs will be detected, ultimately resulting in higher quality software.",
+          "explanationTr": "Bu soru testing.pdf'in son bölümündeki dört test seviyesini (Unit, Integration, System, Acceptance/UAT), Regression Testing'in ayrı seviye olmadığını, System Testing'de bağımsız test uzmanı + production benzeri ortam şartını, UAT'de kullanıcı doğrulamasını ve erken testçi katılımını sorgular.",
           "rubric": [
             {
-              "id": "cse305-e5-q5-r1",
-              "textTr": "Data/class, architectural, interface ve component-level tasarım katmanlarının Analysis Model'den nasıl dönüştüğünü doğru açıklar.",
+              "id": "cse305-e5-q5-v2-r1",
+              "textTr": "Dört test seviyesini doğru sırayla yazar ve Regression Testing'in neden ayrı 5. seviye olmadığını açıklar.",
               "termsEn": [
-                "data/class design",
-                "architectural design",
-                "interface design",
-                "component-level design"
+                "Unit Testing",
+                "Integration Testing",
+                "System Testing",
+                "Acceptance Testing",
+                "not a separate level"
               ],
               "points": 5,
               "source": {
-                "file": "Desıgn Concepts, Archıtectural Defınıtıons..pdf",
-                "location": "Sayfa 3–4"
+                "file": "testing.pdf",
+                "location": "Sayfa 19"
               }
             },
             {
-              "id": "cse305-e5-q5-r2",
-              "textTr": "Beş sınıf grubunu User interface, Business domain, Process, Persistent ve System classes türlerine doğru eşleştirir.",
+              "id": "cse305-e5-q5-v2-r2",
+              "textTr": "Unit Testing (White-box, function/program/procedure) ile Integration Testing (interface defects ve yöntemin birim tanımlarına bağlı olması) odaklarını doğru açıklar.",
               "termsEn": [
-                "User interface classes",
-                "Business domain classes",
-                "Process classes",
-                "Persistent classes",
-                "System classes"
-              ],
-              "points": 6,
-              "source": {
-                "file": "Desıgn Concepts, Archıtectural Defınıtıons..pdf",
-                "location": "Sayfa 13"
-              }
-            },
-            {
-              "id": "cse305-e5-q5-r3",
-              "textTr": "İyi biçimlendirilmiş Design Class'ın 4 özelliğini (Complete & sufficient, Primitiveness, High cohesion, Low coupling) eksiksiz sayar.",
-              "termsEn": [
-                "Complete and sufficient",
-                "Primitiveness",
-                "High cohesion",
-                "Low coupling"
-              ],
-              "points": 4,
-              "source": {
-                "file": "Desıgn Concepts, Archıtectural Defınıtıons..pdf",
-                "location": "Sayfa 14"
-              }
-            },
-            {
-              "id": "cse305-e5-q5-r4",
-              "textTr": "Call-and-return, Object-oriented ve Layered mimari stillerini slayttaki yapısal özellikleriyle doğru karşılaştırır.",
-              "termsEn": [
-                "Call and return",
-                "Object oriented",
-                "Layered architecture",
-                "subprogram"
+                "White-box Testing",
+                "function",
+                "interface defects",
+                "units are defined"
               ],
               "points": 5,
               "source": {
-                "file": "Desıgn Concepts, Archıtectural Defınıtıons..pdf",
-                "location": "Sayfa 19–21"
+                "file": "testing.pdf",
+                "location": "Sayfa 20–21"
+              }
+            },
+            {
+              "id": "cse305-e5-q5-v2-r3",
+              "textTr": "System Testing'in bağımsız test uzmanları ve production benzeri ortamda yapılacağını belirterek ilk hatayı teşhis eder.",
+              "termsEn": [
+                "independent testers",
+                "closely mirrors production",
+                "Quality Standards"
+              ],
+              "points": 5,
+              "source": {
+                "file": "testing.pdf",
+                "location": "Sayfa 21"
+              }
+            },
+            {
+              "id": "cse305-e5-q5-v2-r4",
+              "textTr": "Acceptance Testing'de (UAT) kullanıcının iş ihtiyaçlarını doğruladığını ve testçileri erken dahil etmenin kalitedeki rolünü açıklar.",
+              "termsEn": [
+                "User Acceptance Testing",
+                "business' needs",
+                "bringing your software testers in early"
+              ],
+              "points": 5,
+              "source": {
+                "file": "testing.pdf",
+                "location": "Sayfa 22"
               }
             }
           ],
           "source": {
-            "file": "Desıgn Concepts, Archıtectural Defınıtıons..pdf",
-            "location": "Sayfa 3–4, 13–14, 19–21"
+            "file": "testing.pdf",
+            "location": "Sayfa 19–22"
           },
-          "isNew": false
+          "isNew": true
         }
       ]
     }

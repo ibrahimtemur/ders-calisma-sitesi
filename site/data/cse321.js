@@ -2863,8 +2863,8 @@ window.COURSE_DATA.cse321 = {
       ],
       "definitions": [
         {
-          "termEn": "Midterm Exam Interest Tables",
-          "textTr": "Vize sınavında kullanılmak üzere Appendix B'den (kitap s. 693, 695, 697, 698) seçilmiş 4 sayfalık özet faiz faktör tablosudur.",
+          "termEn": "Midterm Exam Interest Tables (Single Payment Only)",
+          "textTr": "Vize sınavında kullanılmak üzere Appendix B'den (kitap s. 693, 695, 697, 698) seçilmiş 4 sayfalık özet faiz faktör tablosudur. Bu kaynakta yalnızca Single Payment sütunları ((F/P, i, N) ve (P/F, i, N)) kullanılır; Equal Payment Series ve Gradient Series kapsam dışıdır.",
           "source": {
             "file": "Interest_Rate_Tables_For_Midterm_Exam.pdf",
             "location": "Sayfa 1–4"
@@ -2920,8 +2920,8 @@ window.COURSE_DATA.cse321 = {
       ],
       "definitions": [
         {
-          "termEn": "Appendix B (29 Interest Rates)",
-          "textTr": "0.25%, 0.50%, 0.75%, 1.0%, 1.25%, 1.5%, 1.75%, 2.0%, 3.0%–16.0%, 18.0%, 20.0%, 25.0%, 30.0%, 35.0%, 40.0% ve 50.0% için Single Payment, Equal Payment ve Gradient Series faktörlerini içerir.",
+          "termEn": "Appendix B (29 Interest Rates — Single Payment Only)",
+          "textTr": "0.25%, 0.50%, 0.75%, 1.0%, 1.25%, 1.5%, 1.75%, 2.0%, 3.0%–16.0%, 18.0%, 20.0%, 25.0%, 30.0%, 35.0%, 40.0% ve 50.0% için bu derste yalnızca Single Payment sütunları (Compound Amount Factor (F/P, i, N) ve Present Worth Factor (P/F, i, N)) kullanılır; Equal Payment ve Gradient Series sütunları kapsam dışıdır.",
           "source": {
             "file": "Interest_Rates_Tables_for_Midterm_and_Final_EXAMS.pdf",
             "location": "Sayfa 2–30"

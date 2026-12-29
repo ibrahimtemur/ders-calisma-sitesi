@@ -3481,230 +3481,230 @@ window.COURSE_DATA.cse321 = {
       "isNew": false
     },
     {
-      "id": "cse321-ex-023",
-      "topic": "6. Equal Payment Series (F/A, A/F, A/P, P/A & Deferred Annuities)",
+      "id": "cse321-ex-023-v2",
+      "topic": "5. Single Cash Flow Formulas (F/P, P/F, Unknown i & N, Rule of 72)",
       "type": "mcq",
-      "question": "You deposit 2,500 USD at the end of each year for 6 years in an account earning 8% compounded annually. What is the accumulated balance immediately after the 6th deposit?",
+      "question": "A single deposit of 3,000 USD is invested at an annual compound interest rate of 8% for 6 years. What is the future value F?",
       "options": [
-        "19,807.01 USD",
-        "18,339.82 USD",
-        "15,000.00 USD",
-        "11,557.20 USD"
+        "4,440.00 USD",
+        "4,760.62 USD",
+        "1,890.51 USD",
+        "4,407.98 USD"
       ],
       "correctAnswer": 1,
-      "explanationTr": "Yıl sonu eşit ödeme serisi gelecek değer formülüyle $F = A(F/A, 8\\%, 6) = 2{,}500 \\times \\frac{1.08^6 - 1}{0.08} = 2{,}500 \\times 7.335929 \\approx 18,339.82$ USD bulunur.",
+      "explanationTr": "Single-payment compound amount formula: $F = P(1+i)^N = 3{,}000(1.08)^6 = 4,760.62$ USD.",
       "optionExplanationsTr": [
-        "Bu değer ödemelerin dönem sonunda değil dönem başında (n=0..5) yapıldığı duruma ($\\times 1.08$) aittir.",
+        "Basit faiz formülü ($P(1+iN)$) kullanılmıştır; bileşik faizde üstel terim $(1+i)^N$ gerekir.",
         null,
-        "15,000.00 USD yalnızca anaparaların toplamıdır ($6 \\times 2{,}500$); faiz hesaba katılmamıştır.",
-        "Bu değer gelecek değer (F/A) yerine bugünkü değer (P/A) faktörü kullanılarak bulunmuştur."
+        "İskontolama (P/F) uygulanmıştır; gelecek değer için bileşiklendirme (F/P) gerekir.",
+        "N = 5 yıl kullanılmıştır; soru 6 yıl için değer istemektedir."
       ],
       "source": {
-        "file": "Lecture_07_Equal_Payment_Series.pptx",
-        "location": "Slayt 3, 5–6"
+        "file": "Lecture_06_Single_Cash_Flow_Formulas.pptx",
+        "location": "Slayt 4–5"
       },
-      "isNew": false
+      "isNew": true
     },
     {
-      "id": "cse321-ex-024",
-      "topic": "6. Equal Payment Series (F/A, A/F, A/P, P/A & Deferred Annuities)",
+      "id": "cse321-ex-024-v2",
+      "topic": "5. Single Cash Flow Formulas (F/P, P/F, Unknown i & N, Rule of 72)",
       "type": "mcq",
-      "question": "Which factor is used to compute the equal end-of-period deposit A required to accumulate a known future amount F after N periods at interest rate i?",
+      "question": "How much must be invested today at 10% compounded annually to accumulate a single future sum of 10,000 USD in 5 years?",
       "options": [
-        "Capital recovery factor (A/P, i, N)",
-        "Present-worth factor (P/A, i, N)",
-        "Sinking-fund factor (A/F, i, N)",
-        "Compound amount factor (F/A, i, N)"
+        "16,105.10 USD",
+        "6,666.67 USD",
+        "6,209.21 USD",
+        "6,830.13 USD"
       ],
       "correctAnswer": 2,
-      "explanationTr": "Slayt 10'a göre sinking-fund factor `(A/F, i, N)` gelecekteki bir F hedefine ulaşmak için her dönem yatırılması gereken eşit A tutarını bulur.",
+      "explanationTr": "Present worth factor: $P = F(1+i)^{-N} = 10{,}000(1.10)^{-5} = 6,209.21$ USD.",
       "optionExplanationsTr": [
-        "Capital recovery factor bilinen gelecek F'den değil, bugünkü P tutarından eşit taksit A bulur.",
-        "Present-worth factor bilinen A serisinin bugünkü karşılığını P hesaplar.",
+        "İskontolama yerine bileşiklendirme (F/P) uygulanmıştır.",
+        "Basit faiz iskontolaması kullanılmıştır; ayrık bileşik faizde $(1+i)^{{-N}}$ kullanılır.",
         null,
-        "Compound amount factor bilinen A serisinden gelecekteki toplamı F hesaplar."
+        "N = 4 yıl alınmıştır; soru 5 yıl sonrası içindir."
       ],
       "source": {
-        "file": "Lecture_07_Equal_Payment_Series.pptx",
-        "location": "Slayt 10–11"
+        "file": "Lecture_06_Single_Cash_Flow_Formulas.pptx",
+        "location": "Slayt 10–12"
       },
-      "isNew": false
+      "isNew": true
     },
     {
-      "id": "cse321-ex-025",
-      "topic": "6. Equal Payment Series (F/A, A/F, A/P, P/A & Deferred Annuities)",
+      "id": "cse321-ex-025-v2",
+      "topic": "5. Single Cash Flow Formulas (F/P, P/F, Unknown i & N, Rule of 72)",
       "type": "mcq",
-      "question": "A firm borrows 100,000 USD at 8% compounded annually to be repaid in 5 equal year-end installments. What is the annual installment rounded to the nearest cent?",
+      "question": "In functional factor notation, how is the single-payment compound amount factor read?",
       "options": [
-        "20,000.00 USD",
-        "17,045.65 USD",
-        "21,631.54 USD",
-        "25,045.65 USD"
+        "Find P, given F, i, and N",
+        "Find i, given P, F, and N",
+        "Find N, given P, F, and i",
+        "Find F, given P, i, and N"
       ],
       "correctAnswer": 3,
-      "explanationTr": "Eşit taksit tutarı capital recovery faktörüyle bulunur: $A = P(A/P, 8\\%, 5) = 100{,}000 \\times \\frac{0.08(1.08)^5}{1.08^5 - 1} \\approx 100{,}000 \\times 0.250456 = 25,045.65$ USD.",
+      "explanationTr": "$(F/P, i, N)$ notasyonu 'Find F, given P, i, and N' şeklinde okunur ve single-payment compound amount factor olarak bilinir.",
       "optionExplanationsTr": [
-        "20,000.00 USD yalnızca anaparayı 5'e böler; yıllık %8 faiz ödemelerini içermez.",
-        "Bu değer (A/P) yerine sinking-fund (A/F, 8%, 5) faktörünü kullanmıştır; başlangıç borcunu kapatmaz.",
-        "Burada yanlışlıkla N = 5 yerine N = 6 dönem kullanılmıştır.",
+        "Bu okunuş $(P/F, i, N)$ present worth factor notasyonuna aittir.",
+        "Bu ifade bilinmeyen faiz oranını bulma problemidir.",
+        "Bu ifade bilinmeyen dönem sayısını bulma problemidir.",
         null
       ],
       "source": {
-        "file": "FORMULA_SHEET.pdf",
-        "location": "Sayfa 1"
+        "file": "Lecture_06_Single_Cash_Flow_Formulas.pptx",
+        "location": "Slayt 8–9"
       },
-      "isNew": false
+      "isNew": true
     },
     {
-      "id": "cse321-ex-026",
-      "topic": "6. Equal Payment Series (F/A, A/F, A/P, P/A & Deferred Annuities)",
+      "id": "cse321-ex-026-v2",
+      "topic": "5. Single Cash Flow Formulas (F/P, P/F, Unknown i & N, Rule of 72)",
       "type": "mcq",
-      "question": "In a deferred annuity (as in Example 3.16), a 250,000 USD loan at 8% annual interest has its first of 6 equal repayments deferred until the end of year 2. What is the correct first step?",
+      "question": "A single investment of 1,000 USD grows to 1,610.51 USD after 5 years with annual compounding. What is the annual interest rate i?",
       "options": [
-        "Compound 250,000 USD forward one year to get P' = 270,000 USD at the end of year 1.",
-        "Divide 250,000 USD by 6 and add 8% simple interest.",
-        "Use (A/P, 8%, 7) directly on 250,000 USD.",
-        "Discount 250,000 USD back one year using (P/F, 8%, 1)."
+        "10.00%",
+        "12.21%",
+        "8.00%",
+        "12.00%"
       ],
       "correctAnswer": 0,
-      "explanationTr": "Slayt 22'ye göre ilk taksit 2. yıl sonuna ertelendiğinde 1. yıl sonunda $P' = 250{,}000(F/P, 8\\%, 1) = 270{,}000$ USD hesaplanır; ardından 6 taksit $A' = 270{,}000(A/P, 8\\%, 6) = 58{,}401$ USD bulunur.",
+      "explanationTr": "Bilinmeyen faiz oranı formülü: $i = (F/P)^{1/N} - 1 = (1.61051)^{1/5} - 1 = 10.00\\%$.",
       "optionExplanationsTr": [
         null,
-        "Bu işlem bileşik faiz ve sermaye geri kazanım faktörü (A/P) mantığını ihlal eder.",
-        "Ödeme sayısı 7 değil 6'dır; 1. yıl sonunda ödeme yoktur, bu yüzden önce P' = 250,000(1.08) hesaplanır.",
-        "Borç ertelenince faiz birikir (artar); iskonto etmek tutarı hatalı biçimde azaltır."
+        "Basit faiz oranı hesaplanmıştır; bileşik faizde $N$. dereceden kök alınmalıdır.",
+        "8% ile $1{{,}}000(1.08)^5 = 1{{,}}469.33$ USD elde edilir.",
+        "12% ile $1{{,}}000(1.12)^5 = 1{{,}}762.34$ USD elde edilir."
       ],
       "source": {
-        "file": "Lecture_07_Equal_Payment_Series.pptx",
-        "location": "Slayt 20, 22"
+        "file": "Lecture_06_Single_Cash_Flow_Formulas.pptx",
+        "location": "Slayt 13–15"
       },
-      "isNew": false
+      "isNew": true
     },
     {
-      "id": "cse321-ex-027",
-      "topic": "6. Equal Payment Series (F/A, A/F, A/P, P/A & Deferred Annuities)",
-      "type": "numeric",
-      "question": "How much must you deposit today at 10% compounded annually to withdraw 12,000 USD at the end of each of the next 4 years (round to two decimal places)?",
-      "correctAnswer": "38,038.39 USD",
-      "explanationTr": "Bugünkü eşit çekim karşılığı (P/A) faktörüyle bulunur: $P = A(P/A, 10\\%, 4) = 12{,}000 \\times \\frac{1.10^4 - 1}{0.10(1.10)^4} = 12{,}000 \\times 3.169865 \\approx 38,038.39$ USD.",
+      "id": "cse321-ex-027-v2",
+      "topic": "5. Single Cash Flow Formulas (F/P, P/F, Unknown i & N, Rule of 72)",
+      "type": "short",
+      "question": "Calculate the future worth F of a single payment P = 5,000 USD invested at i = 12% per year compounded annually for N = 4 years (round to 2 decimals).",
+      "correctAnswer": "7,867.60 USD",
+      "explanationTr": "$F = P(F/P, 12\\%, 4) = 5{,}000 \\times (1.12)^4 = 5{,}000 \\times 1.57351936 = 7,867.60$ USD.",
       "source": {
-        "file": "Lecture_07_Equal_Payment_Series.pptx",
-        "location": "Slayt 24"
+        "file": "Lecture_06_Single_Cash_Flow_Formulas.pptx",
+        "location": "Slayt 4–5"
       },
-      "isNew": false
+      "isNew": true
     },
     {
-      "id": "cse321-ex-028",
-      "topic": "7. Linear (Arithmetic) & Geometric Gradient Series",
+      "id": "cse321-ex-028-v2",
+      "topic": "5. Single Cash Flow Formulas (F/P, P/F, Unknown i & N, Rule of 72)",
       "type": "mcq",
-      "question": "A machine's maintenance cost is 800 USD at the end of year 1 and increases by 200 USD each year through year 5. At i = 10%, what is the present worth of these 5 maintenance costs?",
+      "question": "Using the exact single-payment compound interest formula, how many years N does it take for 2,000 USD to double to 4,000 USD at 10% compounded annually?",
       "options": [
-        "3,908.25 USD",
-        "4,404.99 USD",
-        "3,032.63 USD",
-        "6,000.00 USD"
+        "10.00 years",
+        "7.27 years",
+        "5.00 years",
+        "6.12 years"
       ],
       "correctAnswer": 1,
-      "explanationTr": "Bileşik seri $A_1 = 800$, $G = 200$, $N = 5$: $P = 800(P/A,10\\%,5) + 200(P/G,10\\%,5) = 3,032.63 + 1,372.36 = 4,404.99$ USD.",
+      "explanationTr": "$N = \\frac{\\ln(F/P)}{\\ln(1+i)} = \\frac{\\ln(2)}{\\ln(1.10)} = 7.27$ yıl.",
       "optionExplanationsTr": [
-        "En yaygın gradyan hatasıdır: ilk artış 2. yılda başlasa da (P/G, 10%, N) içinde N = 4 değil N = 5 kullanılır.",
+        "10 yıl basit faiz (%10×10 = %100) sonucudur; bileşik faizde süre daha kısadır.",
         null,
-        "Bu yalnızca taban eşit seriyi ($800 \\times (P/A, 10\\%, 5)$) içerir; yıllık 200 USD artışı (G) atlar.",
-        "6,000.00 USD iskonto edilmemiş toplam ödemedir (800+1000+1200+1400+1600)."
+        "5 yılda $2{{,}}000(1.10)^5 = 3{{,}}221.02$ USD olur; iki katına ulaşmaz.",
+        "Bu değer %12 faiz oranı için hesaplanmıştır."
       ],
       "source": {
-        "file": "Lecture_08_Gradient_Series.pptx",
-        "location": "Slayt 3, 6–7"
+        "file": "Lecture_06_Single_Cash_Flow_Formulas.pptx",
+        "location": "Slayt 16–18"
       },
-      "isNew": false
+      "isNew": true
     },
     {
-      "id": "cse321-ex-029",
-      "topic": "7. Linear (Arithmetic) & Geometric Gradient Series",
+      "id": "cse321-ex-029-v2",
+      "topic": "5. Single Cash Flow Formulas (F/P, P/F, Unknown i & N, Rule of 72)",
       "type": "mcq",
-      "question": "An annual deposit starts at 1,500 USD at the end of year 1 and increases by 400 USD per year through year 6. At i = 10%, what equivalent uniform annual deposit A (years 1–6) gives the same balance?",
+      "question": "According to the Rule of 72, approximately how many years will it take for a single sum of money to double at an annual compound interest rate of 9%?",
       "options": [
-        "2,500.00 USD",
-        "2,224.05 USD",
-        "2,389.42 USD",
-        "1,900.00 USD"
+        "9.0 years",
+        "11.1 years",
+        "8.0 years",
+        "6.0 years"
       ],
       "correctAnswer": 2,
-      "explanationTr": "Eşdeğer yıllık seri (A/G) faktörüyle hesaplanır: $A = A_1 + G(A/G, 10\\%, 6) = 1{,}500 + 400 \\times 2.223557 \\approx 2,389.42$ USD.",
+      "explanationTr": "Rule of 72 yaklaşımına göre ikiye katlanma süresi $N \\approx 72 / 9 = 8$ yıldır.",
       "optionExplanationsTr": [
-        "2,500.00 USD faiz etkisini yok sayan basit aritmetik ortalamadır.",
-        "Gradyan faktöründe N = 6 yerine yanlışlıkla N = 5 kullanılmıştır.",
+        "9 yıl, $72/8$ oranına karşılık gelir.",
+        "11.1 yıl basit faizdeki $100/9$ yaklaşımıdır; Rule of 72 değildir.",
         null,
-        "1,900.00 USD yalnızca 2. yılın ödemesine eşittir ($1{,}500 + 400$)."
+        "6 yıl, $72/12$ (%12 faiz) sonucudur."
       ],
       "source": {
-        "file": "Lecture_08_Gradient_Series.pptx",
-        "location": "Slayt 8, 12"
+        "file": "Lecture_06_Single_Cash_Flow_Formulas.pptx",
+        "location": "Slayt 19"
       },
-      "isNew": false
+      "isNew": true
     },
     {
-      "id": "cse321-ex-030",
-      "topic": "7. Linear (Arithmetic) & Geometric Gradient Series",
+      "id": "cse321-ex-030-v2",
+      "topic": "5. Single Cash Flow Formulas (F/P, P/F, Unknown i & N, Rule of 72)",
       "type": "mcq",
-      "question": "In a geometric gradient series where the growth rate g equals the interest rate i (i = g), which formula gives the present worth P?",
+      "question": "Which mathematical relationship always holds between the Single Payment Present Worth Factor (P/F, i, N) and the Compound Amount Factor (F/P, i, N)?",
       "options": [
-        "$P = \\frac{A_1}{i - g}\\left[1 - \\left(\\frac{1 + g}{1 + i}\\right)^N\\right]$",
-        "$P = NA_1$",
-        "$P = A_1(P/A, i, N)$",
-        "$P = \\frac{NA_1}{1 + i}$"
+        "(P/F, i, N) = (F/P, i, N) + 1",
+        "(P/F, i, N) = (F/P, i, N) × i",
+        "(P/F, i, N) = 1 − (F/P, i, N)",
+        "(P/F, i, N) = 1 / (F/P, i, N)"
       ],
       "correctAnswer": 3,
-      "explanationTr": "Lecture 8 Slayt 19'a göre geometrik gradyanda `i = g` özel durumu için $P = NA_1 / (1 + i)$ formülü kullanılır.",
+      "explanationTr": "İskontolama ve bileşiklendirme birbirinin ters (reciprocal) işlemleridir: $(P/F, i, N) = 1 / (F/P, i, N)$.",
       "optionExplanationsTr": [
-        "i = g olduğunda payda (i − g) = 0 olur ve bu formül tanımsızdır (0/0).",
-        "Bu formül (1 + i) ile 1. dönem iskontosunu atlar.",
-        "Sıfır büyüme (g = 0) durumunda geçerlidir; g = i durumunda değil.",
+        "Toplamsal 1 ilişkisi geçerli değildir.",
+        "Faiz oranıyla çarpım ters ilişkiyi vermez.",
+        "1'den çıkarma işlemi ters (reciprocal) ilişki değildir.",
         null
       ],
       "source": {
-        "file": "Lecture_08_Gradient_Series.pptx",
-        "location": "Slayt 19"
+        "file": "Lecture_06_Single_Cash_Flow_Formulas.pptx",
+        "location": "Slayt 11, 13"
       },
-      "isNew": false
+      "isNew": true
     },
     {
-      "id": "cse321-ex-031",
-      "topic": "7. Linear (Arithmetic) & Geometric Gradient Series",
+      "id": "cse321-ex-031-v2",
+      "topic": "5. Single Cash Flow Formulas (F/P, P/F, Unknown i & N, Rule of 72)",
       "type": "mcq",
-      "question": "How should a declining linear gradient series (e.g., A1 = 1,200 USD decreasing by 200 USD per year) be converted to an equivalent future worth F?",
+      "question": "A company will receive a single payment of 25,000 USD in 8 years. At an annual discount rate of 6%, what is its present worth P?",
       "options": [
-        "Subtract an increasing gradient from the uniform A1 series to find P, then multiply P by (F/P, i, N).",
-        "Add an increasing gradient to A1 because all gradients are positive.",
-        "Use (F/G, i, N) directly since it is on the official CSE 321 formula sheet.",
-        "Ignore the gradient and compute only A1(F/A, i, N)."
+        "15,685.31 USD",
+        "39,846.20 USD",
+        "16,626.43 USD",
+        "16,891.89 USD"
       ],
       "correctAnswer": 0,
-      "explanationTr": "Slayt 16–17'ye göre azalan doğrusal gradyan, uniform seri eksi artan gradyan olarak ayrıştırılır; doğrudan (F/G) faktörü olmadığı için önce P, sonra F = P(F/P, i, N) hesaplanır.",
+      "explanationTr": "$P = F(P/F, 6\\%, 8) = 25{,}000 / (1.06)^8 = 15,685.31$ USD.",
       "optionExplanationsTr": [
         null,
-        "Azalan seride gradyan bileşeni eklenmez, uniform seriden çıkarılır.",
-        "Lecture 8 Slayt 17'de doğrudan (F/G) formülü olmadığı, önce P bulunup (F/P) ile F'ye taşındığı belirtilir.",
-        "Gradyan çıkarılmazsa seri sabit sanılır ve sonuç olduğundan çok büyük çıkar."
+        "Bu değer $(F/P, 6\\%, 8)$ bileşiklendirme sonucudur; bugünkü değer için iskontolama gerekir.",
+        "N = 7 yıl alınmıştır; doğru dönem sayısı 8'dir.",
+        "Basit faiz iskontolaması kullanılmıştır; bileşik faizde $(1+i)^8$ ile bölünür."
       ],
       "source": {
-        "file": "Lecture_08_Gradient_Series.pptx",
-        "location": "Slayt 16–17"
+        "file": "Lecture_06_Single_Cash_Flow_Formulas.pptx",
+        "location": "Slayt 10–12"
       },
-      "isNew": false
+      "isNew": true
     },
     {
-      "id": "cse321-ex-032",
-      "topic": "7. Linear (Arithmetic) & Geometric Gradient Series",
-      "type": "numeric",
-      "question": "A geometric gradient cash flow starts at A1 = 20,000 USD at the end of year 1 and grows at g = 8% per year for N = 5 years. If i = 8% per year, compute its exact present worth P (round to two decimal places).",
-      "correctAnswer": "92,592.59 USD",
-      "explanationTr": "Özel durum $i = g = 8\\%$ olduğu için $P = \\frac{NA_1}{1 + i} = \\frac{5 \\times 20{,}000}{1.08} = \\frac{100{,}000}{1.08} \\approx 92,592.59$ USD bulunur.",
+      "id": "cse321-ex-032-v2",
+      "topic": "5. Single Cash Flow Formulas (F/P, P/F, Unknown i & N, Rule of 72)",
+      "type": "short",
+      "question": "Using the 12% compound interest formula (as in Slide 7), compute the single-payment compound amount factor (F/P, 12%, 10) rounded to 4 decimal places and the future value of P = 1,000 USD.",
+      "correctAnswer": "(F/P, 12%, 10) = 3.1058; F = 3,105.85 USD",
+      "explanationTr": "$(F/P, 12\\%, 10) = (1.12)^{10} = 3.105848 \\approx 3.1058$ ve $F = 1{,}000(1.12)^{10} = 3,105.85$ USD.",
       "source": {
-        "file": "Lecture_08_Gradient_Series.pptx",
-        "location": "Slayt 19"
+        "file": "Lecture_06_Single_Cash_Flow_Formulas.pptx",
+        "location": "Slayt 7"
       },
-      "isNew": false
+      "isNew": true
     },
     {
       "id": "cse321-ex-033",
@@ -3782,29 +3782,29 @@ window.COURSE_DATA.cse321 = {
       "isNew": false
     },
     {
-      "id": "cse321-ex-036",
-      "topic": "8. Irregular & Unconventional Equivalence Calculations",
+      "id": "cse321-ex-036-v2",
+      "topic": "5. Single Cash Flow Formulas (F/P, P/F, Unknown i & N, Rule of 72)",
       "type": "mcq",
-      "question": "In Example 3.28 (Lecture 9), linear interpolation between i = 2% ((P/A, 2%, 30) = 22.3965) and i = 3% ((P/A, 3%, 30) = 19.6004) solves for (P/A, i, 30) = 19.6467. What interest rate i is obtained?",
+      "question": "Finding an equivalent future value of a current single cash payment is known as which process?",
       "options": [
-        "2.5000%",
-        "2.0166%",
-        "2.9834%",
-        "3.0166%"
+        "Discounting process",
+        "Sinking fund accumulation",
+        "Compounding process",
+        "Capital recovery process"
       ],
       "correctAnswer": 2,
-      "explanationTr": "Slayt 15'e göre $i = 2\\% + (3\\% - 2\\%)\\frac{22.3965 - 19.6467}{22.3965 - 19.6004} = 2\\% + 1\\%\\frac{2.7498}{2.7961} \\approx 2.9834\\%$.",
+      "explanationTr": "Slayt 3'e göre mevcut bir nakit ödemenin gelecekteki eşdeğer değerini bulma işlemi 'Compounding Process' olarak adlandırılır.",
       "optionExplanationsTr": [
-        "2.5000% iki oranın tam ortasıdır; 19.6467 değeri 22.3965'e değil %3'teki 19.6004'e çok daha yakındır.",
-        "Pay ve payda ters yorumlandığında (%2'ye yakın) 2.0166% elde edilir; doğru oran %3'e yakın olan 2.9834%'tür.",
+        "Discounting process gelecekteki bir değerin bugünkü eşdeğerini bulma işlemidir.",
+        "Sinking fund eşit ödeme serisi (A/F) kavramıdır.",
         null,
-        "19.6467 değeri 19.6004 ile 22.3965 arasında olduğundan faiz oranı %3'ü aşamaz."
+        "Capital recovery eşit ödeme serisi (A/P) kavramıdır."
       ],
       "source": {
-        "file": "Lecture_09_Unconventional_Equivalence_Calculations.pptx",
-        "location": "Slayt 14–15"
+        "file": "Lecture_06_Single_Cash_Flow_Formulas.pptx",
+        "location": "Slayt 3"
       },
-      "isNew": false
+      "isNew": true
     },
     {
       "id": "cse321-ex-037",
@@ -4377,134 +4377,134 @@ window.COURSE_DATA.cse321 = {
           "isNew": false
         },
         {
-          "id": "cse321-e1-q12",
+          "id": "cse321-e1-q12-v2",
           "type": "mcq",
-          "topic": "Equal-Payment Series Compound Amount",
+          "topic": "Single Payment Compound Amount (F/P)",
           "points": 4,
-          "question": "If 4,000 USD is deposited at the end of each year for 5 years at 10% compounded annually, what is the balance immediately after the 5th deposit?",
+          "question": "If P = 2,500 USD is invested today at i = 10% compounded annually for N = 7 years, what is the accumulated future value F?",
           "options": [
-            "26,862.44 USD",
-            "20,000.00 USD",
-            "15,163.15 USD",
-            "24,420.40 USD"
+            "4,428.90 USD",
+            "4,250.00 USD",
+            "1,282.90 USD",
+            "4,871.79 USD"
           ],
           "correctIndex": 3,
-          "explanationTr": "Yıl sonu eşit ödeme serisi gelecek değer formülüyle $F = 4{,}000(F/A, 10\\%, 5) = 4{,}000 \\times \\frac{1.10^5 - 1}{0.10} = 4{,}000 \\times 6.105100 = 24,420.40$ USD bulunur.",
+          "explanationTr": "$F = P(1+i)^N = 2{,}500(1.10)^7 = 4,871.79$ USD.",
           "optionExplanationsTr": [
-            "Bu sonuç yıl sonu yerine yıl başı (n=0..4) ödemeler için geçerlidir ($\\times 1.10$).",
-            "20,000.00 USD yalnızca yatırılan anaparalar toplamıdır; faiz kazancını içermez.",
-            "Gelecek değer (F/A) yerine bugünkü değer (P/A) faktörü kullanılmıştır.",
+            "N = 6 yıl için hesaplanmıştır.",
+            "Basit faiz formülü kullanılmıştır.",
+            "Bileşiklendirme yerine iskontolama (P/F) uygulanmıştır.",
             null
           ],
           "source": {
-            "file": "Lecture_07_Equal_Payment_Series.pptx",
-            "location": "Slayt 3, 5–6"
+            "file": "Lecture_06_Single_Cash_Flow_Formulas.pptx",
+            "location": "Slayt 4–5"
           },
-          "isNew": false
+          "isNew": true
         },
         {
-          "id": "cse321-e1-q13",
+          "id": "cse321-e1-q13-v2",
           "type": "mcq",
-          "topic": "Capital Recovery Factor",
+          "topic": "Single Payment Present Worth (P/F)",
           "points": 4,
-          "question": "A clinic borrows 120,000 USD at 10% compounded annually and repays it in 6 equal year-end installments. What is each annual payment (rounded to two decimal places)?",
+          "question": "What is the present worth P of a single payment F = 15,000 USD received 8 years from now at i = 9% compounded annually?",
           "options": [
-            "27,552.89 USD",
-            "20,000.00 USD",
-            "15,552.89 USD",
-            "31,655.70 USD"
+            "7,527.99 USD",
+            "29,888.44 USD",
+            "8,205.51 USD",
+            "8,720.93 USD"
           ],
           "correctIndex": 0,
-          "explanationTr": "Eşit taksit tutarı capital recovery faktörüyle hesaplanır: $A = 120{,}000(A/P, 10\\%, 6) = 120{,}000 \\times 0.229607 \\approx 27,552.89$ USD.",
+          "explanationTr": "$P = F(1+i)^{-N} = 15{,}000 / (1.09)^8 = 7,527.99$ USD.",
           "optionExplanationsTr": [
             null,
-            "20,000.00 USD faizi tamamen yok sayarak anaparayı 6'ya bölen hatalı tutardır.",
-            "Bu değer (A/P) yerine sinking-fund faktörü (A/F, 10%, 6) ile bulunmuştur.",
-            "N = 6 yerine yanlışlıkla N = 5 yıllık taksit süresi kullanılmıştır."
+            "Bileşiklendirme (F/P) yapılmıştır; bugünkü değer için iskontolama gerekir.",
+            "N = 7 yıl alınmıştır.",
+            "Basit faiz iskontolaması kullanılmıştır."
           ],
           "source": {
-            "file": "FORMULA_SHEET.pdf",
-            "location": "Sayfa 1"
+            "file": "Lecture_06_Single_Cash_Flow_Formulas.pptx",
+            "location": "Slayt 10–12"
           },
-          "isNew": false
+          "isNew": true
         },
         {
-          "id": "cse321-e1-q14",
+          "id": "cse321-e1-q14-v2",
           "type": "mcq",
-          "topic": "Linear Gradient Present Worth",
+          "topic": "Solving for Interest Rate (Single Payment)",
           "points": 4,
-          "question": "Annual operating costs of a pump are 1,200 USD at the end of year 1 and rise by 300 USD each year through year 5. At i = 10%, what is the equivalent present worth P of these 5 costs?",
+          "question": "A single deposit of 4,000 USD grows to 6,442.04 USD in 5 years under annual compounding. What is the annual interest rate i?",
           "options": [
-            "5,862.38 USD",
-            "6,607.48 USD",
-            "4,548.94 USD",
-            "9,000.00 USD"
+            "8.00%",
+            "10.00%",
+            "12.00%",
+            "12.21%"
           ],
           "correctIndex": 1,
-          "explanationTr": "Bileşik seri hesabı ($A_1 = 1{,}200$, $G = 300$, $N = 5$): $P = 1{,}200(P/A,10\\%,5) + 300(P/G,10\\%,5) = 4,548.94 + 2,058.54 = 6,607.48$ USD olarak hesaplanır.",
+          "explanationTr": "$i = (F/P)^{1/N} - 1 = (6{,}442.04/4{,}000)^{1/5} - 1 = 10.00\\%$.",
           "optionExplanationsTr": [
-            "Burada gradyan faktöründe yanlışlıkla N = 4 kullanılmıştır; Lecture 8 Slayt 7 uyarınca N = 5 olmalıdır.",
+            "8% ile 5 yılda 5,877.31 USD elde edilir.",
             null,
-            "Bu tutar yalnızca sabit 1,200 USD serisini kapsar; yıllık 300 USD artışı dışlar.",
-            "9,000.00 USD iskonto edilmemiş toplam ödemedir (1,200 + 1,500 + 1,800 + 2,100 + 2,400)."
+            "12% ile 5 yılda 7,049.37 USD elde edilir.",
+            "12.21% basit faiz oranıdır."
           ],
           "source": {
-            "file": "Lecture_08_Gradient_Series.pptx",
-            "location": "Slayt 3, 6–7"
+            "file": "Lecture_06_Single_Cash_Flow_Formulas.pptx",
+            "location": "Slayt 13–15"
           },
-          "isNew": false
+          "isNew": true
         },
         {
-          "id": "cse321-e1-q15",
+          "id": "cse321-e1-q15-v2",
           "type": "mcq",
-          "topic": "Geometric Gradient Present Worth",
+          "topic": "Rule of 72 Approximation",
           "points": 4,
-          "question": "A cash flow starts at A1 = 10,000 USD at the end of year 1 and grows by g = 5% per year for N = 4 years. At i = 10% per year, what is its present worth P (rounded to two decimal places)?",
+          "question": "Using the Rule of 72, approximately how long does it take a single investment to double at 6% compounded annually?",
           "options": [
-            "31,698.65 USD",
-            "36,363.64 USD",
-            "33,958.58 USD",
-            "43,101.25 USD"
+            "6 years",
+            "10 years",
+            "12 years",
+            "16.7 years"
           ],
           "correctIndex": 2,
-          "explanationTr": "$i \\neq g$ olduğundan geometrik gradyan formülüyle $P = \\frac{10{,}000}{0.10 - 0.05}\\left[1 - \\left(\\frac{1.05}{1.10}\\right)^4\\right] \\approx 33,958.58$ USD bulunur.",
+          "explanationTr": "Rule of 72: $N \\approx 72 / 6 = 12$ yıl.",
           "optionExplanationsTr": [
-            "Bu değer %5 büyüme oranını (g) sıfır kabul ederek yalnızca (P/A, 10%, 4) hesaplar.",
-            "Bu formül yalnızca $i = g$ özel durumunda ($NA_1/(1+i)$) geçerlidir; burada $i \\neq g$'dir.",
+            "6 yıl $72/12$ sonucudur.",
+            "10 yıl yaklaşık %7.2 faiz oranı içindir.",
             null,
-            "43,101.25 USD iskonto edilmemiş toplam ödemedir; zaman değeri uygulanmamıştır."
+            "16.7 yıl basit faizdeki $100/6$ değeridir."
           ],
           "source": {
-            "file": "Lecture_08_Gradient_Series.pptx",
-            "location": "Slayt 19–21"
+            "file": "Lecture_06_Single_Cash_Flow_Formulas.pptx",
+            "location": "Slayt 19"
           },
-          "isNew": false
+          "isNew": true
         },
         {
-          "id": "cse321-e1-q16",
+          "id": "cse321-e1-q16-v2",
           "type": "mcq",
-          "topic": "Missing Payment Equivalence",
+          "topic": "Single Payment Factor Reciprocal",
           "points": 4,
-          "question": "An equal-payment series of 200 USD per year runs from year 1 through year 5 at i = 10%, except that the year-2 payment is missing. What is the present worth P of the actual payments?",
+          "question": "If (F/P, 10%, 8) = 2.1436, what is the corresponding present worth factor (P/F, 10%, 8) rounded to 4 decimals?",
           "options": [
-            "758.16 USD",
-            "633.97 USD",
-            "558.16 USD",
-            "592.87 USD"
+            "2.1436",
+            "1.1436",
+            "0.8000",
+            "0.4665"
           ],
           "correctIndex": 3,
-          "explanationTr": "Tam seri eksi eksik ödeme yöntemiyle: $P = 200(P/A,10\\%,5) - 200(P/F,10\\%,2) = 758.16 - 165.29 = 592.87$ USD olarak hesaplanır.",
+          "explanationTr": "$(P/F, 10\\%, 8) = 1 / (F/P, 10\\%, 8) = 1 / 2.1436 = 0.4665$.",
           "optionExplanationsTr": [
-            "Bu 5 tam ödemenin bugünkü değeridir; 2. yıldaki eksik ödeme çıkarılmamıştır.",
-            "Eksik ödeme 5. yıl yerine 2. yılda olduğu için 4 ardışık yıllık seri varsayımı yanlıştır.",
-            "Eksik 2. yıl ödemesi bugüne iskonto edilmeden doğrudan 200 USD olarak çıkarılmıştır.",
+            "F/P değeri doğrudan P/F'ye eşit olamaz.",
+            "1 çıkarılması ters (reciprocal) ilişki vermez.",
+            "Keyfi bir kesirdir; $1/2.1436$ alınmalıdır.",
             null
           ],
           "source": {
-            "file": "Lecture_09_Unconventional_Equivalence_Calculations.pptx",
-            "location": "Slayt 12–13"
+            "file": "Lecture_06_Single_Cash_Flow_Formulas.pptx",
+            "location": "Slayt 11, 13"
           },
-          "isNew": false
+          "isNew": true
         },
         {
           "id": "cse321-e1-q17",
@@ -5035,108 +5035,108 @@ window.COURSE_DATA.cse321 = {
           "isNew": false
         },
         {
-          "id": "cse321-e2-q12",
+          "id": "cse321-e2-q12-v2",
           "type": "mcq",
-          "topic": "Sinking Fund Factor",
+          "topic": "Single Payment Compound Amount (F/P)",
           "points": 4,
-          "question": "A firm must accumulate 30,000 USD at the end of year 6 to replace a compressor. If its sinking fund earns 8% compounded annually, what equal year-end deposit A is needed?",
+          "question": "An engineer places a single sum of 8,000 USD into an account earning 5% compounded annually. How much is in the account after 10 years?",
           "options": [
-            "4,089.46 USD",
-            "5,000.00 USD",
-            "6,489.46 USD",
-            "5,113.69 USD"
+            "13,031.16 USD",
+            "12,000.00 USD",
+            "4,911.31 USD",
+            "12,410.63 USD"
           ],
           "correctIndex": 0,
-          "explanationTr": "Sinking-fund formülüyle $A = 30{,}000(A/F, 8\\%, 6) = 30{,}000 \\times 0.136315 \\approx 4,089.46$ USD olarak hesaplanır.",
+          "explanationTr": "$F = 8{,}000(1.05)^{10} = 13,031.16$ USD.",
           "optionExplanationsTr": [
             null,
-            "5,000.00 USD faiz etkisini yok sayarak 30,000 USD'yi doğrudan 6'ya böler.",
-            "Bu değer (A/F) yerine capital recovery faktörü (A/P, 8%, 6) ile bulunmuştur.",
-            "N = 6 yerine yanlışlıkla N = 5 yıllık dönem kullanılmıştır."
+            "Basit faiz formülü uygulanmıştır.",
+            "İskontolama (P/F) yapılmıştır.",
+            "N = 9 yıl kullanılmıştır."
           ],
           "source": {
-            "file": "Lecture_07_Equal_Payment_Series.pptx",
-            "location": "Slayt 10–11"
+            "file": "Lecture_06_Single_Cash_Flow_Formulas.pptx",
+            "location": "Slayt 4–5"
           },
-          "isNew": false
+          "isNew": true
         },
         {
-          "id": "cse321-e2-q13",
+          "id": "cse321-e2-q13-v2",
           "type": "mcq",
-          "topic": "Uniform Series Present Worth",
+          "topic": "Single Payment Present Worth (P/F)",
           "points": 4,
-          "question": "What single deposit today at 8% compounded annually is required to fund 5 equal year-end withdrawals of 8,000 USD?",
+          "question": "What single deposit today at 12% compounded annually is required to yield 12,000 USD at the end of 6 years?",
           "options": [
-            "40,000.00 USD",
-            "31,941.68 USD",
-            "46,932.81 USD",
-            "26,497.01 USD"
+            "23,685.87 USD",
+            "6,079.57 USD",
+            "6,809.12 USD",
+            "6,976.74 USD"
           ],
           "correctIndex": 1,
-          "explanationTr": "Eşit ödeme bugünkü değer formülüyle $P = 8{,}000(P/A, 8\\%, 5) = 8{,}000 \\times 3.992710 \\approx 31,941.68$ USD bulunur.",
+          "explanationTr": "$P = 12{,}000 / (1.12)^6 = 6,079.57$ USD.",
           "optionExplanationsTr": [
-            "40,000.00 USD iskonto uygulanmadan alınan toplam çekim tutarıdır ($5 \\times 8{,}000$).",
+            "Gelecek değer (F/P) hesaplanmıştır.",
             null,
-            "Bugünkü değer (P/A) yerine yanlışlıkla gelecek değer (F/A) faktörü kullanılmıştır.",
-            "N = 5 yerine yanlışlıkla yalnızca 4 çekim dönemi hesaba katılmıştır."
+            "N = 5 yıl kullanılmıştır.",
+            "Basit faiz iskontolaması kullanılmıştır."
           ],
           "source": {
-            "file": "Lecture_07_Equal_Payment_Series.pptx",
-            "location": "Slayt 24"
+            "file": "Lecture_06_Single_Cash_Flow_Formulas.pptx",
+            "location": "Slayt 10–12"
           },
-          "isNew": false
+          "isNew": true
         },
         {
-          "id": "cse321-e2-q14",
+          "id": "cse321-e2-q14-v2",
           "type": "mcq",
-          "topic": "Arithmetic Gradient to Equal Series",
+          "topic": "Solving for Number of Periods (N)",
           "points": 4,
-          "question": "Maintenance costs are 2,000 USD at the end of year 1 and increase by 500 USD each year through year 5. At i = 12%, what equivalent uniform annual cost A (years 1–5) represents this series?",
+          "question": "How many years N are required for a single payment of 6,000 USD to grow to 12,000 USD at 20% compounded annually (Example 3.10)?",
           "options": [
-            "3,000.00 USD",
-            "2,679.43 USD",
-            "2,887.30 USD",
-            "2,500.00 USD"
+            "5.00 years",
+            "3.00 years",
+            "3.80 years",
+            "4.50 years"
           ],
           "correctIndex": 2,
-          "explanationTr": "Eşdeğer yıllık seri formülüyle $A = 2{,}000 + 500(A/G, 12\\%, 5) = 2{,}000 + 500 \\times 1.774595 \\approx 2,887.30$ USD olarak hesaplanır.",
+          "explanationTr": "Example 3.10: $N = \\ln(12{,}000/6{,}000)/\\ln(1.20) = \\ln(2)/\\ln(1.20) = 3.80$ yıl.",
           "optionExplanationsTr": [
-            "3,000.00 USD zaman değerini yok sayan aritmetik ortalamadır.",
-            "Gradyan faktöründe N = 5 yerine yanlışlıkla N = 4 kullanılmıştır.",
+            "5 yıl basit faiz sonucudur.",
+            "3 yılda tutar $10{{,}}368$ USD olur; iki katına ulaşmaz.",
             null,
-            "2,500.00 USD yalnızca 2. yılın maliyetidir ($2{,}000 + 500$)."
+            "4.50 yılda tutar $13{{,}}630$ USD civarındadır."
           ],
           "source": {
-            "file": "Lecture_08_Gradient_Series.pptx",
-            "location": "Slayt 8–9, 12"
+            "file": "Lecture_06_Single_Cash_Flow_Formulas.pptx",
+            "location": "Slayt 16–18"
           },
-          "isNew": false
+          "isNew": true
         },
         {
-          "id": "cse321-e2-q15",
+          "id": "cse321-e2-q15-v2",
           "type": "mcq",
-          "topic": "Declining Linear Gradient Present Worth",
+          "topic": "Discounting vs Compounding Terminology",
           "points": 4,
-          "question": "A machine generates cash inflows starting at 1,500 USD at the end of year 1 and declining by 250 USD each year through year 5 (1,500, 1,250, 1,000, 750, 500 USD). At i = 10%, what is its present worth P?",
+          "question": "In engineering economics, what is the reverse of the compounding process (finding the present worth of a single future sum)?",
           "options": [
-            "7,401.63 USD",
-            "5,686.18 USD",
-            "5,000.00 USD",
-            "3,970.73 USD"
+            "Capitalizing process",
+            "Compounding recurrence",
+            "Linear amortization",
+            "Discounting process"
           ],
           "correctIndex": 3,
-          "explanationTr": "Azalan doğrusal gradyan için çıkarma uygulanır: $P = 1{,}500(P/A,10\\%,5) - 250(P/G,10\\%,5) = 5,686.18 - 1,715.45 = 3,970.73$ USD.",
+          "explanationTr": "Slayt 10'a göre gelecekteki tek bir tutarın bugünkü değerini bulmak bileşiklendirmenin tersidir ve 'Discounting Process' olarak adlandırılır.",
           "optionExplanationsTr": [
-            "Azalan gradyanda $G(P/G)$ terimi eklenmek yerine uniform seriden çıkarılmalıdır.",
-            "Bu değer yıllık 250 USD'lik azalışı ihmal ederek tüm yılları 1,500 USD kabul eder.",
-            "5,000.00 USD iskonto uygulanmamış nominal toplamdır.",
+            "Capitalizing kaynakta kullanılan terim değildir.",
+            "Bileşiklendirmenin tersi yine compounding değildir.",
+            "Amortisman bu bağlamda kullanılan terim değildir.",
             null
           ],
           "source": {
-            "file": "Lecture_08_Gradient_Series.pptx",
-            "location": "Slayt 14–16"
+            "file": "Lecture_06_Single_Cash_Flow_Formulas.pptx",
+            "location": "Slayt 3, 10"
           },
-          "isNew": false
+          "isNew": true
         },
         {
           "id": "cse321-e2-q16",
@@ -5693,108 +5693,108 @@ window.COURSE_DATA.cse321 = {
           "isNew": false
         },
         {
-          "id": "cse321-e3-q12",
+          "id": "cse321-e3-q12-v2",
           "type": "mcq",
-          "topic": "Time-Shifted Equal Payment Series",
+          "topic": "Single Payment Compound Amount (Example 3.7)",
           "points": 4,
-          "question": "Instead of depositing 2,000 USD at the END of years 1–4, you deposit 2,000 USD at the BEGINNING of each year (at t = 0, 1, 2, 3) into an account earning 10% annually. What is the balance at the end of year 4?",
+          "question": "In Example 3.7 (P = 2,000 USD, i = 10%, N = 8 years), what is the accumulated future sum F?",
           "options": [
-            "9,282.00 USD",
-            "10,210.20 USD",
-            "8,000.00 USD",
-            "8,438.18 USD"
+            "3,600.00 USD",
+            "4,287.18 USD",
+            "3,897.43 USD",
+            "933.01 USD"
           ],
           "correctIndex": 1,
-          "explanationTr": "Lecture_07 Slayt 7–9 kuralına göre her ödeme 1 ekstra dönem bileşiklenir: $F_4 = 2{,}000(F/A, 10\\%, 4)(1.10) = 9,282.00 \\times 1.10 = 10,210.20$ USD.",
+          "explanationTr": "Example 3.7: $F = 2{,}000(1.10)^8 = 4,287.18$ USD.",
           "optionExplanationsTr": [
-            "Bu sonuç dönem sonu (n=1..4) yatırımları içindir; dönem başı ödemeler 1 ekstra yıl bileşiklenir.",
+            "Basit faiz sonucu hesaplanmıştır.",
             null,
-            "8,000.00 USD faiz getirisi olmadan yalnızca yatırılan toplam anaparadır.",
-            "Ödemeler 1 yıl erkene alındığında bakiye azalmaz, (1 + i) katına çıkar."
+            "N = 7 yıl alınmıştır.",
+            "İskontolama (P/F) yapılmıştır."
           ],
           "source": {
-            "file": "Lecture_07_Equal_Payment_Series.pptx",
-            "location": "Slayt 7–9"
+            "file": "Lecture_06_Single_Cash_Flow_Formulas.pptx",
+            "location": "Slayt 5"
           },
-          "isNew": false
+          "isNew": true
         },
         {
-          "id": "cse321-e3-q13",
+          "id": "cse321-e3-q13-v2",
           "type": "mcq",
-          "topic": "Deferred Loan Repayment",
+          "topic": "Single Payment Present Worth (Example 3.8)",
           "points": 4,
-          "question": "A firm borrows 100,000 USD at 10% annual interest, deferring its first of 5 equal repayments until the end of year 2 (payments at t = 2, 3, 4, 5, 6). What is the size of each equal repayment A'?",
+          "question": "In Example 3.8 (F = 1,000 USD, i = 12%, N = 5 years), what is the present worth P?",
           "options": [
-            "26,379.75 USD",
-            "22,960.74 USD",
-            "29,017.72 USD",
-            "22,000.00 USD"
+            "1,762.34 USD",
+            "625.00 USD",
+            "567.43 USD",
+            "635.52 USD"
           ],
           "correctIndex": 2,
-          "explanationTr": "Example 3.16 yöntemi: $P' = 100{,}000(1.10) = 110,000.00$ USD ve $A' = 110,000.00(A/P, 10\\%, 5) \\approx 29,017.72$ USD bulunur.",
+          "explanationTr": "Example 3.8: $P = 1{,}000(1.12)^{-5} = 567.43$ USD.",
           "optionExplanationsTr": [
-            "Bu tutar ödemenin ertelenmediği (t=1..5) normal taksit tutarıdır; 1. yılın faizini atlar.",
-            "6 taksit ödenmeyecek, 5 taksit ödenecektir; önce P' = 100,000(1.10) hesaplanır.",
+            "Gelecek değer (F/P) hesaplanmıştır.",
+            "Basit faiz iskontolaması kullanılmıştır.",
             null,
-            "22,000.00 USD yalnızca 110,000 USD'yi 5'e böler; 2–6. yılların faizini içermez."
+            "N = 4 yıl kullanılmıştır."
           ],
           "source": {
-            "file": "Lecture_07_Equal_Payment_Series.pptx",
-            "location": "Slayt 20, 22"
+            "file": "Lecture_06_Single_Cash_Flow_Formulas.pptx",
+            "location": "Slayt 12"
           },
-          "isNew": false
+          "isNew": true
         },
         {
-          "id": "cse321-e3-q14",
+          "id": "cse321-e3-q14-v2",
           "type": "mcq",
-          "topic": "Strict Linear Gradient Present Worth",
+          "topic": "Solving for Interest Rate (Example 3.9)",
           "points": 4,
-          "question": "A strict gradient cash flow equals 0 USD at year 1, 400 USD at year 2, 800 USD at year 3, 1,200 USD at year 4, and 1,600 USD at year 5. At i = 8%, what is its present worth P?",
+          "question": "In Example 3.9, a single investment of P = 10 USD grows to F = 20 USD in N = 5 years. What is the exact annual compound interest rate i?",
           "options": [
-            "1,860.04 USD",
-            "4,000.00 USD",
-            "1,597.08 USD",
-            "2,948.97 USD"
+            "20.00%",
+            "12.00%",
+            "10.00%",
+            "14.87%"
           ],
           "correctIndex": 3,
-          "explanationTr": "Strict gradyan serisi ($G = 400$, $N = 5$, $i = 8\\%$): $P = 400(P/G, 8\\%, 5) = 400 \\times 7.372426 \\approx 2,948.97$ USD olarak hesaplanır.",
+          "explanationTr": "Example 3.9: $i = (20/10)^{1/5} - 1 = 2^{0.2} - 1 = 14.87\\%$.",
           "optionExplanationsTr": [
-            "İlk sıfır olmayan ödeme 2. yılda olsa da 5 yıllık seride N = 4 değil N = 5 kullanılır.",
-            "4,000.00 USD iskonto uygulanmadan alınan nominal toplamdır.",
-            "Bu sabit 400 USD serisinin bugünkü değeridir; 400'er USD'lik artışları dışlar.",
+            "20% basit faiz oranıdır.",
+            "12% ile 5 yılda 20 USD'ye ulaşılamaz.",
+            "10% ile 5 yılda 16.11 USD elde edilir.",
             null
           ],
           "source": {
-            "file": "Lecture_08_Gradient_Series.pptx",
-            "location": "Slayt 3–4, 7"
+            "file": "Lecture_06_Single_Cash_Flow_Formulas.pptx",
+            "location": "Slayt 14–15"
           },
-          "isNew": false
+          "isNew": true
         },
         {
-          "id": "cse321-e3-q15",
+          "id": "cse321-e3-q15-v2",
           "type": "mcq",
-          "topic": "Geometric Gradient Special Case (i = g)",
+          "topic": "Single Payment Factor Notation",
           "points": 4,
-          "question": "A cash flow starts at A1 = 15,000 USD at year 1 and increases by g = 10% annually for N = 6 years. If the interest rate is also i = 10%, what is the present worth P?",
+          "question": "Which functional factor notation represents 'Find P, given F, i, and N' for a single cash flow?",
           "options": [
-            "81,818.18 USD",
-            "90,000.00 USD",
-            "65,328.91 USD",
-            "99,000.00 USD"
+            "(P/F, i, N)",
+            "(F/P, i, N)",
+            "(P/i, F, N)",
+            "(F/N, P, i)"
           ],
           "correctIndex": 0,
-          "explanationTr": "$i = g = 10\\%$ özel durumunda $P = \\frac{N A_1}{1 + i} = \\frac{6 \\times 15{,}000}{1.10} \\approx 81,818.18$ USD olarak hesaplanır.",
+          "explanationTr": "Single-payment present worth factor notasyonu $(P/F, i, N)$ olup 'Find P, given F, i, and N' biçiminde okunur.",
           "optionExplanationsTr": [
             null,
-            "90,000.00 USD formüldeki $(1 + i) = 1.10$ bölmesini atlar ($N \\times A_1$).",
-            "Bu değer $g = 0$ sabit seri içindir; yıllık %10 büyüme oranını yok sayar.",
-            "99,000.00 USD 1.10'a bölmek yerine yanlışlıkla 1.10 ile çarpmaktır."
+            "$(F/P, i, N)$ 'Find F, given P, i, and N' notasyonudur.",
+            "Geçerli bir mühendislik ekonomisi faktör notasyonu değildir.",
+            "Geçerli bir mühendislik ekonomisi faktör notasyonu değildir."
           ],
           "source": {
-            "file": "Lecture_08_Gradient_Series.pptx",
-            "location": "Slayt 19"
+            "file": "Lecture_06_Single_Cash_Flow_Formulas.pptx",
+            "location": "Slayt 8–11"
           },
-          "isNew": false
+          "isNew": true
         },
         {
           "id": "cse321-e3-q16",
@@ -6351,30 +6351,30 @@ window.COURSE_DATA.cse321 = {
           "isNew": false
         },
         {
-          "id": "cse321-e4-q12",
+          "id": "cse321-e4-q12-v2",
           "type": "mcq",
-          "topic": "Equal-Payment Compounding",
+          "topic": "Single Payment Compound Amount (F/P)",
           "points": 4,
-          "question": "A technician saves 1,500 USD at the end of each year for 8 years at 6% compounded annually. What total sum accumulates right after the 8th deposit?",
+          "question": "A single sum of 7,500 USD is invested at 8% compounded annually for 9 years. What is the future value F?",
           "options": [
-            "12,000.00 USD",
-            "9,314.69 USD",
-            "14,846.20 USD",
-            "12,590.76 USD"
+            "3,751.87 USD",
+            "12,900.00 USD",
+            "14,992.53 USD",
+            "13,881.98 USD"
           ],
           "correctIndex": 2,
-          "explanationTr": "$F = 1{,}500(F/A, 6\\%, 8) = 1{,}500 \\times 9.897468 \\approx 14,846.20$ USD olarak hesaplanır.",
+          "explanationTr": "$F = 7{,}500(1.08)^9 = 14,992.53$ USD.",
           "optionExplanationsTr": [
-            "12,000.00 USD faiz eklenmeden yalnızca 8 × 1,500 USD anapara toplamıdır.",
-            "Gelecek değer (F/A) yerine bugünkü değer (P/A) faktörü kullanılmıştır.",
+            "İskontolama (P/F) yapılmıştır.",
+            "Basit faiz formülü kullanılmıştır.",
             null,
-            "8 yıl yerine yalnızca 7 yıllık (F/A, 6%, 7) değeri hesaplanmıştır."
+            "N = 8 yıl kullanılmıştır."
           ],
           "source": {
-            "file": "Lecture_07_Equal_Payment_Series.pptx",
-            "location": "Slayt 3, 5–6"
+            "file": "Lecture_06_Single_Cash_Flow_Formulas.pptx",
+            "location": "Slayt 4–5"
           },
-          "isNew": false
+          "isNew": true
         },
         {
           "id": "cse321-e4-q13",
@@ -6403,56 +6403,56 @@ window.COURSE_DATA.cse321 = {
           "isNew": false
         },
         {
-          "id": "cse321-e4-q14",
+          "id": "cse321-e4-q14-v2",
           "type": "mcq",
-          "topic": "Linear Gradient Future Worth",
+          "topic": "Rule of 72 Comparison",
           "points": 4,
-          "question": "A series of 4 annual end-of-year deposits starts at 1,000 USD (year 1) and increases by 200 USD each year (1,000, 1,200, 1,400, 1,600 USD). At i = 10%, what is the balance F immediately after the 4th deposit?",
+          "question": "Using the Rule of 72, approximately how many years are required for a single investment to double at 18% compounded annually?",
           "options": [
-            "5,923.00 USD",
-            "4,045.49 USD",
-            "5,200.00 USD",
-            "4,641.00 USD"
+            "4.0 years",
+            "5.6 years",
+            "6.0 years",
+            "8.0 years"
           ],
           "correctIndex": 0,
-          "explanationTr": "Önce P bulunur: $P = 1{,}000(P/A,10\\%,4) + 200(P/G,10\\%,4) = 4,045.49$ USD. Sonra $F = P(1.10)^4 = 5,923.00$ USD olarak hesaplanır.",
+          "explanationTr": "Rule of 72: $N \\approx 72 / 18 = 4$ yıl.",
           "optionExplanationsTr": [
             null,
-            "Bu değer yıl 4 gelecek değeri F değil, yıl 0 bugünkü değeri P'dir; (F/P, 10%, 4) adımı eksiktir.",
-            "5,200.00 USD faiz getirisi olmadan sadece dört yatırımın toplamıdır.",
-            "Bu değer yıllık 200 USD artışı (gradyanı) tamamen dışlar."
+            "5.6 yıl basit faizdeki $100/18$ değeridir.",
+            "6 yıl %12 faiz oranı sonucudur.",
+            "8 yıl %9 faiz oranı sonucudur."
           ],
           "source": {
-            "file": "Lecture_08_Gradient_Series.pptx",
-            "location": "Slayt 16–17"
-          },
-          "isNew": false
-        },
-        {
-          "id": "cse321-e4-q15",
-          "type": "mcq",
-          "topic": "Decreasing Geometric Gradient",
-          "points": 4,
-          "question": "A declining revenue stream starts at A1 = 8,000 USD at year 1 and decreases by g = −5% each year for N = 4 years. At i = 10%, what is its present worth P?",
-          "options": [
-            "27,166.86 USD",
-            "23,663.00 USD",
-            "25,358.92 USD",
-            "29,679.00 USD"
-          ],
-          "correctIndex": 1,
-          "explanationTr": "$g = -0.05$ ve $i = 0.10$ için: $P = \\frac{8{,}000}{0.10 - (-0.05)}\\left[1 - \\left(\\frac{0.95}{1.10}\\right)^4\\right] \\approx 23,663.00$ USD olarak hesaplanır.",
-          "optionExplanationsTr": [
-            "Azalan seride g = +5% yerine g = −5% kullanılmalıdır; pozitif g sonucu büyütür.",
-            null,
-            "g = 0 kabul edilmiş ve yıllık %5 düşüş yok sayılmıştır.",
-            "29,679.00 USD iskonto uygulanmadan alınan 4 yıllık nominal toplamdır."
-          ],
-          "source": {
-            "file": "Lecture_08_Gradient_Series.pptx",
+            "file": "Lecture_06_Single_Cash_Flow_Formulas.pptx",
             "location": "Slayt 19"
           },
-          "isNew": false
+          "isNew": true
+        },
+        {
+          "id": "cse321-e4-q15-v2",
+          "type": "mcq",
+          "topic": "Solving for Time (Single Payment)",
+          "points": 4,
+          "question": "At 8% compounded annually, how many years N does it take for a single payment of 5,000 USD to accumulate to 10,000 USD?",
+          "options": [
+            "12.50 years",
+            "9.01 years",
+            "8.00 years",
+            "6.00 years"
+          ],
+          "correctIndex": 1,
+          "explanationTr": "$N = \\ln(10{,}000/5{,}000)/\\ln(1.08) = \\ln(2)/\\ln(1.08) = 9.01$ yıl.",
+          "optionExplanationsTr": [
+            "12.50 yıl basit faiz sonucudur.",
+            null,
+            "8 yılda tutar 9,254.65 USD olur.",
+            "6 yılda tutar 7,934.37 USD olur."
+          ],
+          "source": {
+            "file": "Lecture_06_Single_Cash_Flow_Formulas.pptx",
+            "location": "Slayt 16–18"
+          },
+          "isNew": true
         },
         {
           "id": "cse321-e4-q16",
@@ -7009,160 +7009,160 @@ window.COURSE_DATA.cse321 = {
           "isNew": false
         },
         {
-          "id": "cse321-e5-q12",
+          "id": "cse321-e5-q12-v2",
           "type": "mcq",
-          "topic": "Annual Loan Payment (A/P)",
+          "topic": "Single Payment Present Worth (P/F)",
           "points": 4,
-          "question": "An entrepreneur borrows 50,000 USD at 12% compounded annually, to be repaid in 4 equal year-end installments. What is the annual installment?",
+          "question": "If a single future liability of 20,000 USD is due in 10 years and the annual interest rate is 7%, what is its present worth P?",
           "options": [
-            "12,500.00 USD",
-            "10,461.72 USD",
-            "16,461.72 USD",
-            "13,870.49 USD"
+            "39,343.03 USD",
+            "11,764.71 USD",
+            "10,166.99 USD",
+            "10,878.67 USD"
           ],
           "correctIndex": 2,
-          "explanationTr": "Capital recovery faktörüyle $A = 50{,}000(A/P, 12\\%, 4) = 50{,}000 \\times 0.329234 \\approx 16,461.72$ USD bulunur.",
+          "explanationTr": "$P = 20{,}000(1.07)^{-10} = 10,166.99$ USD.",
           "optionExplanationsTr": [
-            "12,500.00 USD faiz ödemelerini dışarıda bırakarak anaparayı 4'e böler.",
-            "Bu değer (A/P) yerine sinking-fund faktörü (A/F, 12%, 4) sonucudur.",
+            "Gelecek değer (F/P) hesaplanmıştır.",
+            "Basit faiz iskontolaması kullanılmıştır.",
             null,
-            "N = 4 yerine yanlışlıkla N = 5 yıllık taksit süresi kullanılmıştır."
+            "N = 9 yıl kullanılmıştır."
           ],
           "source": {
-            "file": "Lecture_07_Equal_Payment_Series.pptx",
-            "location": "Slayt 17–19"
+            "file": "Lecture_06_Single_Cash_Flow_Formulas.pptx",
+            "location": "Slayt 10–12"
           },
-          "isNew": false
+          "isNew": true
         },
         {
-          "id": "cse321-e5-q13",
+          "id": "cse321-e5-q13-v2",
           "type": "mcq",
-          "topic": "Sinking Fund Replacement Goal",
+          "topic": "Single Payment Factor Computation",
           "points": 4,
-          "question": "To retire a 100,000 USD bond issue in 8 years, a corporation deposits an equal amount A at the end of each year into a sinking fund earning 10% annually. What is A?",
+          "question": "What is the numerical value of the Single Payment Compound Amount Factor (F/P, 12%, 10) rounded to 4 decimal places?",
           "options": [
-            "12,500.00 USD",
-            "18,744.40 USD",
-            "10,000.00 USD",
-            "8,744.40 USD"
+            "0.3220",
+            "2.2000",
+            "1.1200",
+            "3.1058"
           ],
           "correctIndex": 3,
-          "explanationTr": "Sinking-fund formülüyle $A = 100{,}000(A/F, 10\\%, 8) = 100{,}000 \\times 0.087444 \\approx 8,744.40$ USD olarak hesaplanır.",
+          "explanationTr": "Slayt 7: $(F/P, 12\\%, 10) = (1.12)^{{10}} = 3.105848 \\approx 3.1058$.",
           "optionExplanationsTr": [
-            "12,500.00 USD faiz etkisini yok sayarak 100,000 USD'yi 8'e böler.",
-            "Gelecek F hedefi için (A/F) yerine (A/P) kullanılmıştır.",
-            "10,000.00 USD yalnızca yıllık faiz tutarına ($100{,}000 \\times 0.10$) karşılık gelir.",
+            "0.3220 değeri ters faktör olan $(P/F, 12\\%, 10)$ değeridir.",
+            "2.2000 basit faiz faktörüdür ($1+0.12\\times 10$).",
+            "1.1200 yalnızca 1 yıllık faktördür.",
             null
           ],
           "source": {
-            "file": "FORMULA_SHEET.pdf",
-            "location": "Sayfa 1"
+            "file": "Lecture_06_Single_Cash_Flow_Formulas.pptx",
+            "location": "Slayt 7"
           },
-          "isNew": false
+          "isNew": true
         },
         {
-          "id": "cse321-e5-q14",
+          "id": "cse321-e5-q14-v2",
           "type": "mcq",
-          "topic": "Uniform Annual Equivalent of Gradient",
+          "topic": "Solving for Interest Rate (Single Payment)",
           "points": 4,
-          "question": "A series of 6 annual receipts starts at 600 USD at year 1 and increases by 150 USD each year through year 6. At i = 8%, what equivalent uniform annual receipt A (years 1–6) matches this series?",
+          "question": "A single investment of 3,000 USD grows to 4,831.53 USD in 5 years with annual compounding. What is the annual interest rate i?",
           "options": [
-            "941.45 USD",
-            "975.00 USD",
-            "876.97 USD",
-            "750.00 USD"
+            "10.00%",
+            "12.21%",
+            "8.00%",
+            "12.00%"
           ],
           "correctIndex": 0,
-          "explanationTr": "$A = A_1 + G(A/G, 8\\%, 6) = 600 + 150 \\times 2.276346 \\approx 941.45$ USD olarak hesaplanır.",
+          "explanationTr": "$i = (4{,}831.53/3{,}000)^{1/5} - 1 = 10.00\\%$.",
           "optionExplanationsTr": [
             null,
-            "975.00 USD faiz etkisini yok sayan basit aritmetik ortalamadır.",
-            "6 yıllık seride (A/G, 8%, N) içinde N = 5 değil N = 6 kullanılmalıdır.",
-            "750.00 USD yalnızca 2. yılın tutarıdır ($600 + 150$)."
+            "12.21% basit faiz oranıdır.",
+            "8% ile 5 yılda 4,407.98 USD olur.",
+            "12% ile 5 yılda 5,287.03 USD olur."
           ],
           "source": {
-            "file": "Lecture_08_Gradient_Series.pptx",
-            "location": "Slayt 8, 12"
+            "file": "Lecture_06_Single_Cash_Flow_Formulas.pptx",
+            "location": "Slayt 13–15"
           },
-          "isNew": false
+          "isNew": true
         },
         {
-          "id": "cse321-e5-q15",
+          "id": "cse321-e5-q15-v2",
           "type": "mcq",
-          "topic": "Geometric Gradient (g < i)",
+          "topic": "Single Payment Compound Amount (F/P)",
           "points": 4,
-          "question": "Annual energy savings start at A1 = 5,000 USD at year 1 and escalate at g = 4% per year for N = 5 years. At i = 12% per year, what is their present worth P?",
+          "question": "What is the future value F of a single deposit P = 10,000 USD earning 6% compounded annually for 5 years?",
           "options": [
-            "18,023.88 USD",
-            "19,352.40 USD",
-            "22,321.43 USD",
-            "27,081.61 USD"
+            "13,000.00 USD",
+            "13,382.26 USD",
+            "7,472.58 USD",
+            "12,624.77 USD"
           ],
           "correctIndex": 1,
-          "explanationTr": "$g = 0.04 \\neq i = 0.12$ için $P = \\frac{5{,}000}{0.12 - 0.04}\\left[1 - \\left(\\frac{1.04}{1.12}\\right)^5\\right] \\approx 19,352.40$ USD bulunur.",
+          "explanationTr": "$F = 10{,}000(1.06)^5 = 13,382.26$ USD.",
           "optionExplanationsTr": [
-            "Bu değer %4 yıllık büyümeyi (g = 0 alarak) yok saymaktadır.",
+            "Basit faiz formülü kullanılmıştır.",
             null,
-            "Bu formül ($NA_1/(1+i)$) yalnızca $i = g$ olduğunda geçerlidir.",
-            "27,081.61 USD iskonto uygulanmadan toplanan 5 yıllık nominal tutardır."
+            "İskontolama (P/F) yapılmıştır.",
+            "N = 4 yıl kullanılmıştır."
           ],
           "source": {
-            "file": "Lecture_08_Gradient_Series.pptx",
-            "location": "Slayt 19–21"
+            "file": "Lecture_06_Single_Cash_Flow_Formulas.pptx",
+            "location": "Slayt 4–5"
           },
-          "isNew": false
+          "isNew": true
         },
         {
-          "id": "cse321-e5-q16",
+          "id": "cse321-e5-q16-v2",
           "type": "mcq",
-          "topic": "Linear Interpolation for Unknown Rate",
+          "topic": "Single Payment Present Worth Factor",
           "points": 4,
-          "question": "Given (P/A, 6%, 5) = 4.2124 and (P/A, 8%, 5) = 3.9927, use linear interpolation (as in Example 3.28) to estimate the interest rate i corresponding to (P/A, i, 5) = 4.1025.",
+          "question": "If (F/P, 8%, 5) = 1.4693, what is (P/F, 8%, 5) rounded to 4 decimal places?",
           "options": [
-            "6.50%",
-            "7.50%",
-            "7.00%",
-            "8.25%"
+            "1.4693",
+            "0.4693",
+            "0.6806",
+            "0.9200"
           ],
           "correctIndex": 2,
-          "explanationTr": "Doğrusal interpolasyon: $i = 6\\% + (8\\% - 6\\%)\\frac{4.2124 - 4.1025}{4.2124 - 3.9927} = 6\\% + 2\\%\\frac{0.1099}{0.2197} \\approx 7.00\\%$.",
+          "explanationTr": "$(P/F, 8\\%, 5) = 1 / (F/P, 8\\%, 5) = 1 / 1.4693 = 0.6806$.",
           "optionExplanationsTr": [
-            "4.1025 değeri iki tablo faktörünün neredeyse tam ortasındadır; oran %6.50 değil %7.00'dir.",
-            "4.1025 değeri %8'den çok %6–%8 aralığının tam ortasına denk düşer.",
+            "F/P değerinin kendisidir.",
+            "1 çıkarılması ters faktörü vermez.",
             null,
-            "Hedef faktör (4.1025) 3.9927 ile 4.2124 arasında olduğundan i %8'i aşamaz."
+            "Sadece 1 yıllık iskontolama faktörü civarındadır."
           ],
           "source": {
-            "file": "Lecture_09_Unconventional_Equivalence_Calculations.pptx",
-            "location": "Slayt 14–15"
+            "file": "Lecture_06_Single_Cash_Flow_Formulas.pptx",
+            "location": "Slayt 11, 13"
           },
-          "isNew": false
+          "isNew": true
         },
         {
-          "id": "cse321-e5-q17",
+          "id": "cse321-e5-q17-v2",
           "type": "mcq",
-          "topic": "Retirement Plan Timing Insight",
+          "topic": "Rule of 72 Approximation",
           "points": 4,
-          "question": "In Example 3.14 (Lecture 7, 2,000 USD/year at 8%), Investor A contributes for only the first 10 years and leaves the money invested for 31 more years, while Investor B waits 10 years and contributes for 31 years. Which investor finishes with MORE money at age 65?",
+          "question": "According to the Rule of 72, approximately what annual compound interest rate is needed to double a single investment in 9 years?",
           "options": [
-            "Investor B finishes with more because 31 deposits always beat 10 deposits at 8%.",
-            "Both investors finish with exactly the same balance at age 65.",
-            "Neither exceeds 100,000 USD even at 8% compound interest.",
-            "Investor A (314,870.34 USD) finishes with significantly more than Investor B (246,691.74 USD)."
+            "6.0%",
+            "12.0%",
+            "11.1%",
+            "8.0%"
           ],
           "correctIndex": 3,
-          "explanationTr": "Lecture_07 Slayt 13–15'e göre erken başlamanın bileşik büyüme gücü sayesinde Investor A (314,870.34 USD) > Investor B (246,691.74 USD) olur.",
+          "explanationTr": "Rule of 72: $i \\approx 72 / 9 = 8\\%$.",
           "optionExplanationsTr": [
-            "Erken yatırılan tutarlar 31 yıl ekstra bileşik faiz kazandığı için Plan A Plan B'yi geçer.",
-            "Bileşik faiz süresi farklı olduğu için bakiyeler eşit değildir.",
-            "Plan A 314,870.34 USD, Plan B 246,691.74 USD, Plan C ise 561,562.08 USD'ye ulaşır.",
+            "6% ile ikiye katlanma süresi yaklaşık 12 yıldır.",
+            "12% ile ikiye katlanma süresi yaklaşık 6 yıldır.",
+            "11.1% basit faizdeki $100/9$ sonucudur.",
             null
           ],
           "source": {
-            "file": "Lecture_07_Equal_Payment_Series.pptx",
-            "location": "Slayt 13–15"
+            "file": "Lecture_06_Single_Cash_Flow_Formulas.pptx",
+            "location": "Slayt 19"
           },
-          "isNew": false
+          "isNew": true
         },
         {
           "id": "cse321-e5-q18",

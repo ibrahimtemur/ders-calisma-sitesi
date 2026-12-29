@@ -2806,8 +2806,8 @@ window.COURSE_DATA.cse321 = {
       ],
       "definitions": [
         {
-          "termEn": "Appendix B Discrete Compounding Tables",
-          "textTr": "Ayrık bileşik faiz hesaplamalarında tek ödeme (F/P, P/F), eşit ödeme serisi (F/A, A/F, A/P, P/A) ve doğrusal gradyan serisi (P/G, A/G) faktörlerini 4 ondalıklı olarak sunan referans tablo setidir.",
+          "termEn": "Single Payment Interest Factors (Appendix B)",
+          "textTr": "Ayrık bileşik faiz hesaplamalarında bu kaynak için yalnızca Single Payment sütunları (Compound Amount Factor (F/P, i, N) ve Present Worth Factor (P/F, i, N)) kapsam dahilindedir; diğer tablo sütunları (Equal Payment Series ve Gradient Series) kapsam dışı bırakılmıştır.",
           "source": {
             "file": "Interest_Factors_For_Discrete_Compounding.pdf",
             "location": "Sayfa 1–2, 5, 21"
@@ -2817,8 +2817,8 @@ window.COURSE_DATA.cse321 = {
       ],
       "formulas": [
         {
-          "expr": "$(P/F, i, N) = \\frac{1}{(F/P, i, N)}, \\quad (A/F, i, N) = \\frac{1}{(F/A, i, N)}, \\quad (A/P, i, N) = \\frac{1}{(P/A, i, N)}$",
-          "noteTr": "Her faiz oranı sayfasında yer alan 8 sütun arasındaki ters (reciprocal) ilişki.",
+          "expr": "$(P/F, i, N) = \\frac{1}{(F/P, i, N)}$",
+          "noteTr": "Single Payment sütunları (Compound Amount Factor ve Present Worth Factor) arasındaki ters (reciprocal) ilişki.",
           "source": {
             "file": "Interest_Factors_For_Discrete_Compounding.pdf",
             "location": "Sayfa 2–25"

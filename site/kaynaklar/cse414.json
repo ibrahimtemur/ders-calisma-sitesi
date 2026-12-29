@@ -1,9 +1,9 @@
 {
   "course": "cse414",
   "courseFolder": "CSE414_System_Analysis_and_Design",
-  "updatedAt": "2026-12-26T22:05:44+03:00",
-  "fileCount": 7,
-  "includedCount": 6,
+  "updatedAt": "2026-12-29T22:21:52+03:00",
+  "fileCount": 8,
+  "includedCount": 7,
   "contextCount": 1,
   "excludedCount": 0,
   "files": [
@@ -42,6 +42,15 @@
       "status": "included",
       "summarized": true,
       "pages": 54
+    },
+    {
+      "path": "Sunumlar/Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
+      "fileName": "Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
+      "sha256": "6df0a211183cf8fe251a1b385b497b4d76c7d505c5d204cd64f33e9fb5ebe255",
+      "sizeBytes": 3874129,
+      "status": "included",
+      "summarized": true,
+      "pages": 64
     },
     {
       "path": "Sunumlar/WEEK_1_Organizational Issues_12_02_2024.pdf",

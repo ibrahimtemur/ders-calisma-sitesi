@@ -40,7 +40,7 @@ window.COURSES = [
     examFormat: "mcq",
     hasCheatSheet: false,
     hasPeriod: false,
-    counts: { summaries: 6, exercises: 44, exams: 5 }
+    counts: { summaries: 7, exercises: 52, exams: 5 }
   },
   {
     code: "cse309",

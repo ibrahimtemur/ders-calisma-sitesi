@@ -1320,6 +1320,255 @@ window.COURSE_DATA.cse414 = {
           "isNew": false
         }
       ]
+    },
+    {
+      "id": "cse414-sum-07",
+      "file": "Sunumlar/Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
+      "title": "07 — Structuring Systems Process Requirements (DFDs, Balancing, BPR & Decision Tables)",
+      "isNew": true,
+      "topics": [
+        {
+          "text": "Process modeling amacı, SDLC Analysis fazı ve deliverables (Context, Current Physical/Logical, New Logical DFD)",
+          "range": "Sayfa 5–12",
+          "source": {
+            "file": "Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
+            "location": "Sayfa 5–12"
+          },
+          "isNew": true
+        },
+        {
+          "text": "DFD mekaniği, Flowcharts ile farkları, 4 temel sembol (DeMarco & Yourdon vs Gane & Sarson)",
+          "range": "Sayfa 13–16",
+          "source": {
+            "file": "Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
+            "location": "Sayfa 13–16"
+          },
+          "isNew": true
+        },
+        {
+          "text": "Context Diagram (0), Level-0 DFD (1.0, 2.0, ...) ve Hoosier Burger vaka çalışması",
+          "range": "Sayfa 17–23",
+          "source": {
+            "file": "Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
+            "location": "Sayfa 17–23"
+          },
+          "isNew": true
+        },
+        {
+          "text": "DFD çizim kuralları: TABLE 7-2 (A–P kuralları) ve Figure 7-6 (doğru/yanlış çizimler)",
+          "range": "Sayfa 24–27",
+          "source": {
+            "file": "Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
+            "location": "Sayfa 24–27"
+          },
+          "isNew": true
+        },
+        {
+          "text": "Functional decomposition, Level-1 / Level-n / Primitive DFD, Balancing (Conservation Principle) ve Data flow splitting",
+          "range": "Sayfa 28–38",
+          "source": {
+            "file": "Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
+            "location": "Sayfa 28–38"
+          },
+          "isNew": true
+        },
+        {
+          "text": "4 farklı DFD türü (Current/New × Physical/Logical), DFD çizim kılavuzları ve decomposition durdurma kuralları",
+          "range": "Sayfa 39–46",
+          "source": {
+            "file": "Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
+            "location": "Sayfa 39–46"
+          },
+          "isNew": true
+        },
+        {
+          "text": "Analiz aracı olarak DFD: Gap Analysis ve Business Process Reengineering (IBM Credit Corporation örneği)",
+          "range": "Sayfa 47–52",
+          "source": {
+            "file": "Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
+            "location": "Sayfa 47–52"
+          },
+          "isNew": true
+        },
+        {
+          "text": "Decision Tables (Condition/Action stubs, Rules, Indifferent condition, Payroll örneği) ve Pine Valley WebStore uygulaması",
+          "range": "Sayfa 53–60",
+          "source": {
+            "file": "Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
+            "location": "Sayfa 53–60"
+          },
+          "isNew": true
+        }
+      ],
+      "definitions": [
+        {
+          "termEn": "Data Flow Diagram (DFD)",
+          "textTr": "Bir bilişim sistemindeki veri akışını grafiksel olarak gösteren araçtır. Fiziksel veya mantıksal, manuel veya bilgisayar tabanlı sistemleri modelleyebilir ve yalnızca dört sembol kullanır.",
+          "source": {
+            "file": "Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
+            "location": "Sayfa 6, 13"
+          },
+          "isNew": true
+        },
+        {
+          "termEn": "Process Modeling",
+          "textTr": "Sistem ve çevresi arasında ya da sistem içi bileşenler arasında veriyi yakalayan, işleyen, depolayan ve dağıtan fonksiyonları (process) grafiksel olarak temsil etme sürecidir.",
+          "source": {
+            "file": "Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
+            "location": "Sayfa 7–8"
+          },
+          "isNew": true
+        },
+        {
+          "termEn": "Four DFD Symbols (Process, Data Store, Source/Sink, Data Flow)",
+          "textTr": "Process sistem içindeki veri işleme eylemidir (verb phrase). Data store sistem içinde durağan veridir ('data at rest', noun phrase). Source/sink sistem dışındaki dış varlıktır (noun phrase). Data flow veri hareketini gösteren oklardır (noun phrase).",
+          "source": {
+            "file": "Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
+            "location": "Sayfa 15–16, 25–26"
+          },
+          "isNew": true
+        },
+        {
+          "termEn": "Context Diagram",
+          "textTr": "Sistem sınırlarını, sistemle etkileşen dış varlıkları ve aralarındaki ana veri akışlarını gösteren en üst düzey DFD'dir. Tek bir process (etiketi 0) içerir ve data store göstermez (çünkü veri depoları kavramsal olarak tek process içindedir).",
+          "source": {
+            "file": "Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
+            "location": "Sayfa 17, 19–20"
+          },
+          "isNew": true
+        },
+        {
+          "termEn": "Level-0, Level-1, Level-n & Primitive DFD",
+          "textTr": "Level-0 ana süreçleri .0 ekiyle (1.0, 2.0, ...) gösterir. Level-1, Level-0'daki bir sürecin alt süreçleridir (4.1, 4.2, ...). Level-n ise n iç içe decomposition sonucudur (4.3.1, 4.3.2, ...). Primitive DFD en alt mantıksal seviyedir.",
+          "source": {
+            "file": "Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
+            "location": "Sayfa 21–22, 30–32, 43"
+          },
+          "isNew": true
+        },
+        {
+          "termEn": "Functional Decomposition",
+          "textTr": "Bir sistem tanımını mantıksal olarak daha fazla bölünemeyen alt süreçlere kadar yinelemeli olarak daha ince ayrıntılara ayırma işlemidir; hiyerarşik diyagram kümesi oluşturur.",
+          "source": {
+            "file": "Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
+            "location": "Sayfa 28–29"
+          },
+          "isNew": true
+        },
+        {
+          "termEn": "Balancing (Conservation Principle)",
+          "textTr": "Bir DFD süreci daha alt seviyeye ayrıştırıldığında (decomposition) girdi ve çıktıların korunması ilkesidir. Üst seviye süreçteki girdi/çıktı sayısı, alt seviye DFD'deki girdi/çıktı sayısına eşit olmalıdır.",
+          "source": {
+            "file": "Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
+            "location": "Sayfa 33–35"
+          },
+          "isNew": true
+        },
+        {
+          "termEn": "Data Flow Splitting",
+          "textTr": "Üst seviyedeki bileşik (composite) bir veri akışının alt seviyede parçalara ayrılıp farklı süreçlere gönderilmesidir. Aynı veri taşındığı (yeni veri eklenmediği ve tüm veriler kapsandığı) sürece DFD dengeli kalır.",
+          "source": {
+            "file": "Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
+            "location": "Sayfa 36–38"
+          },
+          "isNew": true
+        },
+        {
+          "termEn": "Current Physical / Current Logical / New Logical / New Physical DFD",
+          "textTr": "Current Physical teknoloji ve fiziksel ortam adlarını içerir. Current Logical fiziksel ayrıntıları temizleyip mevcut mantığı gösterir. New Logical yeni işlevleri ekler, gereksizleri kaldırır ve akışları düzenler. New Physical yeni sistemin fiziksel uygulamasını gösterir.",
+          "source": {
+            "file": "Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
+            "location": "Sayfa 39–40"
+          },
+          "isNew": true
+        },
+        {
+          "termEn": "Gap Analysis",
+          "textTr": "İki veya daha fazla DFD kümesi arasındaki ya da tek bir DFD içindeki tutarsızlık/farklılıkları (discrepancies) keşfetme sürecidir; sistemdeki verimsizlikleri ortaya çıkarmaya yardımcı olur.",
+          "source": {
+            "file": "Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
+            "location": "Sayfa 47"
+          },
+          "isNew": true
+        },
+        {
+          "termEn": "Decision Table (Condition/Action Stubs, Rules, Indifferent Condition)",
+          "textTr": "Karmaşık koşullu karar mantığını matris biçiminde gösteren araçtır. Condition stubs ilgili koşulları, Action stubs olası eylemleri, Rules hangi koşul kümesinde hangi eylemlerin yapılacağını belirtir. Indifferent condition değeri iki veya daha fazla kuralda sonucu değiştirmeyen koşuldur.",
+          "source": {
+            "file": "Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
+            "location": "Sayfa 53–56"
+          },
+          "isNew": true
+        }
+      ],
+      "formulas": [],
+      "noFormulas": true,
+      "highlights": [
+        {
+          "textTr": "DFD vs Flowchart: Flowchart fiziksel donanım/ekipman odaklı olduğu için erken fiziksel tasarıma (premature physical design) yol açabilir; DFD yalnızca 4 sembolle saf mantıksal bilgi akışlarını daha kolay modeller.",
+          "source": {
+            "file": "Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
+            "location": "Sayfa 13–14"
+          },
+          "isNew": true
+        },
+        {
+          "textTr": "TABLE 7-2 temel kurallar: Sadece çıktısı olan process ('miracle') ve sadece girdisi olan process ('black hole') yasaktır (A–B). Data store ↔ data store (D), source → data store (E), data store → sink (F) ve source → sink (H) doğrudan akışları yasaktır; arada process gerekir. Process verb phrase, data store/source-sink/data flow noun phrase etiketi alır (C, G, I, P).",
+          "source": {
+            "file": "Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
+            "location": "Sayfa 25–27"
+          },
+          "isNew": true
+        },
+        {
+          "textTr": "TABLE 7-2 Data Flow kuralları (J–P): Fork (K) ve Join (L) aynı verinin kopyalarını gösterir; bir veri akışı çıktığı process'e doğrudan geri dönemez (M). Data store'a giden ok update (delete/change), çıkan ok retrieve/use anlamındadır (N–O).",
+          "source": {
+            "file": "Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
+            "location": "Sayfa 26–27"
+          },
+          "isNew": true
+        },
+        {
+          "textTr": "TABLE 7-3 ileri kurallar (Q–T): Bileşik veri akışı bölünürken yeni veri eklenmez (Q). Girdiler çıktıları üretmeye yeterli olmalıdır (R). En alt seviyede hata/onay mesajları gibi istisnai akışlar eklenebilir (S). Çizgi kesişmesini önlemek için data store veya source/sink özel işaretle (double line / diagonal line) tekrarlanabilir (T).",
+          "source": {
+            "file": "Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
+            "location": "Sayfa 38"
+          },
+          "isNew": true
+        },
+        {
+          "textTr": "DFD çizim kılavuzları: Completeness (CASE repository/dictionary tanımı), Consistency, Timing (sistem hiç başlamamış ve hiç durmayacak gibi çizilir) ve Iterative Development.",
+          "source": {
+            "file": "Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
+            "location": "Sayfa 41–42"
+          },
+          "isNew": true
+        },
+        {
+          "textTr": "IBM Credit Corporation BPR örneği: Beş görev uzmanı grubu yerine tek uzman memur (generalist) ve tek bilgisayar sistemi kullanılmasıyla belge akışı sadeleştirildi ve aynı sürede daha az kişiyle 100 kat (100-fold, %100 değil) daha fazla sözleşme işlendi.",
+          "source": {
+            "file": "Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
+            "location": "Sayfa 49–52"
+          },
+          "isNew": true
+        },
+        {
+          "textTr": "Decision Table oluşturma 5 adımı: (1) Koşul ve değerlerini adlandır, (2) Tüm olası eylemleri adlandır, (3) Tüm olası kuralları listele, (4) Her kural için eylemleri tanımla, (5) Tabloyu sadeleştir. Payroll örneğinde maaşlı çalışan ('S') için Hours worked bir indifferent condition'dır.",
+          "source": {
+            "file": "Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
+            "location": "Sayfa 55–57"
+          },
+          "isNew": true
+        },
+        {
+          "textTr": "Pine Valley Furniture WebStore e-ticaret örneğinde JAD oturumu tamamlandıktan sonra sistem yapısı 6 üst düzey sürece sahip bir Level-0 DFD'ye çevrilmiştir.",
+          "source": {
+            "file": "Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
+            "location": "Sayfa 58–60"
+          },
+          "isNew": true
+        }
+      ]
     }
   ],
   "exercises": [
@@ -2326,6 +2575,206 @@ window.COURSE_DATA.cse414 = {
         "location": "Sayfa 57"
       },
       "isNew": false
+    },
+    {
+      "id": "cse414-ex-045",
+      "topic": "8. Structuring Systems Process Requirements (DFDs & Decision Tables)",
+      "type": "mcq",
+      "question": "Why are Data Flow Diagrams (DFDs) often preferred over traditional system flowcharts for modeling purely logical information flows?",
+      "options": [
+        "DFDs avoid premature physical design and use only four symbols instead of depicting specific computing equipment.",
+        "DFDs automatically generate executable database schemas and SQL triggers from flowchart symbols.",
+        "DFDs represent exact timing sequences, loops, and hardware clock cycles better than flowcharts.",
+        "DFDs restrict analysts to showing physical media names such as tape drives and paper forms."
+      ],
+      "correctAnswer": 0,
+      "explanationTr": "Flowchart'lar fazla fiziksel odaklı (too physically oriented) olmakla eleştirilir. DFD'ler belirli fiziksel bilgisayar donanımlarını gösteren sembollere dayanmadığı için erken fiziksel tasarım (premature physical design) sorununu önler ve yalnızca dört sembol içerdiğinden kullanımı daha kolaydır.",
+      "optionExplanationsTr": [
+        null,
+        "DFD mantıksal veri akışını modelleyen grafiksel bir araçtır; otomatik veritabanı şeması/SQL üretmez.",
+        "Kaynak, zamanlamanın (timing) DFD'lerde iyi temsil edilmediğini açıkça belirtir.",
+        "Fiziksel ortam adları yalnızca Current Physical DFD'de yer alır; mantıksal DFD'ler donanım/ortamdan bağımsızdır."
+      ],
+      "source": {
+        "file": "Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
+        "location": "Sayfa 13–14, 42"
+      },
+      "isNew": true
+    },
+    {
+      "id": "cse414-ex-046",
+      "topic": "8. Structuring Systems Process Requirements (DFDs & Decision Tables)",
+      "type": "mcq",
+      "question": "Which combination correctly describes a Context Diagram in structured systems analysis?",
+      "options": [
+        "Multiple processes numbered 1.0, 2.0, and 3.0 with all internal data stores explicitly drawn.",
+        "A single process labeled 0, external entities (sources/sinks), major data flows, and no data stores.",
+        "Only data stores connected directly to each other with verb-phrase labels on each store.",
+        "A primitive-level diagram showing every error message and confirmation notice inside Process 4.3."
+      ],
+      "correctAnswer": 1,
+      "explanationTr": "Context diagram sistemin en üst düzey görünümüdür: etiketi 0 olan tek bir process sembolü, dış varlıklar (sources/sinks) ve ana bilgi akışlarını içerir. Veri depoları kavramsal olarak tek sürecin içinde kabul edildiğinden context diagram'da gösterilmez.",
+      "optionExplanationsTr": [
+        "1.0, 2.0, 3.0 numaralı süreçler ve veri depoları Context Diagram'da değil Level-0 DFD'de gösterilir.",
+        null,
+        "Data store'lar doğrudan birbirine bağlanamaz ve isimleri verb phrase değil noun phrase olmalıdır.",
+        "Primitive seviye ve hata mesajları en alt seviye (Level-n) DFD'lere aittir."
+      ],
+      "source": {
+        "file": "Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
+        "location": "Sayfa 17, 19–20"
+      },
+      "isNew": true
+    },
+    {
+      "id": "cse414-ex-047",
+      "topic": "8. Structuring Systems Process Requirements (DFDs & Decision Tables)",
+      "type": "mcq",
+      "question": "In Table 7-2 of the Data Flow Diagramming Rules, what is a process that has only inputs and no outputs called?",
+      "options": [
+        "A miracle",
+        "A composite flow",
+        "A black hole",
+        "An indifferent stub"
+      ],
+      "correctAnswer": 2,
+      "explanationTr": "TABLE 7-2 Kural B'ye göre yalnızca girdisi olan ve hiç çıktısı olmayan bir process 'black hole' (kara delik) olarak adlandırılır ve yasaktır; yalnızca girdisi olan nesne bir sink olmalıdır.",
+      "optionExplanationsTr": [
+        "Miracle (Kural A), hiç girdisi olmadan yalnızca çıktı üreten process için kullanılır.",
+        "Composite flow, birden çok alt akışa bölünebilen bileşik veri akışıdır.",
+        null,
+        "Indifferent stub kaynakta geçen bir DFD terimi değildir (indifferent condition decision table terimidir)."
+      ],
+      "source": {
+        "file": "Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
+        "location": "Sayfa 25"
+      },
+      "isNew": true
+    },
+    {
+      "id": "cse414-ex-048",
+      "topic": "8. Structuring Systems Process Requirements (DFDs & Decision Tables)",
+      "type": "mcq",
+      "question": "Which direct connection IS permitted on a valid Data Flow Diagram according to Table 7-2?",
+      "options": [
+        "Directly from one data store to another data store without a process.",
+        "Directly from an external source to an internal data store without a process.",
+        "Directly from an external source to an external sink without a process.",
+        "Between a process and a data store (one arrow per direction) to read or update data."
+      ],
+      "correctAnswer": 3,
+      "explanationTr": "TABLE 7-2'ye göre data store ↔ data store (D), source → data store (E) ve source → sink (H) doğrudan bağlantıları yasaktır; arada mutlaka bir process olmalıdır. Process ile data store arasındaki veri akışı ise okuma/güncelleme için geçerlidir (J, N, O).",
+      "optionExplanationsTr": [
+        "Kural D'ye göre veri bir data store'dan diğerine doğrudan taşınamaz; process gerekir.",
+        "Kural E'ye göre dış bir kaynaktan data store'a doğrudan veri yazılamaz; process gerekir.",
+        "Kural H'ye göre dış kaynaktan dış alıcıya (sink) doğrudan veri akışı çizilemez; sistemle ilgiliyse process gerekir.",
+        null
+      ],
+      "source": {
+        "file": "Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
+        "location": "Sayfa 25–27"
+      },
+      "isNew": true
+    },
+    {
+      "id": "cse414-ex-049",
+      "topic": "8. Structuring Systems Process Requirements (DFDs & Decision Tables)",
+      "type": "mcq",
+      "question": "A Context Diagram has 1 input and 1 output for Process 0, whereas its Level-0 DFD shows 2 inputs and 1 output. What does this violate?",
+      "options": [
+        "Balancing (the Conservation Principle)",
+        "Data store naming conventions",
+        "Indifferent condition simplification",
+        "IBM Credit generalist design"
+      ],
+      "correctAnswer": 0,
+      "explanationTr": "Balancing (Conservation Principle) kuralına göre bir DFD daha alt seviyeye ayrıştırıldığında girdi ve çıktı sayısı korunmalıdır. Context diagram'da 1 girdi / 1 çıktı varken Level-0'da 2 girdi / 1 çıktı olması diyagramın dengesiz (unbalanced) olduğunu gösterir.",
+      "optionExplanationsTr": [
+        null,
+        "Bu hata data store adlandırmasıyla değil üst/alt seviye girdi-çıktı sayısıyla ilgilidir.",
+        "Indifferent condition decision table kavramıdır.",
+        "IBM Credit BPR iş süreci yeniden tasarımı örneğidir."
+      ],
+      "source": {
+        "file": "Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
+        "location": "Sayfa 33–35"
+      },
+      "isNew": true
+    },
+    {
+      "id": "cse414-ex-050",
+      "topic": "8. Structuring Systems Process Requirements (DFDs & Decision Tables)",
+      "type": "mcq",
+      "question": "According to Table 7-3 (Advanced DFD Rules), how can an analyst avoid crossing data flow lines across a crowded diagram?",
+      "options": [
+        "By removing all external entities from the Level-0 diagram.",
+        "By repeating a data store or source/sink using an additional marker such as a double line or diagonal corner line.",
+        "By connecting two data stores directly to bypass intermediate processes.",
+        "By turning data flows into bidirectional dashed arrows with verb phrases."
+      ],
+      "correctAnswer": 1,
+      "explanationTr": "TABLE 7-3 Kural T'ye göre veri akışı çizgilerinin kesişmesini önlemek için data store veya source/sink tekrarlanabilir. Tekrarlanan sembolü belirtmek için data store orta dikey çizgisinde çift çizgi (double line) veya sink/source köşesinde diyagonal çizgi (diagonal line) kullanılır.",
+      "optionExplanationsTr": [
+        "Dış varlıkları kaldırmak Balancing ve Completeness kurallarını ihlal eder.",
+        null,
+        "Kural D'ye göre data store'lar doğrudan birbirine bağlanamaz.",
+        "Kaynakta kesikli çift yönlü fiil etiketli ok yöntemi yoktur; veri akışları noun phrase alır."
+      ],
+      "source": {
+        "file": "Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
+        "location": "Sayfa 38"
+      },
+      "isNew": true
+    },
+    {
+      "id": "cse414-ex-051",
+      "topic": "8. Structuring Systems Process Requirements (DFDs & Decision Tables)",
+      "type": "mcq",
+      "question": "In the IBM Credit Corporation BPR case study, what was the dramatic outcome of replacing five specialist groups with generalists supported by a single computer system?",
+      "options": [
+        "It doubled the number of contracts handled (a 100 percent increase).",
+        "It increased paperwork transfers between specialists to prevent lost documents.",
+        "It enabled handling 100 times more contracts (100-fold) in the same time with fewer people.",
+        "It eliminated the need for specialists even on non-routine, exceptional cases."
+      ],
+      "correctAnswer": 2,
+      "explanationTr": "Slaytta özellikle '100 percent' (yalnızca ikiye katlama) değil '100-fold' (100 kat) vurgulanır: belge akışı sadeleşti ve aynı sürede daha az kişiyle 100 kat daha fazla sözleşme işlenebildi.",
+      "optionExplanationsTr": [
+        "Slayt özellikle %100 artış (ikiye katlama) olmadığını, 100 kat (100-fold) artış sağlandığını vurgular.",
+        "BPR sonrası dokümantasyon akışı azaldı ve belgelerin kaybolma ihtimali ciddi ölçüde düştü.",
+        null,
+        "Rutin dışı/farklı istisnai durumlar için hâlâ uzmanlar (specialists) tutulmuştur."
+      ],
+      "source": {
+        "file": "Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
+        "location": "Sayfa 50, 52"
+      },
+      "isNew": true
+    },
+    {
+      "id": "cse414-ex-052",
+      "topic": "8. Structuring Systems Process Requirements (DFDs & Decision Tables)",
+      "type": "mcq",
+      "question": "In the payroll Decision Table (Figure 7-18), salaried employees ('S') receive their base salary whether Hours worked is <40, 40, or >40. What is 'Hours worked' for Rules 1, 3, and 5?",
+      "options": [
+        "An action stub",
+        "A primitive process",
+        "A composite data flow",
+        "An indifferent condition"
+      ],
+      "correctAnswer": 3,
+      "explanationTr": "Bir koşulun değeri iki veya daha fazla kuralda hangi eylemin yapılacağını etkilemiyorsa bu koşula 'indifferent condition' denir. Rules 1, 3 ve 5'te (maaşlı çalışan 'S') Hours worked değeri ne olursa olsun 'Pay base salary' eylemi değişmez.",
+      "optionExplanationsTr": [
+        "Action stub, sonuç olarak yapılacak eylemlerin listelendiği bölümdür (ör. Pay base salary).",
+        "Primitive process bir DFD kavramıdır, decision table öğesi değildir.",
+        "Composite data flow üst seviye DFD'de bölünebilen veri akışıdır.",
+        null
+      ],
+      "source": {
+        "file": "Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
+        "location": "Sayfa 54–56"
+      },
+      "isNew": true
     }
   ],
   "exams": [
@@ -2336,108 +2785,108 @@ window.COURSE_DATA.cse414 = {
       "totalPoints": 100,
       "questions": [
         {
-          "id": "cse414-e1-q01",
+          "id": "cse414-e1-q01-v2",
           "type": "mcq",
-          "topic": "Sources of Software & Outsourcing",
+          "topic": "Process Modeling & SDLC Deliverables",
           "points": 4,
-          "question": "A regional hospital group decides that building custom IT systems is not a core competency and hires an external IT services firm to reduce time to market and leverage economies of scale. Which software acquisition practice is being applied?",
+          "question": "Which deliverable in structured process modeling is technology-independent and shows the data flows, structure, and functional requirements of the proposed system?",
           "options": [
-            "Ad hoc software reuse",
-            "Outsourcing",
-            "Open-source community licensing",
-            "Turnkey acquisition of a horizontal office suite"
+            "DFDs of the current physical system",
+            "DFDs of the new logical system",
+            "System hardware flowchart",
+            "Physical deployment topology"
           ],
           "correctIndex": 1,
-          "explanationTr": "Outsourcing, bilişim sistemleri uygulamalarının veya operasyonlarının bir kısmının ya da tamamının sorumluluğunu maliyet etkinliği, ölçek ekonomisi, zaman tasarrufu ve temel dışı faaliyet (non-core activity) gerekçeleriyle dış firmaya devretmektir.",
+          "explanationTr": "New logical system DFD'leri teknolojiden bağımsızdır (technology independent) ve yeni sistemin veri akışlarını, yapısını ve işlevsel gereksinimlerini gösterir.",
           "optionExplanationsTr": [
-            "Ad hoc reuse, bireysel geliştiricilerin kural olmaksızın eski bileşenleri yeniden kullanmasıdır; sistemlerin dış firmaya devri değildir.",
+            "Current physical DFD mevcut sistemin kullandığı teknolojiyi ve fiziksel ortamları yansıtır.",
             null,
-            "Open-source yazılım kaynak kodlu ve ücretsiz topluluk yazılımlarıdır; dış firmaya sözleşmeli sorumluluk devri olan outsourcing'den farklıdır.",
-            "Turnkey office suite (ör. MS Word) genel amaçlı hazır pakettir; özel sistem geliştirmenin dış firmaya devrini ifade etmez."
+            "System flowchart fiziksel bilgisayar donanımlarını gösterir, teknolojiden bağımsız değildir.",
+            "Physical deployment topology kaynakta bu başlık altında tanımlanan bir DFD çıktısı değildir."
           ],
           "source": {
-            "file": "WEEK_3_Lecture #2.pptx",
-            "location": "Slayt 7, 9"
+            "file": "Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
+            "location": "Sayfa 9, 12, 40"
           },
-          "isNew": false
+          "isNew": true
         },
         {
-          "id": "cse414-e1-q02",
+          "id": "cse414-e1-q02-v2",
           "type": "mcq",
-          "topic": "Packaged Software vs. ERP",
+          "topic": "DFD Symbols & Naming Standards",
           "points": 4,
-          "question": "A distributor runs separate turnkey packages for sales, warehouse inventory, and general ledger accounting, forcing staff to re-enter transactions across three disconnected databases. Which software source directly resolves this issue through a single repository of data?",
+          "question": "Which pair of standard DFD symbol sets is explicitly compared in Lecture #9, each containing four symbols?",
           "options": [
-            "A standalone horizontal word processor",
-            "Three separate open-source desktop utilities",
-            "A non-customizable turnkey billing tool",
-            "Enterprise solutions software (ERP)"
+            "UML Sequence and BPMN Pools",
+            "DeMarco & Yourdon and Gane & Sarson",
+            "Pert & CPM and Gantt Charts",
+            "Entity-Relationship and Statecharts"
+          ],
+          "correctIndex": 1,
+          "explanationTr": "Slaytlarda FIGURE 7-2 ile karşılaştırılan iki standart DFD sembol kümesi DeMarco & Yourdon ve Gane & Sarson'dur; ikisi de aynı dört kavramı temsil eder.",
+          "optionExplanationsTr": [
+            "UML Sequence ve BPMN Pools bu sunumda karşılaştırılan DFD sembol setleri değildir.",
+            null,
+            "PERT/CPM ve Gantt proje yönetimi araçlarıdır, DFD sembol seti değildir.",
+            "E-R ve Statecharts farklı modelleme teknikleridir; dört DFD sembol seti değildir."
+          ],
+          "source": {
+            "file": "Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
+            "location": "Sayfa 15"
+          },
+          "isNew": true
+        },
+        {
+          "id": "cse414-e1-q03-v2",
+          "type": "mcq",
+          "topic": "DFD Diagramming Rules (Table 7-2)",
+          "points": 4,
+          "question": "An analyst draws a DFD process labeled 'Customer Invoice' that accepts two inputs but produces zero outputs. Which TWO Table 7-2 rules are violated?",
+          "options": [
+            "Rule D (store-to-store) and Rule H (source-to-sink)",
+            "Rule B (black hole — inputs only) and Rule C (process must use a verb phrase label)",
+            "Rule E (source-to-store) and Rule F (store-to-sink)",
+            "Rule A (miracle — outputs only) and Rule G (data store must use a noun phrase label)"
+          ],
+          "correctIndex": 1,
+          "explanationTr": "Sadece girdisi olan process Kural B'yi ('black hole') ihlal eder; ayrıca bir process adı 'Customer Invoice' gibi noun phrase değil verb phrase olmalıdır (Kural C).",
+          "optionExplanationsTr": [
+            "Kural D ve H veri deposu/dış varlık arası doğrudan bağlantılarla ilgilidir.",
+            null,
+            "Kural E ve F dış varlık ile veri deposu arasındaki doğrudan akışları yasaklar.",
+            "Kural A çıktısı olup girdisi olmayan 'miracle' durumudur; Kural G ise data store içindir."
+          ],
+          "source": {
+            "file": "Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
+            "location": "Sayfa 25"
+          },
+          "isNew": true
+        },
+        {
+          "id": "cse414-e1-q04-v2",
+          "type": "mcq",
+          "topic": "Decision Tables & Procedure",
+          "points": 4,
+          "question": "Which sequence matches the five-step procedure for creating a Decision Table listed in Lecture #9?",
+          "options": [
+            "List actions -> delete rules -> draw context DFD -> name conditions -> split flows",
+            "Draw Level-0 DFD -> run gap analysis -> write SQL -> name stubs -> validate",
+            "Simplify the table -> list rules -> define actions -> name conditions -> name actions",
+            "Name conditions and values -> name all possible actions -> list all possible rules -> define actions for each rule -> simplify the table"
           ],
           "correctIndex": 3,
-          "explanationTr": "Enterprise Resource Planning (ERP) sistemleri geleneksel iş fonksiyonlarını tek bir veri deposu (single repository) etrafında modüller halinde birleştirerek satış, envanter ve finans arasında kesintisiz veri akışı sağlar.",
+          "explanationTr": "Sayfa 57'deki beş adımlı Decision Table oluşturma sırası: koşulları/değerleri adlandır, olası eylemleri adlandır, olası kuralları listele, her kural için eylemleri tanımla ve tabloyu sadeleştir.",
           "optionExplanationsTr": [
-            "Genel kullanıcıya hitap eden yatay ofis yazılımları satış, envanter ve muhasebe işlemlerini bütünleştirmez.",
-            "Bağlantısız açık kaynak araçları ortak bir veri deposu etrafında bütünleşik kurumsal işlem akışı sunmaz.",
-            "Turnkey araçlar özelleştirilemez ve tekil işlev sunar; fonksiyonel sınırları aşan tek veri deposu sağlamaz.",
+            "Context DFD çizmek veya veri akışı bölmek Decision Table oluşturma adımı değildir.",
+            "Gap analysis ve SQL yazmak bu 5 adımlık prosedürde yer almaz.",
+            "Tabloyu sadeleştirme ilk adım değil son (beşinci) adımdır.",
             null
           ],
           "source": {
-            "file": "WEEK_3_Lecture #2.pptx",
-            "location": "Slayt 16"
+            "file": "Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
+            "location": "Sayfa 57"
           },
-          "isNew": false
-        },
-        {
-          "id": "cse414-e1-q03",
-          "type": "mcq",
-          "topic": "Cloud Computing Trade-offs",
-          "points": 4,
-          "question": "A startup considers adopting a cloud-based CRM platform (SaaS) to launch faster without hiring internal infrastructure engineers. Management worries about data privacy, service uptime, and industry regulations. How should this option be evaluated?",
-          "options": [
-            "It guarantees zero reliability or security risk because a third party operates the servers.",
-            "It speeds access and lowers internal IT staffing needs, but introduces security, reliability, and regulatory compliance concerns.",
-            "It prevents companies from paying via monthly or yearly subscription licenses.",
-            "It requires building and maintaining full server rooms inside the startup's office."
-          ],
-          "correctIndex": 1,
-          "explanationTr": "Cloud computing (ör. Salesforce.com SaaS) iç BT personeli ihtiyacını azaltıp hızlı erişim ve düşük maliyet sunarken; güvenlik (security), güvenilirlik (reliability) ve mevzuat uyumu (regulation compliance) riskleri doğurur.",
-          "optionExplanationsTr": [
-            "Slayt 20, bulut bilişimin security, reliability ve compliance endişelerini beraberinde getirdiğini açıkça belirtir.",
-            null,
-            "Bulut bilişim tam olarak pay-per-use veya aylık/yıllık lisans modelleriyle sunulur.",
-            "Bulut bilişimin temel avantajı müşterinin kendi bilişim altyapısına yatırım yapmak zorunda kalmamasıdır."
-          ],
-          "source": {
-            "file": "WEEK_3_Lecture #2.pptx",
-            "location": "Slayt 18–20"
-          },
-          "isNew": false
-        },
-        {
-          "id": "cse414-e1-q04",
-          "type": "mcq",
-          "topic": "Evaluating Off-the-Shelf Software",
-          "points": 4,
-          "question": "While comparing three commercial payroll packages, an analyst notices that one vendor frequently lags behind major operating system upgrades and faces financial instability. Which evaluation criterion from Lecture #2 flags this threat?",
-          "options": [
-            "Documentation quality",
-            "Viability of vendor",
-            "Ease of installation",
-            "Response time"
-          ],
-          "correctIndex": 1,
-          "explanationTr": "Viability of vendor (tedarikçi sürdürülebilirliği), tedarikçinin yazılımı işletim sistemi ve donanım değişikliklerine göre sürekli güncelleyip uyarlayabileceğini değerlendiren kriterdir.",
-          "optionExplanationsTr": [
-            "Documentation, kullanıcı kılavuzu ve teknik belgelerin anlaşılırlığını ve güncelliğini değerlendirir.",
-            null,
-            "Ease of installation, paketin kurulup çalışır hale getirilmesinin zorluk derecesidir.",
-            "Response time, yazılımın etkileşimli oturumlarda kullanıcı isteklerine ne kadar hızlı yanıt verdiğini ölçer."
-          ],
-          "source": {
-            "file": "WEEK_3_Lecture #2.pptx",
-            "location": "Slayt 25"
-          },
-          "isNew": false
+          "isNew": true
         },
         {
           "id": "cse414-e1-q05",
@@ -2994,82 +3443,82 @@ window.COURSE_DATA.cse414 = {
       "totalPoints": 100,
       "questions": [
         {
-          "id": "cse414-e2-q01",
+          "id": "cse414-e2-q01-v2",
           "type": "mcq",
-          "topic": "Global Outsourcing & Nearshoring",
+          "topic": "DFD Components & Concepts",
           "points": 4,
-          "question": "A North American firm wants lower labor costs for custom application maintenance while keeping developers in the same time zone to ease daily coordination. Which outsourcing approach described in Lecture #2 fits this goal?",
+          "question": "In DFD terminology, which symbol represents 'data at rest' inside the system boundary?",
           "options": [
-            "Horizontal prepackaged software",
-            "Turnkey hardware-as-a-service",
-            "Designed corporate reuse office",
-            "Nearshoring"
+            "Process",
+            "Data store",
+            "Source/sink",
+            "Data flow"
           ],
-          "correctIndex": 3,
-          "explanationTr": "Slayt 10'a göre bazı ABD firmaları düşük iş gücü maliyeti ile aynı saat dilimini (same time zone) birleştirmek için nearshoring yaklaşımına geçmektedir.",
+          "correctIndex": 1,
+          "explanationTr": "Sayfa 16'ya göre Data store, sistem içindeki durağan veriyi ('data at rest') temsil eder.",
           "optionExplanationsTr": [
-            "Horizontal paket yazılım (ör. Microsoft Office) genel amaçlı hazır üründür; saat dilimi eşleşmeli dış kaynak modeli değildir.",
-            "HaaS bulut üzerinden donanım altyapısı sağlar; aynı saat diliminde yazılım bakım ekibi kurmayı tanımlamaz.",
-            "Designed reuse iç yazılım bileşenlerinin yeniden kullanımını yönetir; dış ülkelere iş devrini açıklamaz.",
-            null
+            "Process, veri üzerinde gerçekleştirilen işi veya eylemleri temsil eder.",
+            null,
+            "Source/sink, sistem dışındaki veri kaynağı veya hedefidir (external entity).",
+            "Data flow, verinin hareketini gösteren oklardır."
           ],
           "source": {
-            "file": "WEEK_3_Lecture #2.pptx",
-            "location": "Slayt 10"
+            "file": "Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
+            "location": "Sayfa 16"
           },
-          "isNew": false
+          "isNew": true
         },
         {
-          "id": "cse414-e2-q02",
+          "id": "cse414-e2-q02-v2",
           "type": "mcq",
-          "topic": "Table 2-2 Software Source Selection",
+          "topic": "DFD Decomposition & Numbering",
           "points": 4,
-          "question": "According to Table 2-2 (Comparison of Six Different Sources of Software Components), when should an organization choose OPEN-SOURCE software over other sources?",
+          "question": "If Process 4.3 on a Level-1 DFD is decomposed into three subprocesses on a Level-2 DFD, how should those subprocesses be numbered?",
           "options": [
-            "When the supported task is generic and cost is an issue",
-            "When the system must be built completely from scratch by internal staff with unlimited budget",
-            "When instant cloud-hosted access is needed with almost no internal IT staff",
-            "When a custom solution cannot be built internally and requires dedicated external contracting"
+            "4.3.1, 4.3.2, and 4.3.3",
+            "4.4, 4.5, and 4.6",
+            "4.0.1, 4.0.2, and 4.0.3",
+            "1.0, 2.0, and 3.0"
           ],
           "correctIndex": 0,
-          "explanationTr": "Table 2-2'ye göre open-source software, desteklenen görev genel (generic) olduğunda ve maliyet (cost) önemli bir kısıt oluşturduğunda tercih edilir.",
+          "explanationTr": "Hoosier Burger Level-2 örneğinde (FIGURE 7-9) Process 4.3 alt süreçleri 4.3.1, 4.3.2 biçiminde numaralandırılır.",
           "optionExplanationsTr": [
             null,
-            "Bu koşul Table 2-2'de in-house developers için belirtilir; açık kaynak maliyet odaklı genel görevler içindir.",
-            "Table 2-2 bu durumu cloud computing için tanımlar.",
-            "Bu koşul IT services firms için tanımlanır."
+            "4.4, 4.5, 4.6 aynı seviyedeki (Level-1) kardeş süreç numaralarıdır.",
+            "4.0.1 formatı kaynakta kullanılan hiyerarşik numaralandırmaya uymaz.",
+            "1.0, 2.0, 3.0 Level-0 DFD'deki ana süreç numaralarıdır."
           ],
           "source": {
-            "file": "WEEK_3_Lecture #2.pptx",
-            "location": "Slayt 23"
+            "file": "Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
+            "location": "Sayfa 31–32"
           },
-          "isNew": false
+          "isNew": true
         },
         {
-          "id": "cse414-e2-q03",
+          "id": "cse414-e2-q03-v2",
           "type": "mcq",
-          "topic": "Horizontal vs. Vertical Packages",
+          "topic": "DFD Rules: Miracle & Self-Loop",
           "points": 4,
-          "question": "In Lecture #2's discussion of prepackaged software producers, what distinguishes a 'vertical' packaged application from a 'horizontal' packaged application?",
+          "question": "A student draws a process with no inputs that creates a 'Monthly Sales Summary' output, and another process whose output arrow loops directly back into itself. Which Table 7-2 rules are broken?",
           "options": [
-            "Vertical applications are always open source, whereas horizontal applications are always custom-built.",
-            "Vertical applications run only on mainframes, whereas horizontal applications run only on smartphones.",
-            "Vertical applications target specific narrow industries or audiences, whereas horizontal applications serve the general public.",
-            "Horizontal applications can never be sold in suites such as Microsoft Office."
+            "Rules N and O (data store read/update)",
+            "Rules K and L (fork and join)",
+            "Rule A (miracle) and Rule M (a data flow cannot go directly back to the same process it leaves)",
+            "Rule G and Rule I (noun phrase labels)"
           ],
           "correctIndex": 2,
-          "explanationTr": "Slayt 15 konuşmacı notuna göre Microsoft Office gibi genel kullanıcıya hitap eden paketler horizontal, daha dar ve sektörel kitlelere yönelik paketler ise vertical application olarak adlandırılır.",
+          "explanationTr": "Girdisiz çıktı üreten process 'miracle' (Kural A) ve bir veri akışının çıktığı process'e doğrudan geri dönmesi Kural M ihlalidir.",
           "optionExplanationsTr": [
-            "Her iki tür de ticari hazır paket (prepackaged) olabilir; ayrım kaynak kodu değil hedef kitledir.",
-            "Slayt 14 paket yazılımların mikrobilgisayarlardan mainframe'lere kadar tüm boyutlarda çalışabileceğini belirtir.",
+            "N ve O kuralları data store'a giren/çıkan akışların anlamını tanımlar.",
+            "K ve L kuralları fork ve join sırasında aynı verinin kopyalanmasını düzenler.",
             null,
-            "Tam tersine Microsoft Office (Word, Excel, PowerPoint) slaytta horizontal application örneği olarak verilir."
+            "G ve I kuralları data store ve source/sink etiketlerinin noun phrase olmasını ister."
           ],
           "source": {
-            "file": "WEEK_3_Lecture #2.pptx",
-            "location": "Slayt 13–15"
+            "file": "Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
+            "location": "Sayfa 25–27"
           },
-          "isNew": false
+          "isNew": true
         },
         {
           "id": "cse414-e2-q04",
@@ -3098,30 +3547,30 @@ window.COURSE_DATA.cse414 = {
           "isNew": false
         },
         {
-          "id": "cse414-e2-q05",
+          "id": "cse414-e2-q05-v2",
           "type": "mcq",
-          "topic": "Three Steps of Software Reuse",
+          "topic": "Four Types of DFDs",
           "points": 4,
-          "question": "A development team created a reusable payment module and uploaded it to a shared repository, properly labeled and cataloged so other teams can locate it. Which reuse step from Lecture #2 did the team just complete?",
+          "question": "Which DFD type removes physical aspects as much as possible to reduce the EXISTING system down to data and the processes that transform them?",
           "options": [
-            "Abstraction",
-            "Storage",
-            "Recontextualization",
-            "Nearshoring"
+            "New Physical DFD",
+            "Current Physical DFD",
+            "New Logical DFD",
+            "Current Logical DFD"
           ],
-          "correctIndex": 1,
-          "explanationTr": "Slayt 36'ya göre reuse'un 3 adımı Abstraction (tasarım), Storage (etiketleme/kataloglama ile erişime açma) ve Recontextualization (anlaşılabilir kılma) olup burada anlatılan Storage'dır.",
+          "correctIndex": 3,
+          "explanationTr": "Current Logical DFD, mevcut sistemin fiziksel yönlerini mümkün olduğunca kaldırarak yalnızca veriyi ve onu dönüştüren süreçleri gösterir.",
           "optionExplanationsTr": [
-            "Abstraction, yeniden kullanılabilir yazılım parçasının tasarlanması (ilk) adımıdır.",
-            null,
-            "Recontextualization, geliştiricilerin depodaki varlığı anlayıp kullanabilmesi (dokümantasyon/kullanım) adımıdır.",
-            "Nearshoring bir yazılım reuse adımı değil, dış kaynak kullanım stratejisidir."
+            "New Physical DFD, yeni sistemin fiziksel uygulamasını temsil eder.",
+            "Current Physical DFD teknoloji (insan/sistem) ve fiziksel ortam adlarını korur.",
+            "New Logical DFD yeni işlevler ekler ve eskimiş işlevleri kaldırır; mevcut sistemi değil yeni sistemi modeller.",
+            null
           ],
           "source": {
-            "file": "WEEK_3_Lecture #2.pptx",
-            "location": "Slayt 36"
+            "file": "Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
+            "location": "Sayfa 39–40"
           },
-          "isNew": false
+          "isNew": true
         },
         {
           "id": "cse414-e2-q06",
@@ -3652,108 +4101,108 @@ window.COURSE_DATA.cse414 = {
       "totalPoints": 100,
       "questions": [
         {
-          "id": "cse414-e3-q01",
+          "id": "cse414-e3-q01-v2",
           "type": "mcq",
-          "topic": "IT Services Firms vs. Packaged Providers",
+          "topic": "Hoosier Burger Context Diagram",
           "points": 4,
-          "question": "According to Table 2-1 in Lecture #2, which group of leading firms specializes primarily in IT Services (developing custom information systems for internal use and running applications for clients)?",
+          "question": "In the Hoosier Burger food-ordering system context diagram (Figure 7-4), how many processes and how many data stores are shown?",
           "options": [
-            "Accenture, Computer Sciences Corporation (CSC), IBM, and HP",
-            "Amazon.com and Salesforce.com exclusively",
-            "Intuit, Microsoft, Oracle, SAP AG, and Symantec",
-            "SourceForge.net exclusively"
+            "One process (labeled 0) and zero data stores",
+            "Four processes and three data stores",
+            "Three processes and one data store",
+            "Zero processes and four data stores"
           ],
           "correctIndex": 0,
-          "explanationTr": "Table 2-1'e göre IT Services kategorisindeki örnek firmalar Accenture, Computer Sciences Corporation (CSC), IBM ve HP'dir.",
+          "explanationTr": "Sayfa 19'a göre Hoosier Burger context diagram'ında yalnızca 1 process (etiketi 0), 0 data store, 4 data flow ve 3 source/sink bulunur.",
           "optionExplanationsTr": [
             null,
-            "Amazon.com ve Salesforce.com Table 2-1'de Cloud Computing kategorisinde gösterilir.",
-            "Table 2-1 bu firmaları Packaged Software Providers kategorisinde listeler.",
-            "SourceForge.net Table 2-1'de Open Source kategorisinin örneğidir."
+            "4 process / 3 data store context diagram'a aykırıdır; context diagram tek process içerir.",
+            "Data store'lar context diagram'da asla gösterilmez.",
+            "Sıfır process içeren bir context diagram sistemin kendisini temsil edemeyeceği için geçersizdir."
           ],
           "source": {
-            "file": "WEEK_3_Lecture #2.pptx",
-            "location": "Slayt 11–12"
+            "file": "Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
+            "location": "Sayfa 19–20"
           },
-          "isNew": false
+          "isNew": true
         },
         {
-          "id": "cse414-e3-q02",
+          "id": "cse414-e3-q02-v2",
           "type": "mcq",
-          "topic": "ERP Benefits and Risks",
+          "topic": "DFD Rules: Fork & Join",
           "points": 4,
-          "question": "Which trade-off accurately reflects adopting an Enterprise Resource Planning (ERP) system rather than building small isolated departmental tools?",
+          "question": "According to Table 7-2 Rules K and L, what do a 'fork' and a 'join' in a DFD data flow indicate?",
           "options": [
-            "Implementation is effortless and requires no vendor consultants or process changes.",
-            "ERP systems can never integrate accounting, sales, and inventory modules.",
-            "Each department keeps a completely separate duplicate database to maximize maintenance work.",
-            "A single repository gives consistent data and less maintenance, but implementation is complex and may require altering business processes."
+            "Different, unrelated data items merging or splitting arbitrarily without naming.",
+            "Exactly the same data (copies) going to multiple destinations (fork) or coming from multiple origins to a common location (join).",
+            "Direct transfer of records from one data store to another without a process.",
+            "Sequential timing loops executed every second."
+          ],
+          "correctIndex": 1,
+          "explanationTr": "Kural K (fork) aynı verinin farklı kopyalarının iki veya daha fazla konuma gittiğini; Kural L (join) ise aynı verinin iki veya daha fazla kaynaktan ortak bir konuma geldiğini belirtir.",
+          "optionExplanationsTr": [
+            "Figure 7-6'da görüldüğü gibi fork/join sırasında A ve B gibi farklı veriler değil aynı veri (A ve A) kullanılır.",
+            null,
+            "Kural D'ye göre data store'lar doğrudan birbirine bağlanamaz.",
+            "DFD zamanlama döngülerini temsil etmez."
+          ],
+          "source": {
+            "file": "Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
+            "location": "Sayfa 26–27"
+          },
+          "isNew": true
+        },
+        {
+          "id": "cse414-e3-q03-v2",
+          "type": "mcq",
+          "topic": "DFD Splitting & Advanced Rules",
+          "points": 4,
+          "question": "When splitting a composite data flow at a higher level into component subflows at a lower level (Table 7-3 Rule Q), which requirement MUST hold?",
+          "options": [
+            "New undocumented data elements should be added so the lower level looks richer.",
+            "At least one component of the composite flow must be deleted for simplicity.",
+            "No new data can be added, and all data in the composite flow must be accounted for in one or more subflows.",
+            "Only error messages may be included in the disaggregated subflows."
+          ],
+          "correctIndex": 2,
+          "explanationTr": "TABLE 7-3 Kural Q'ya göre bileşik veri akışı alt seviyede bölündüğünde yeni veri eklenemez ve bileşik akıştaki tüm veriler bir veya daha fazla alt akışta karşılık bulmalıdır.",
+          "optionExplanationsTr": [
+            "Alt seviyede belgelenmemiş yeni veri eklemek Balancing ve Kural Q ilkelerini doğrudan ihlal eder.",
+            "Veri silmek bilgi kaybına ve dengesizliğe yol açar.",
+            null,
+            "İstisnai hata/onay akışları Kural S'ye göre en alt seviyede ayrıca eklenebilir; alt akışlar yalnızca hata mesajlarından oluşmaz."
+          ],
+          "source": {
+            "file": "Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
+            "location": "Sayfa 36–38"
+          },
+          "isNew": true
+        },
+        {
+          "id": "cse414-e3-q04-v2",
+          "type": "mcq",
+          "topic": "Stopping Decomposition Rules",
+          "points": 4,
+          "question": "Which condition indicates that an analyst SHOULD stop decomposing a DFD to lower levels?",
+          "options": [
+            "Each process still combines five unrelated database tables and three user menus.",
+            "The diagram still has only a single Process 0 symbol.",
+            "Users request even finer procedural breakdowns of every calculation.",
+            "Each process has been reduced to a single decision, calculation, or database operation, and each data store represents a single entity."
           ],
           "correctIndex": 3,
-          "explanationTr": "Slayt 16'ya göre ERP tek veri deposu ve modül esnekliği ile daha tutarlı veri ve düşük bakım sağlar; ancak kurulumu çok karmaşıktır ve işletmenin iş süreçlerini değiştirmesini gerektirebilir.",
+          "explanationTr": "Sayfa 44'teki decomposition durdurma kurallarına göre her process tek bir karar, hesaplama veya veritabanı işlemine indirgendiğinde ve her data store tek bir varlığa ait veriyi temsil ettiğinde ayrıştırma durdurulur.",
           "optionExplanationsTr": [
-            "Slayt 16–17 ve Table 2-2, ERP kurulumlarının çok karmaşık olduğunu, çoğunlukla danışman/tedarikçi desteği gerektirdiğini ve iş süreçlerinin değişebileceğini belirtir.",
-            "ERP'nin tanımı zaten bu geleneksel iş fonksiyonlarını modüller halinde bütünleştirmektir.",
-            "ERP'nin temel avantajı tek veri deposu (single repository) sayesinde tutarlılık ve düşük bakımdır.",
+            "Beş ilgisiz tablo ve üç menü içeren süreç henüz primitive seviyeye inmemiştir.",
+            "Tek Process 0 yalnızca en üst düzey Context Diagram'dır.",
+            "Kullanıcının daha fazla ayrıntı istemesi durdurma değil devam etme nedenidir.",
             null
           ],
           "source": {
-            "file": "WEEK_3_Lecture #2.pptx",
-            "location": "Slayt 16, 23"
+            "file": "Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
+            "location": "Sayfa 44–45"
           },
-          "isNew": false
-        },
-        {
-          "id": "cse414-e3-q03",
-          "type": "mcq",
-          "topic": "Open-Source Revenue Models",
-          "points": 4,
-          "question": "Because open-source software such as Linux, MySQL, and Firefox is freely available including source code, how do organizations typically generate revenue from it according to Lecture #2?",
-          "options": [
-            "By prohibiting users from inspecting or modifying the underlying source code",
-            "By providing maintenance/services or selling a more featured version of the free software",
-            "By relying exclusively on paper-based trade publication advertising",
-            "By charging mandatory royalties on every line of community source code redistributed"
-          ],
-          "correctIndex": 1,
-          "explanationTr": "Slayt 21'e göre açık kaynak dünyasında gelir, bakım ve destek hizmetleri (maintenance/services) sunarak veya ücretsiz yazılımın daha gelişmiş/özellikli sürümünü satarak elde edilir.",
-          "optionExplanationsTr": [
-            "Açık kaynağın temel özelliği kaynak koduna serbestçe erişim sağlanmasıdır.",
-            null,
-            "Slayt 21 gelir modellerini bakım/hizmet sunmak ve daha özellikli sürüm satmak olarak belirtir.",
-            "Açık kaynak ürünler genellikle ücretsizdir ve GNU gibi lisanslarla yönetilir; bu model slaytta yer almaz."
-          ],
-          "source": {
-            "file": "WEEK_3_Lecture #2.pptx",
-            "location": "Slayt 21"
-          },
-          "isNew": false
-        },
-        {
-          "id": "cse414-e3-q04",
-          "type": "mcq",
-          "topic": "Evaluating Off-the-Shelf Software Criteria",
-          "points": 4,
-          "question": "An interactive point-of-sale package is customizable and well-documented, yet cashiers complain it takes several seconds to display item prices after scanning a barcode. Which evaluation criterion is failing?",
-          "options": [
-            "Documentation",
-            "Ease of installation",
-            "Response time",
-            "Flexibility"
-          ],
-          "correctIndex": 2,
-          "explanationTr": "Slayt 27'ye göre Response time, etkileşimli bir oturumda yazılım paketinin kullanıcı isteklerine yanıt vermesi için geçen süredir.",
-          "optionExplanationsTr": [
-            "Documentation, kullanıcı kılavuzu ve teknik belgelerin anlaşılırlığını ve güncelliğini ifade eder.",
-            "Ease of installation, yazılımın yüklenip çalışır hale getirilme zorluğunu ölçer.",
-            null,
-            "Flexibility, yazılımın kuruluşun ihtiyaçlarına göre özelleştirilebilme kolaylığını ölçer."
-          ],
-          "source": {
-            "file": "WEEK_3_Lecture #2.pptx",
-            "location": "Slayt 26–27"
-          },
-          "isNew": false
+          "isNew": true
         },
         {
           "id": "cse414-e3-q05",
@@ -4310,108 +4759,108 @@ window.COURSE_DATA.cse414 = {
       "totalPoints": 100,
       "questions": [
         {
-          "id": "cse414-e4-q01",
+          "id": "cse414-e4-q01-v2",
           "type": "mcq",
-          "topic": "Reasons to Outsource",
+          "topic": "Gap Analysis & DFD Analysis Tools",
           "points": 4,
-          "question": "Which of the following is NOT listed as a reason to outsource information systems development or operations in Lecture #2?",
+          "question": "What is 'Gap Analysis' when using DFDs as analysis tools?",
           "options": [
-            "For political reasons such as labor disputes",
-            "To take advantage of economies of scale",
-            "To make up for lack of in-house knowledge",
-            "To guarantee full internal control over every line of proprietary source code"
+            "Discovering discrepancies between two or more sets of DFDs or discrepancies within a single DFD.",
+            "Replacing all analysts with a single computer program before interviews begin.",
+            "Measuring the physical distance between servers in a data center.",
+            "Converting a decision table directly into a Gantt chart."
+          ],
+          "correctIndex": 0,
+          "explanationTr": "Sayfa 47'ye göre Gap Analysis, iki veya daha fazla DFD kümesi arasındaki ya da tek bir DFD içindeki tutarsızlıkları/farklılıkları keşfetme sürecidir.",
+          "optionExplanationsTr": [
+            null,
+            "Bu tanım Gap Analysis ile ilgili değildir.",
+            "Gap Analysis fiziksel sunucu mesafesi ölçümü değildir.",
+            "Decision table ile Gantt chart arasında böyle bir dönüşüm kaynakta yoktur."
+          ],
+          "source": {
+            "file": "Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
+            "location": "Sayfa 47"
+          },
+          "isNew": true
+        },
+        {
+          "id": "cse414-e4-q02-v2",
+          "type": "mcq",
+          "topic": "DFD Data Store Arrow Semantics",
+          "points": 4,
+          "question": "According to Table 7-2 Rules N and O, what do a data flow TO a data store and a data flow FROM a data store respectively represent?",
+          "options": [
+            "To = retrieve or use; From = update (delete or change)",
+            "To = update (delete or change); From = retrieve or use",
+            "To = source entity; From = sink entity",
+            "To = black hole; From = miracle"
+          ],
+          "correctIndex": 1,
+          "explanationTr": "Kural N: Data store'a giden veri akışı update (delete or change) anlamına gelir. Kural O: Data store'dan çıkan veri akışı retrieve or use anlamına gelir.",
+          "optionExplanationsTr": [
+            "Anlamlar ters çevrilmiştir.",
+            null,
+            "Source/sink dış varlıktır; veri deposu ok yönü anlamı değildir.",
+            "Black hole ve miracle yasaklı process hatalarıdır."
+          ],
+          "source": {
+            "file": "Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
+            "location": "Sayfa 26"
+          },
+          "isNew": true
+        },
+        {
+          "id": "cse414-e4-q03-v2",
+          "type": "mcq",
+          "topic": "DFD Guidelines: Timing & Completeness",
+          "points": 4,
+          "question": "Which statement accurately reflects the 'Timing' and 'Completeness' guidelines for drawing DFDs?",
+          "options": [
+            "Timing requires writing exact millisecond timestamps on every arrow.",
+            "Timing is not represented well on DFDs (draw as if the system never started and will never stop), and every component must be described in the project dictionary or CASE repository.",
+            "Completeness means omitting project dictionary descriptions to keep diagrams short.",
+            "Analysts should always finalize a DFD on the very first draft without redrawing."
+          ],
+          "correctIndex": 1,
+          "explanationTr": "Sayfa 41–42'ye göre Completeness için her bileşen project dictionary/CASE repository'de tam tanımlanmalıdır; Timing DFD'de iyi temsil edilmez ve Iterative Development nedeniyle diyagram birkaç kez yeniden çizilir.",
+          "optionExplanationsTr": [
+            "DFD oklarına milisaniye zaman damgası yazılması kaynakta yoktur.",
+            null,
+            "Completeness tüm bileşenlerin eksiksiz tanımlanmasını gerektirir.",
+            "Iterative Development kılavuzuna göre analist diyagramı birkaç kez yeniden çizmeyi beklemelidir."
+          ],
+          "source": {
+            "file": "Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
+            "location": "Sayfa 41–42"
+          },
+          "isNew": true
+        },
+        {
+          "id": "cse414-e4-q04-v2",
+          "type": "mcq",
+          "topic": "Decision Table: Payroll Rules",
+          "points": 4,
+          "question": "In the payroll Decision Table (Figure 7-18), what actions are taken for Rule 2 (Employee type = H, Hours worked < 40) and Rule 6 (Employee type = H, Hours worked > 40)?",
+          "options": [
+            "Both rules only execute 'Pay base salary.'",
+            "Rule 2 calculates overtime; Rule 6 produces an absence report.",
+            "Rule 2 takes no action; Rule 6 pays base salary plus overtime.",
+            "Rule 2 calculates hourly wage and produces an absence report; Rule 6 calculates hourly wage and calculates overtime."
           ],
           "correctIndex": 3,
-          "explanationTr": "Slayt 9'daki outsourcing gerekçeleri arasında maliyet etkinliği, ölçek ekonomisi, bilgi eksikliği, iç kaynakları serbest bırakma, pazara çıkış süresini azaltma, süreç verimliliği, çekirdek dışı faaliyet ve politik nedenler yer alır; kaynak kod üzerinde tam iç kontrol sağlamak bunun tersidir.",
+          "explanationTr": "FIGURE 7-18'e göre Kural 2 (H, <40) için 'Calculate hourly wage' ve 'Produce absence report'; Kural 6 (H, >40) için 'Calculate hourly wage' ve 'Calculate overtime' işaretlidir.",
           "optionExplanationsTr": [
-            "Slayt 9 iş gücü anlaşmazlıkları gibi politik nedenleri de açıkça outsourcing nedeni olarak sayar.",
-            "Ölçek ekonomisinden yararlanmak (economies of scale) Slayt 9'da outsourcing nedenlerinden biridir.",
-            "Kurum içi bilgi eksikliğini kapatmak outsourcing gerekçeleri arasında listelenir.",
+            "Pay base salary yalnızca maaşlı ('S') çalışan kurallarında (1, 3, 5) uygulanır.",
+            "Overtime ve absence report eylemleri ters verilmiştir.",
+            "Rule 2 iki eylem yürütür; Rule 6 saatlik ücret ('H') içindir, base salary ödemez.",
             null
           ],
           "source": {
-            "file": "WEEK_3_Lecture #2.pptx",
-            "location": "Slayt 9"
+            "file": "Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
+            "location": "Sayfa 55–56"
           },
-          "isNew": false
-        },
-        {
-          "id": "cse414-e4-q02",
-          "type": "mcq",
-          "topic": "Cloud Computing SaaS vs. HaaS",
-          "points": 4,
-          "question": "In Lecture #2's cloud computing examples, how are Salesforce.com and Amazon.com cloud infrastructure classified respectively?",
-          "options": [
-            "Software as a Service (SaaS) and Hardware as a Service (HaaS)",
-            "Hardware as a Service (HaaS) and Software as a Service (SaaS)",
-            "Open-source community tool and turnkey desktop suite",
-            "ERP single-repository suite and RFP testing service"
-          ],
-          "correctIndex": 0,
-          "explanationTr": "Slayt 19'a göre Salesforce.com çevrim içi CRM olarak SaaS (Software as a Service), Amazon.com bulut altyapı servisleri ise HaaS (Hardware as a Service) örneğidir.",
-          "optionExplanationsTr": [
-            null,
-            "Sınıflandırma ters çevrilmiştir: Salesforce.com SaaS, Amazon bulut altyapısı HaaS örneğidir.",
-            "Her iki hizmet de ticari bulut bilişim platformudur; açık kaynak masaüstü araçları değildir.",
-            "Amazon bulut altyapısı bir RFP test servisi değildir; Salesforce CRM SaaS ürünüdür."
-          ],
-          "source": {
-            "file": "WEEK_3_Lecture #2.pptx",
-            "location": "Slayt 19"
-          },
-          "isNew": false
-        },
-        {
-          "id": "cse414-e4-q03",
-          "type": "mcq",
-          "topic": "In-House Development & Hybrid Solutions",
-          "points": 4,
-          "question": "According to Lecture #2, what is a common consequence of choosing in-house development, and how do most modern organizations combine software sources?",
-          "options": [
-            "Hybrid solutions are impossible whenever cloud services exist.",
-            "In-house development usually creates a heavier maintenance burden, so hybrid solutions mixing purchased and in-house components are common.",
-            "Organizations are strictly prohibited from mixing external packages with internal code.",
-            "In-house development eliminates all maintenance work permanently."
-          ],
-          "correctIndex": 1,
-          "explanationTr": "Slayt 22'ye göre in-house geliştirme daha fazla bakım yükü (more maintenance burden) getirir ve satın alınan parçalarla kurum içi bileşenleri birleştiren hibrit çözümler oldukça yaygındır.",
-          "optionExplanationsTr": [
-            "Modern sistemlerin çoğu satın alınan bileşenler ile kurum içi kodun birleştirilmesinden oluşur.",
-            null,
-            "Slayt 6 ve 22 şirketlerin bu kaynakların herhangi bir kombinasyonunu kullanabileceğini vurgular.",
-            "Slayt 22, kurum içi geliştirmenin genellikle diğer yaklaşımlardan daha fazla bakım yükü doğurduğunu belirtir."
-          ],
-          "source": {
-            "file": "WEEK_3_Lecture #2.pptx",
-            "location": "Slayt 6, 22"
-          },
-          "isNew": false
-        },
-        {
-          "id": "cse414-e4-q04",
-          "type": "mcq",
-          "topic": "RFP vs. RFQ Definition",
-          "points": 4,
-          "question": "An organization prepares a formal document inviting multiple software vendors to propose hardware and system software that satisfy a new system's requirements. What is this document called?",
-          "options": [
-            "System Service Request (SSR)",
-            "Request for Proposal (RFP), sometimes called a Request for Quote (RFQ)",
-            "Project Charter",
-            "Interview Guide"
-          ],
-          "correctIndex": 1,
-          "explanationTr": "Slayt 28–29'a göre tedarikçilerden yeni sistem gereksinimlerini karşılayacak donanım/yazılım teklifi isteme belgesi Request for Proposal (RFP / RFQ) olarak adlandırılır.",
-          "optionExplanationsTr": [
-            "SSR, kuruluş içinde yeni bir bilişim projesi önermek için doldurulan iç talep formudur.",
-            null,
-            "Project Charter müşteri ile proje ekibi arasındaki ortak anlayışı özetleyen başlatma belgesidir.",
-            "Interview Guide, kullanıcı gereksinimlerini toplamak üzere mülakat planlamak için kullanılır."
-          ],
-          "source": {
-            "file": "WEEK_3_Lecture #2.pptx",
-            "location": "Slayt 28–29"
-          },
-          "isNew": false
+          "isNew": true
         },
         {
           "id": "cse414-e4-q05",
@@ -4968,108 +5417,108 @@ window.COURSE_DATA.cse414 = {
       "totalPoints": 100,
       "questions": [
         {
-          "id": "cse414-e5-q01",
+          "id": "cse414-e5-q01-v2",
           "type": "mcq",
-          "topic": "Turnkey Systems vs. Customizable Packages",
+          "topic": "DFD Level-0 vs Level-n Terminology",
           "points": 4,
-          "question": "Why are certain off-the-shelf software packages called 'turnkey systems' in Lecture #2 (Slide 14)?",
+          "question": "What term refers to the LOWEST logical level of decomposition in a set of nested Data Flow Diagrams?",
           "options": [
-            "They automatically adapt their ERP modules to every single company's custom workflow.",
-            "They cannot be modified to meet specific individual needs and change only when a substantial number of users request updates.",
-            "They are distributed strictly as free community open-source tools.",
-            "They require the buyer to write 100% of the source code from scratch."
-          ],
-          "correctIndex": 1,
-          "explanationTr": "Slayt 14 ve konuşmacı notuna göre turnkey system, özel ihtiyaçlara göre değiştirilemeyen ve yalnızca çok sayıda kullanıcı talep ettiğinde güncellenen hazır paket yazılımdır.",
-          "optionExplanationsTr": [
-            "Slayt 14'e göre turnkey sistemler bireysel/özel ihtiyaçlara göre değiştirilemez (not customizable).",
-            null,
-            "Turnkey sistemler ticari hazır paket yazılımların özelleştirilemeyen alt grubudur.",
-            "Sıfırdan kurum içi kodlama in-house development'tır; turnkey hazır pakettir."
-          ],
-          "source": {
-            "file": "WEEK_3_Lecture #2.pptx",
-            "location": "Slayt 14"
-          },
-          "isNew": false
-        },
-        {
-          "id": "cse414-e5-q02",
-          "type": "mcq",
-          "topic": "Software Reuse & Component Libraries",
-          "points": 4,
-          "question": "According to Lecture #2 (Slide 32), why does writing an application in Java already constitute a form of software reuse even during in-house development?",
-          "options": [
-            "Because programmers reuse the Java class library for data structures, UI, networking, and database manipulation.",
-            "Because Java eliminates the need to analyze business requirements.",
-            "Because Java forbids compiling custom classes for organizational entities.",
-            "Because Java is a hardware-as-a-service (HaaS) cloud platform."
+            "Primitive DFD",
+            "Context DFD",
+            "Current Physical DFD",
+            "Source/Sink DFD"
           ],
           "correctIndex": 0,
-          "explanationTr": "Slayt 32'ye göre kurum içi geliştirmede bile Java sınıf kütüphanesindeki veri yapıları, kullanıcı arayüzü, ağ ve veritabanı bileşenlerini kullanmak software reuse örneğidir.",
+          "explanationTr": "Sayfa 30 ve 43'e göre bir DFD hiyerarşisinin en alt mantıksal seviyesine Primitive DFD denir.",
           "optionExplanationsTr": [
             null,
-            "Dil kütüphanesi kullanmak gereksinim analizinin yerini tutmaz.",
-            "Object-oriented geliştirme özel sınıf (class) tanımlamayı destekler.",
-            "Java programlama dili ve sınıf kütüphanesidir; HaaS değildir."
+            "Context DFD en üst düzey (tek süreçli) görünümdür.",
+            "Current Physical DFD teknoloji ayrıntılarını içeren mevcut sistem görünümüdür.",
+            "Source/Sink DFD kaynakta tanımlı bir seviye adı değildir."
           ],
           "source": {
-            "file": "WEEK_3_Lecture #2.pptx",
-            "location": "Slayt 32"
+            "file": "Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
+            "location": "Sayfa 30, 32, 43"
           },
-          "isNew": false
+          "isNew": true
         },
         {
-          "id": "cse414-e5-q03",
+          "id": "cse414-e5-q02-v2",
           "type": "mcq",
-          "topic": "Evaluating Off-the-Shelf Software — Support & Flexibility",
+          "topic": "DFD Advanced Rule S (Exceptions)",
           "points": 4,
-          "question": "A company shortlists two ERP/package options with identical cost and core functionality. One charges exorbitant fees for every patch and blocks customization, while the other offers affordable support and easy customization. Which pair of Lecture #2 criteria separates them?",
+          "question": "According to Table 7-3 Rule S, when MAY new data flows legitimately be added at the lowest level of DFDs?",
           "options": [
-            "Storage and recontextualization",
-            "Vendor support and flexibility",
-            "Response time and documentation",
-            "Nearshoring and abstraction"
+            "Whenever a developer wants to bypass the context diagram boundary.",
+            "To represent exceptional conditions such as error messages or confirmation notices (e.g., 'Do you want to delete this record?').",
+            "To connect two external entities directly without a process.",
+            "Only in Current Physical DFDs representing paper forms."
           ],
           "correctIndex": 1,
-          "explanationTr": "Slayt 25–26'ya göre tedarikçinin sağladığı desteğin kapsamı/maliyeti 'Vendor support', yazılımın özelleştirilme kolaylığı ise 'Flexibility' kriteridir.",
+          "explanationTr": "TABLE 7-3 Kural S'ye göre DFD'lerin en alt seviyesinde istisnai koşullarda iletilen hata mesajları veya onay bildirimleri için yeni veri akışları eklenebilir.",
           "optionExplanationsTr": [
-            "Storage ve recontextualization software reuse adımlarıdır.",
+            "Context diagram sınırını ihlal etmek Balancing kuralına aykırıdır.",
             null,
-            "Response time hızı, documentation ise kılavuzların güncelliğini ve anlaşılırlığını ölçer.",
-            "Nearshoring dış kaynak lokasyonu, abstraction ise reuse tasarım adımıdır."
+            "Kural H dış varlıktan dış varlığa doğrudan akışı yasaklar.",
+            "Kural S yalnızca kağıt formlar için değil istisnai durum mesajları içindir."
           ],
           "source": {
-            "file": "WEEK_3_Lecture #2.pptx",
-            "location": "Slayt 25–26"
+            "file": "Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
+            "location": "Sayfa 38"
           },
-          "isNew": false
+          "isNew": true
         },
         {
-          "id": "cse414-e5-q04",
+          "id": "cse414-e5-q03-v2",
           "type": "mcq",
-          "topic": "Table 2-2 Software Source Staffing",
+          "topic": "DFD Consistency & Naming",
           "points": 4,
-          "question": "According to Table 2-2 in Lecture #2, which software source requires 'few' internal staff and frees up existing IT personnel for other work while giving instant access to generic applications?",
+          "question": "Which combination correctly follows Table 7-2 naming rules for Process, Data Store, Source/Sink, and Data Flow?",
           "options": [
-            "Enterprise-wide solutions vendors (ERP)",
-            "Custom IT services firms only for building from scratch",
-            "In-house developers",
-            "Cloud computing"
+            "Process = noun phrase; Data store = verb phrase; Source/sink = verb phrase; Data flow = verb phrase",
+            "Process = verb phrase; Data store, Source/sink, and Data flow = noun phrases",
+            "All four symbols must use verb phrases starting with 'Calculate'.",
+            "Only Data flow uses a label; the other three symbols remain unlabeled."
+          ],
+          "correctIndex": 1,
+          "explanationTr": "TABLE 7-2'ye göre Process verb phrase (Kural C), Data store noun phrase (Kural G), Source/sink noun phrase (Kural I) ve Data flow noun phrase (Kural P) etiketi alır.",
+          "optionExplanationsTr": [
+            "İsim/fiil öbeği kuralları ters verilmiştir.",
+            null,
+            "Data store, source/sink ve data flow isim tamlaması (noun phrase) kullanır.",
+            "Dört sembolün tamamı benzersiz ve anlamlı etiket taşımalıdır."
+          ],
+          "source": {
+            "file": "Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
+            "location": "Sayfa 24–26"
+          },
+          "isNew": true
+        },
+        {
+          "id": "cse414-e5-q04-v2",
+          "type": "mcq",
+          "topic": "E-Commerce WebStore Process Modeling",
+          "points": 4,
+          "question": "In the Pine Valley Furniture WebStore electronic commerce example, what followed completing the JAD session when building the Level-0 DFD?",
+          "options": [
+            "Skipping straight to coding without identifying any high-level processes.",
+            "Replacing all six processes with a single spreadsheet.",
+            "Eliminating all external entities from the WebStore model.",
+            "Translating the WebStore system structure into DFDs and identifying six high-level processes."
           ],
           "correctIndex": 3,
-          "explanationTr": "Table 2-2'ye göre cloud computing genel görevlere anında erişim sağlar, az iç personel gerektirir ve mevcut BT personelini diğer işler için serbest bırakır.",
+          "explanationTr": "Sayfa 58–60'a göre Pine Valley Furniture WebStore örneğinde JAD oturumu tamamlandıktan sonra sistem yapısı DFD'lere çevrilmeye başlanmış ve altı üst düzey süreç (six high-level processes) belirlenmiştir.",
           "optionExplanationsTr": [
-            "ERP kurulumlarında bazı iç personel gerekir ancak çoğunlukla danışmanlara (consultants) ihtiyaç duyulur.",
-            "Özel sistem geliştirmede uygulamaya bağlı olarak iç personel gerekebilir; anında genel erişim bulut bilişimin özelliğidir.",
-            "In-house geliştirme kendi iç geliştirme ekibini gerektirir.",
+            "Analistler doğrudan kodlamaya atlamamış, süreci DFD'ye modellemiştir.",
+            "Kaynakta altı sürecin tek bir spreadsheet ile değiştirilmesi gibi bir uygulama yer almaz; WebStore DFD ile modellenir.",
+            "WebStore DFD'si dış varlıklar ve 6 üst düzey süreç içerir.",
             null
           ],
           "source": {
-            "file": "WEEK_3_Lecture #2.pptx",
-            "location": "Slayt 23"
+            "file": "Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
+            "location": "Sayfa 58–60"
           },
-          "isNew": false
+          "isNew": true
         },
         {
           "id": "cse414-e5-q05",

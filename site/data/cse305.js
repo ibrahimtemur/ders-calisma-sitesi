@@ -349,6 +349,14 @@ window.COURSE_DATA.cse305 = {
             "location": "Sayfa 10"
           },
           "isNew": false
+        },
+        {
+          "textTr": "Görsel (s. 3 Process Flow diyagramları): (a) Linear, (b) Iterative (adım içi geri dönüş), (c) Evolutionary (döngüsel artım teslimi) ve (d) Parallel process flow.",
+          "source": {
+            "file": "Process Models..pdf",
+            "location": "Sayfa 3"
+          },
+          "isNew": true
         }
       ]
     },
@@ -1691,18 +1699,18 @@ window.COURSE_DATA.cse305 = {
           "isNew": false
         },
         {
-          "textTr": "Görsel (s. 3 Analysis Model → Design Model alt öğeleri): Scenario-based (Use cases-text, Use case diagrams, Swimlane diagrams, Activity diagrams), Behavioral (State diagrams, Sequence diagrams) ve Class-based (Class diagrams, Analysis packages, CRC models, Collaboration diagrams) öğeleri Data/Class, Architectural, Interface ve Component-Level Design katmanlarına eşlenir.",
+          "textTr": "Görsel (s. 13 Class diagram notasyonu): visibility (+ public, - private, # protected, ~ package), altı çizili static/class üyeleri, eğik abstract sınıf/metot, {readOnly}, {leaf}, {guarded}, «interface», '...' (gösterilmeyen üyeler var) vs boş bölme (bilinmiyor).",
           "source": {
-            "file": "Desıgn Concepts, Archıtectural Defınıtıons..pdf",
-            "location": "Sayfa 3"
+            "file": "Week#07_InteractionAndClassDiagram.pdf",
+            "location": "Sayfa 13"
           },
           "isNew": true
         },
         {
-          "textTr": "Görsel (s. 12 Design Class Example): FloorPlan (outsideDimensions, addCamera(), addWall(), addWindow(), deleteSegment(), draw()), Camera (type, ID, fieldView, panAngle, zoomSetting) ve Segment (startCoordinate, endCoordinate, getType(), draw(); alt sınıflar WallSegment, Window) örnek sınıfları gösterilir.",
+          "textTr": "Görsel (s. 20 UML constraints — 3 gösterim): Stack örneğinde (1) satır içi süslü parantez { size >= 0 }, (2) noktalı çizgiyle bağlı { post condition: new size = old size + 1 } ve (3) UML note kutusu içinde kısıt.",
           "source": {
-            "file": "Desıgn Concepts, Archıtectural Defınıtıons..pdf",
-            "location": "Sayfa 12"
+            "file": "Week#07_InteractionAndClassDiagram.pdf",
+            "location": "Sayfa 20"
           },
           "isNew": true
         }
@@ -2087,6 +2095,22 @@ window.COURSE_DATA.cse305 = {
             "location": "Sayfa 18–22"
           },
           "isNew": false
+        },
+        {
+          "textTr": "Görsel (s. 3 Analysis Model → Design Model alt öğeleri): Scenario-based (Use cases-text, Use case diagrams, Swimlane diagrams, Activity diagrams), Behavioral (State diagrams, Sequence diagrams) ve Class-based (Class diagrams, Analysis packages, CRC models, Collaboration diagrams) öğeleri Data/Class, Architectural, Interface ve Component-Level Design katmanlarına eşlenir.",
+          "source": {
+            "file": "Desıgn Concepts, Archıtectural Defınıtıons..pdf",
+            "location": "Sayfa 3"
+          },
+          "isNew": true
+        },
+        {
+          "textTr": "Görsel (s. 12 Design Class Example): FloorPlan (outsideDimensions, addCamera(), addWall(), addWindow(), deleteSegment(), draw()), Camera (type, ID, fieldView, panAngle, zoomSetting) ve Segment (startCoordinate, endCoordinate, getType(), draw(); alt sınıflar WallSegment, Window) örnek sınıfları gösterilir.",
+          "source": {
+            "file": "Desıgn Concepts, Archıtectural Defınıtıons..pdf",
+            "location": "Sayfa 12"
+          },
+          "isNew": true
         }
       ]
     },
@@ -2355,6 +2379,14 @@ window.COURSE_DATA.cse305 = {
             "location": "Sayfa 22"
           },
           "isNew": false
+        },
+        {
+          "textTr": "Görsel (s. 2 Test Pyramid): Tabandan tepeye Unit -> Integration -> Functional testing. Tabanda test sayısı (Quantity of tests) en yüksek; tepeye çıktıkça yazma maliyeti/çalışma süresi artar, ROI açısından en çok Unit, daha az Integration ve en az Functional test önerilir.",
+          "source": {
+            "file": "testing.pdf",
+            "location": "Sayfa 2"
+          },
+          "isNew": true
         }
       ]
     }

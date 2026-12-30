@@ -197,6 +197,14 @@ window.COURSE_DATA.cse321 = {
             "location": "Sayfa 39"
           },
           "isNew": false
+        },
+        {
+          "textTr": "Görsel tablo (Principle 4, s. 38): Savings account (cash) = Low/None risk, %1.5 beklenen getiri; Bond (debt) = Moderate risk, %4.8; Stock (equity) = High risk, %11.5.",
+          "source": {
+            "file": "Lecture_01_Engineering_Economic_Decisions.pdf",
+            "location": "Sayfa 38"
+          },
+          "isNew": true
         }
       ]
     },
@@ -466,6 +474,30 @@ window.COURSE_DATA.cse321 = {
             "location": "Sayfa 105–106"
           },
           "isNew": false
+        },
+        {
+          "textTr": "Görsel şema (s. 16): External constraints (çevre, tekel, güvenlik kuralları) ve Role of engineers -> Strategic policy decisions (operating, investment, financing) -> Accounting information -> Expected financial performance -> Firm's market value (stock price).",
+          "source": {
+            "file": "Lecture_02_Accounting_and_Financial_Decisions.pdf",
+            "location": "Sayfa 16"
+          },
+          "isNew": true
+        },
+        {
+          "textTr": "Görsel şema (Statement of Changes in Financial Position, s. 53): Sources of funds = increase in equity, decrease in assets, increase in liabilities. Uses of funds = decrease in equity, increase in assets, decrease in liabilities.",
+          "source": {
+            "file": "Lecture_02_Accounting_and_Financial_Decisions.pdf",
+            "location": "Sayfa 53"
+          },
+          "isNew": true
+        },
+        {
+          "textTr": "Görsel formül doğrulaması (s. 87 bozuk fontlu sarı kutu): J&M Inc. için ROA = (20,000 + 5,200*(1 - 0.2877)) / ((161,400 + 169,900) / 2) = %14.31.",
+          "source": {
+            "file": "Lecture_02_Accounting_and_Financial_Decisions.pdf",
+            "location": "Sayfa 87"
+          },
+          "isNew": true
         }
       ]
     },
@@ -1749,6 +1781,15 @@ window.COURSE_DATA.cse321 = {
             "location": "Sayfa 38–39"
           },
           "isNew": false
+        },
+        {
+          "termEn": "Project (BS 6079-4 Definition)",
+          "textTr": "Belirli başlangıç ve bitiş noktaları olan, tanımlı takvim, maliyet ve performans parametreleri içinde belirli performans hedeflerine ulaşmak için bir kişi veya kuruluş tarafından yürütülen benzersiz koordineli aktiviteler bütünüdür.",
+          "source": {
+            "file": "WEEK_11.pdf",
+            "location": "Sayfa 28"
+          },
+          "isNew": true
         }
       ],
       "formulas": [
@@ -1802,6 +1843,62 @@ window.COURSE_DATA.cse321 = {
             "location": "Sayfa 44"
           },
           "isNew": false
+        },
+        {
+          "textTr": "Görsel şema (s. 3 Organisational strategy process): CEO (Vision/Mission) -> Senior management (Organisational strategy, Competitive analysis) -> Portfolio management (Selection criteria, Capability & capacity) -> Programme management (Focus, Benefits required) -> Project managers (Project strategy, Projects & priorities) -> Project team (Plans, Project tasks).",
+          "source": {
+            "file": "WEEK_11.pdf",
+            "location": "Sayfa 3"
+          },
+          "isNew": true
+        },
+        {
+          "textTr": "Görsel (s. 5 Conservative Financial Portfolio örneği): %50 Bonds, %30 Short-Term Investments ve %20 Stocks dağılımı.",
+          "source": {
+            "file": "WEEK_11.pdf",
+            "location": "Sayfa 5"
+          },
+          "isNew": true
+        },
+        {
+          "textTr": "Görsel karşılaştırma (s. 6): Traditional approach = tek yönlü (top-down), proje/kurum stratejisi arasında zayıf bağ, kaçınılmaz kaynak çatışması; Strategic approach = çift yönlü geri bildirim, uyumlu/odaklı, rekabet avantajı sağlayan yapı.",
+          "source": {
+            "file": "WEEK_11.pdf",
+            "location": "Sayfa 6"
+          },
+          "isNew": true
+        },
+        {
+          "textTr": "Görsel tablo (s. 8 Strategy Deployment Table): 'Reduce new product lead-time by 20%' hedefi -> 2 yaşından büyük projelerin %80'ini kapatma, prototipleme süresini %80 azaltma, ürün mühendisliği süresini %38 azaltma.",
+          "source": {
+            "file": "WEEK_11.pdf",
+            "location": "Sayfa 8"
+          },
+          "isNew": true
+        },
+        {
+          "textTr": "Görsel tablo (s. 13 SAP Modülleri — 19 modül): FI (Finance), CO (Cost), HCM (HR), SD (Sales & Distribution), PP (Production Planning), MM (Materials), QM (Quality), PM (Maintenance), CS (Customer Support), PS (Project Management), BW (Business Warehouse), CRM, ITS, HANA, PI, APO, SFA, ABAP ve Netweaver.",
+          "source": {
+            "file": "WEEK_11.pdf",
+            "location": "Sayfa 13"
+          },
+          "isNew": true
+        },
+        {
+          "textTr": "Görsel (s. 18–19 Strategy Matrix gösterimi): ++ (strong positive), + (positive), - (negative), -- (strong negative). Örnekte Project 2'nin Objective 1 üzerinde negatif etkisi vardır.",
+          "source": {
+            "file": "WEEK_11.pdf",
+            "location": "Sayfa 18–19"
+          },
+          "isNew": true
+        },
+        {
+          "textTr": "Görsel tablo (s. 25 PMO 5 Rol Kategorisi): (1) Monitoring & control of project performance, (2) Development of PM capabilities & methodologies, (3) Multi-project management, (4) Strategic management ve (5) Organisational learning (archives, audits, post-project reviews, lessons learned & risk database).",
+          "source": {
+            "file": "WEEK_11.pdf",
+            "location": "Sayfa 25"
+          },
+          "isNew": true
         }
       ]
     },
@@ -1974,6 +2071,38 @@ window.COURSE_DATA.cse321 = {
             "location": "Sayfa 33, 37–38"
           },
           "isNew": false
+        },
+        {
+          "textTr": "Görsel (s. 4 NPD concept development hunisi): Fikir kaynakları Staff, Competitors, Customers, Suppliers ve R&D; erken çıkış/değerlendirme yolları Recycle ideas, License use, Sell idea, New business ve NEW PRODUCT.",
+          "source": {
+            "file": "WEEK_12_for_students.pdf",
+            "location": "Sayfa 4"
+          },
+          "isNew": true
+        },
+        {
+          "textTr": "Görsel vaka (s. 6 Sinclair C5 Scope Creep): Sir Clive Sinclair'in 1970'ler ortasında 1,000 GBP altı 4 koltuklu elektrikli araç olarak tasarlayıp Hoover fabrikasında üretime hazırlandığı ancak kapsam kaymasıyla bambaşka bir sonuca dönüşen örnek.",
+          "source": {
+            "file": "WEEK_12_for_students.pdf",
+            "location": "Sayfa 6"
+          },
+          "isNew": true
+        },
+        {
+          "textTr": "Görsel şemalar (s. 12 & 19): Planlama döngüsü 4 aşama (Identify activities -> Logical sequence -> Estimates of time & resources -> Present plan). Project Deconstruction: Phase D1 (Process/Product overview) -> Phase D2 (WBS, Functional, Physical, Product Breakdown) -> Work packages -> Duration & Sequence -> Detailed time plan.",
+          "source": {
+            "file": "WEEK_12_for_students.pdf",
+            "location": "Sayfa 12, 19"
+          },
+          "isNew": true
+        },
+        {
+          "textTr": "Görsel özet (s. 44 Gantt Charts): Avantajları (5): çizimi/okuması kolay, statik ortamlar için uygun, genel bakış sağlar, yaygın, yazılımların GUI temeli. Kısıtları (4): çok değişiklikte elle güncellemesi zor, zamanı maliyetle eşitlemez, kaynak optimizasyonuna yardım etmez, sahte kesinlik hissi (false sense of certainty) yaratabilir.",
+          "source": {
+            "file": "WEEK_12_for_students.pdf",
+            "location": "Sayfa 44"
+          },
+          "isNew": true
         }
       ]
     },
@@ -2163,6 +2292,54 @@ window.COURSE_DATA.cse321 = {
             "location": "Sayfa 42, 45"
           },
           "isNew": false
+        },
+        {
+          "textTr": "Görsel (s. 7–8): Tahminlerde 3 tipik sorun = inappropriate use (kaba tahminin taahhüde dönüşmesi), inappropriate data ve out-of-context kullanım. Figure 7.3 zaman tahmini bileşenleri: Task time + Other tasks + Interruptions + Safety.",
+          "source": {
+            "file": "WEEK_13_for_students.pdf",
+            "location": "Sayfa 7–8"
+          },
+          "isNew": true
+        },
+        {
+          "textTr": "Görsel liste (s. 19 Estimating techniques — 6 yöntem): parametric estimating, as...but...s, forecasts, synthetic estimation, learning curve effects ve wishful thinking.",
+          "source": {
+            "file": "WEEK_13_for_students.pdf",
+            "location": "Sayfa 19"
+          },
+          "isNew": true
+        },
+        {
+          "textTr": "Görsel vaka (s. 21 QinetiQ): Kamudan özel sektöre geçişte 'gold-plating' (aşırı teknik mükemmellik) yerine son kullanıcı ihtiyacına uygun 'good-enough' teknik çözümlere geçiş vurgulanır.",
+          "source": {
+            "file": "WEEK_13_for_students.pdf",
+            "location": "Sayfa 21"
+          },
+          "isNew": true
+        },
+        {
+          "textTr": "Görsel tablo (s. 24 Perspectives on quality management — 6 perspektif): Mathematical (conformance to spec / SPC), System-structural (conformance to procedure / ISO 9000), Control-organizational (meeting customer requirements), Economic (cost of unquality), Holistic (Total Quality) ve Strategic (competitive advantage).",
+          "source": {
+            "file": "WEEK_13_for_students.pdf",
+            "location": "Sayfa 24"
+          },
+          "isNew": true
+        },
+        {
+          "textTr": "Görsel tablo (s. 25 Communications planning): 6 sütun = Stakeholder, Communication, Timing, Format, Distribution ve Person responsible (ör. Project sponsor, Accounts dept, Client dept).",
+          "source": {
+            "file": "WEEK_13_for_students.pdf",
+            "location": "Sayfa 25"
+          },
+          "isNew": true
+        },
+        {
+          "textTr": "Görsel vaka ve şema (s. 29 & 33): NASA Columbia (1 Şubat 2003) kazasında örgütsel nedenler (geçmiş başarıya aşırı güven, iletişim engelleri, resmi olmayan komuta zinciri). Risk yönetim ağacı: Identification (external sources, symptoms, TCQ analysis, assumptions), Quantification (likelihood, effects, hideability) ve Response control (opportunities & threats, corrective action, contingency & reserves).",
+          "source": {
+            "file": "WEEK_13_for_students.pdf",
+            "location": "Sayfa 29, 33"
+          },
+          "isNew": true
         }
       ]
     },

@@ -220,26 +220,25 @@ window.App.videoWeeks = {
     {
       week: 13,
       title: "Romberg, özdeğerler ve kuvvet yöntemleri",
-      sources: ["13_Eigenvalue_Problem_2025.pdf, Sayfa 3–59", "1-CSE317-Syllabus_2026.pdf, Sayfa 4"],
-      note: "Simetrik matrisler haftalık planda yer alıyor (sunumda ayrı başlık yok). İlk sunumda 3×3 özdeğer ve köşegenleştirme örneği s. 13–19, Gershgorin çemberleri s. 21–25. Baskın özdeğer, iç çarpım ve normalizasyonla Power Method, Inverse Power ve kaydırma için Türkçe video doğrulanamadı. Bu bölümü s. 27–59’dan çalış.",
+      sources: ["13_Eigenvalue_Problem_2025.pdf, Sayfa 3–59"],
+      note: "3×3 özdeğer ve köşegenleştirme örneği s. 13–19, Gershgorin çemberleri s. 21–25. Baskın özdeğer, iç çarpım ve normalizasyonla Power Method, Inverse Power ve kaydırma için Türkçe video doğrulanamadı. Bu bölümü s. 27–59’dan çalış.",
       period: "final",
       videos: [
         { id: "pMmPb8V9wu8", title: "Romberg integrasyonu", channel: "RecepEdu", seconds: 548 },
         { id: "M7_Uj42CDq4", title: "Özdeğerler ve özvektörler", channel: "BUders", seconds: 1533 },
         { id: "0b8QoN_26jk", title: "2×2 matrislerde özdeğer ve özvektör bulma", channel: "BUders", seconds: 1197 },
         { id: "2IPZa7o8_8c", title: "Köşegenleştirme", channel: "BUders", seconds: 1198 },
-        { id: "Jp3s2kSujEM", title: "Simetrik matris", channel: "BUders", seconds: 175 },
         { id: "j8Is7u_KEmY", title: "Gershgorin teoremi · Kararlılık uygulaması", channel: "mathworldBD", seconds: 588 },
       ]
     },
     {
       week: 14,
       title: "Simetrik özdeğer problemi, Aitken ve Rayleigh Quotient",
-      sources: ["14_Symmetric_Eigenvalue_Problem_2025.pdf, Sayfa 2–39", "1-CSE317-Syllabus_2026.pdf, Sayfa 4"],
-      note: "14. hafta sunumu eklendi: Shifted Inverse Power s. 9–14, Aitken Δ² hızlandırması s. 15–19, simetrik/ortogonal matrisler ve QᵀAQ=D s. 21–31, Rayleigh Quotient Iteration s. 33–39. Karmaşık özdeğer videosu haftalık plandaki simetrik olmayan özdeğerler için ön hazırlık olarak bırakıldı.",
+      sources: ["14_Symmetric_Eigenvalue_Problem_2025.pdf, Sayfa 2–39"],
+      note: "Sunum kapsamı: Inverse Power tekrarı s. 2–8, Shifted Inverse Power s. 9–14, Aitken Δ² hızlandırması s. 15–19, simetrik/ortogonal matrisler ve QᵀAQ=D s. 21–31, Rayleigh Quotient Iteration s. 33–39. Shifted Inverse Power, Aitken Δ², ortogonal köşegenleştirme ve Rayleigh Quotient için doğrulanmış Türkçe video bulunmadığından bu bölümleri sunumdan çalış.",
       period: "final",
       videos: [
-        { id: "Pt7mFo2sU8k", title: "Karmaşık özdeğer ve özvektörler", channel: "Sürekli Matematik", seconds: 1204 },
+        { id: "Jp3s2kSujEM", title: "Simetrik matris", channel: "BUders", seconds: 175 },
       ]
     },
     {

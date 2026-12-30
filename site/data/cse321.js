@@ -1208,6 +1208,14 @@ window.COURSE_DATA.cse321 = {
             "location": "Slayt 19"
           },
           "isNew": false
+        },
+        {
+          "textTr": "Görsel örnek sonuçları: Ex 3.18 (A1=1,000, G=250, N=5, i=%12) -> P = 5,204 USD. Ex 3.19 (A1=1,000, G=300, N=6, i=%10) -> A = 1,667.08 USD. Ex 3.22 (F=1,000,000, g=%6, i=%8, N=20) -> A1 = 13,757 USD ve A20 = 41,623 USD.",
+          "source": {
+            "file": "Lecture_08_Gradient_Series.pptx",
+            "location": "Slayt 7, 12, 23"
+          },
+          "isNew": true
         }
       ]
     },
@@ -1345,6 +1353,14 @@ window.COURSE_DATA.cse321 = {
             "location": "Slayt 17"
           },
           "isNew": false
+        },
+        {
+          "textTr": "Görsel örnek (değişken faiz oranları, s. 5): 300 USD (n=0) -> 382.82 USD, 500 USD (n=2) -> 573.25 USD, 400 USD (n=4) -> 416 USD; toplam F5 = 1,372.06 USD (her yıl kendi faiz oranıyla bileşiklenir: %5, %6, %6, %4, %4).",
+          "source": {
+            "file": "Lecture_09_Unconventional_Equivalence_Calculations.pptx",
+            "location": "Slayt 5"
+          },
+          "isNew": true
         }
       ]
     },
@@ -1654,6 +1670,38 @@ window.COURSE_DATA.cse321 = {
             "location": "Slayt 27–28"
           },
           "isNew": false
+        },
+        {
+          "textTr": "Görsel şema (s. 7–8): Projenin 7 özelliği = Aspects of uniqueness, Change, Mission focused, Temporary, Integrating, Social construction, Emergence & uncertainty. Apple iPod (2001) programı = 5 alt proje (hardware, software/UI, iTunes, production set-up, marketing).",
+          "source": {
+            "file": "PROJECT_MANAGEMENT_CHAPTER_1.pptx",
+            "location": "Slayt 7–8"
+          },
+          "isNew": true
+        },
+        {
+          "textTr": "Görsel tablo (s. 10 Table 1.1 & s. 15 5Cs): Accidental profession vs Profession of choice karşılaştırması. Proje çevresi 5C = Context, Complexity, Completeness, Competitiveness ve Customer focus.",
+          "source": {
+            "file": "PROJECT_MANAGEMENT_CHAPTER_1.pptx",
+            "location": "Slayt 10, 15"
+          },
+          "isNew": true
+        },
+        {
+          "textTr": "Görsel (s. 17–18 PESTEL & s. 20 McKinsey 7-S Framework): PESTEL = Political, Economic, Social, Technical, Environmental, Legal. 7-S = Strategy, Structure, Systems, Staff, Skills, Style/culture ve Stakeholders.",
+          "source": {
+            "file": "PROJECT_MANAGEMENT_CHAPTER_1.pptx",
+            "location": "Slayt 17–18, 20"
+          },
+          "isNew": true
+        },
+        {
+          "textTr": "Görsel tablo (s. 28 Development of the project lifecycle): Define (Conceptualisation, Analysis) -> Design (Proposal, Justification, Agreement) -> Deliver / Do it! (Start-up, Execution, Completion, Handover) -> Develop (Review, Feedback).",
+          "source": {
+            "file": "PROJECT_MANAGEMENT_CHAPTER_1.pptx",
+            "location": "Slayt 28"
+          },
+          "isNew": true
         }
       ]
     },
@@ -2493,6 +2541,30 @@ window.COURSE_DATA.cse321 = {
             "location": "Slayt 29"
           },
           "isNew": false
+        },
+        {
+          "textTr": "Görsel şemalar (s. 4 Management Silos & s. 7 Hierarchical Pyramid): 6 izole departman silosu (R&D, Marketing, Engineering, Manufacturing, Sales, HR). Hiyerarşi piramidi = Chief executive -> Board of directors -> Line managers -> Supervisors -> Workers.",
+          "source": {
+            "file": "WEEK_15.pptx",
+            "location": "Slayt 4, 7"
+          },
+          "isNew": true
+        },
+        {
+          "textTr": "Görsel tablo (s. 13 Belbin allowable weaknesses): Plant (detayları gözden kaçırır), Resource investigator (ilgisini çabuk kaybeder), Coordinator (manipülatif görünebilir), Shaper (duyguları incitebilir), Monitor evaluator (ilham vermez/aşırı eleştirel), Teamworker (kararsız), Implementer (esnek değil), Completer (delegasyonda isteksiz), Specialist (dar alanda odaklanır).",
+          "source": {
+            "file": "WEEK_15.pptx",
+            "location": "Slayt 13"
+          },
+          "isNew": true
+        },
+        {
+          "textTr": "Görsel şema (s. 24 Basic model of control): Inputs (designs, qualified labour, materials) -> Process (In-process: work methods, checks) -> Output (defects, customer sign-off) ve Output'tan Input'a Feedback döngüsü.",
+          "source": {
+            "file": "WEEK_15.pptx",
+            "location": "Slayt 24"
+          },
+          "isNew": true
         }
       ]
     },

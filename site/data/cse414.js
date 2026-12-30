@@ -602,6 +602,22 @@ window.COURSE_DATA.cse414 = {
             "location": "Sayfa 50–52"
           },
           "isNew": false
+        },
+        {
+          "textTr": "Görsel tablo (Table 5-4 & Table 5-5): 4 olası IS maliyet türü = Procurement, Start-Up, Project ve Operating. Daha iyi maliyet tahmini için 6 ilke: net kılavuzlar, deneyimli geliştirici/PM, herkesin sorumlu olduğu kültür, tarihsel veri kullanımı, ilerledikçe güncelleme ve sapmaları kaydetme.",
+          "source": {
+            "file": "WEEK_4_Lecture #4_identifying_and_selecting_systems_development_projects.pdf",
+            "location": "Sayfa 27–28"
+          },
+          "isNew": true
+        },
+        {
+          "textTr": "Görsel tablo (Figure 5-6 PVF WebStore özeti): %12 discount rate ile Overall NPV = 35,003 USD, Overall ROI = 0.24 ve Actual break-even = 2.4 years (2. ve 3. yıl arasında).",
+          "source": {
+            "file": "WEEK_4_Lecture #4_identifying_and_selecting_systems_development_projects.pdf",
+            "location": "Sayfa 33"
+          },
+          "isNew": true
         }
       ]
     },
@@ -840,6 +856,22 @@ window.COURSE_DATA.cse414 = {
             "location": "Sayfa 46, 49"
           },
           "isNew": false
+        },
+        {
+          "textTr": "Görsel şema (Figure 6-7 Prototyping methodology): Identify Problem -> (Initial Requirements) -> Develop Prototype -> (Working Prototype) -> Implement and Use Prototype <-> Revise and Enhance Prototype (Problems / Next Version / New Requirements) -> verimsizse Convert to Operational System.",
+          "source": {
+            "file": "Lecture #5.pdf",
+            "location": "Sayfa 37"
+          },
+          "isNew": true
+        },
+        {
+          "textTr": "Görsel tablo (Table 6-6 kalan 3 kural): 'En iyi müşteri teması yüz yüzedir' -> Interactive communication; 'Nesnelerin nerede olduğunu bulmalısınız' -> Automatic identification and tracking; 'Planlar periyodik güncellenir' -> High-performance computing (real-time updating).",
+          "source": {
+            "file": "Lecture #5.pdf",
+            "location": "Sayfa 45"
+          },
+          "isNew": true
         }
       ]
     },
@@ -1116,6 +1148,14 @@ window.COURSE_DATA.cse414 = {
             "location": "Sayfa 64"
           },
           "isNew": false
+        },
+        {
+          "textTr": "Görsel notasyon (Figure 8-8 & 8-9): E-R kutusunda tek alt çizgi = Identifier (Employee_ID), çift alt çizgi = Partial identifier / weak entity (Dep_Name in DEPENDENT), parantezli alt öğeler = Composite (Employee_Name(First_Name, Last_Name)), köşeli parantez = Derived ([Employee_Age]), süslü parantez = Multivalued ({Skill}).",
+          "source": {
+            "file": "2024_Chapter_8_new_WEEK_12  (1).pdf",
+            "location": "Sayfa 32, 34"
+          },
+          "isNew": true
         }
       ]
     },
@@ -1325,7 +1365,7 @@ window.COURSE_DATA.cse414 = {
       "id": "cse414-sum-07",
       "file": "Sunumlar/Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
       "title": "07 — Structuring Systems Process Requirements (DFDs, Balancing, BPR & Decision Tables)",
-      "isNew": true,
+      "isNew": false,
       "topics": [
         {
           "text": "Process modeling amacı, SDLC Analysis fazı ve deliverables (Context, Current Physical/Logical, New Logical DFD)",
@@ -1334,7 +1374,7 @@ window.COURSE_DATA.cse414 = {
             "file": "Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
             "location": "Sayfa 5–12"
           },
-          "isNew": true
+          "isNew": false
         },
         {
           "text": "DFD mekaniği, Flowcharts ile farkları, 4 temel sembol (DeMarco & Yourdon vs Gane & Sarson)",
@@ -1343,7 +1383,7 @@ window.COURSE_DATA.cse414 = {
             "file": "Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
             "location": "Sayfa 13–16"
           },
-          "isNew": true
+          "isNew": false
         },
         {
           "text": "Context Diagram (0), Level-0 DFD (1.0, 2.0, ...) ve Hoosier Burger vaka çalışması",
@@ -1352,7 +1392,7 @@ window.COURSE_DATA.cse414 = {
             "file": "Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
             "location": "Sayfa 17–23"
           },
-          "isNew": true
+          "isNew": false
         },
         {
           "text": "DFD çizim kuralları: TABLE 7-2 (A–P kuralları) ve Figure 7-6 (doğru/yanlış çizimler)",
@@ -1361,7 +1401,7 @@ window.COURSE_DATA.cse414 = {
             "file": "Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
             "location": "Sayfa 24–27"
           },
-          "isNew": true
+          "isNew": false
         },
         {
           "text": "Functional decomposition, Level-1 / Level-n / Primitive DFD, Balancing (Conservation Principle) ve Data flow splitting",
@@ -1370,7 +1410,7 @@ window.COURSE_DATA.cse414 = {
             "file": "Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
             "location": "Sayfa 28–38"
           },
-          "isNew": true
+          "isNew": false
         },
         {
           "text": "4 farklı DFD türü (Current/New × Physical/Logical), DFD çizim kılavuzları ve decomposition durdurma kuralları",
@@ -1379,7 +1419,7 @@ window.COURSE_DATA.cse414 = {
             "file": "Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
             "location": "Sayfa 39–46"
           },
-          "isNew": true
+          "isNew": false
         },
         {
           "text": "Analiz aracı olarak DFD: Gap Analysis ve Business Process Reengineering (IBM Credit Corporation örneği)",
@@ -1388,7 +1428,7 @@ window.COURSE_DATA.cse414 = {
             "file": "Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
             "location": "Sayfa 47–52"
           },
-          "isNew": true
+          "isNew": false
         },
         {
           "text": "Decision Tables (Condition/Action stubs, Rules, Indifferent condition, Payroll örneği) ve Pine Valley WebStore uygulaması",
@@ -1397,7 +1437,7 @@ window.COURSE_DATA.cse414 = {
             "file": "Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
             "location": "Sayfa 53–60"
           },
-          "isNew": true
+          "isNew": false
         }
       ],
       "definitions": [
@@ -1408,7 +1448,7 @@ window.COURSE_DATA.cse414 = {
             "file": "Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
             "location": "Sayfa 6, 13"
           },
-          "isNew": true
+          "isNew": false
         },
         {
           "termEn": "Process Modeling",
@@ -1417,7 +1457,7 @@ window.COURSE_DATA.cse414 = {
             "file": "Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
             "location": "Sayfa 7–8"
           },
-          "isNew": true
+          "isNew": false
         },
         {
           "termEn": "Four DFD Symbols (Process, Data Store, Source/Sink, Data Flow)",
@@ -1426,7 +1466,7 @@ window.COURSE_DATA.cse414 = {
             "file": "Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
             "location": "Sayfa 15–16, 25–26"
           },
-          "isNew": true
+          "isNew": false
         },
         {
           "termEn": "Context Diagram",
@@ -1435,7 +1475,7 @@ window.COURSE_DATA.cse414 = {
             "file": "Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
             "location": "Sayfa 17, 19–20"
           },
-          "isNew": true
+          "isNew": false
         },
         {
           "termEn": "Level-0, Level-1, Level-n & Primitive DFD",
@@ -1444,7 +1484,7 @@ window.COURSE_DATA.cse414 = {
             "file": "Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
             "location": "Sayfa 21–22, 30–32, 43"
           },
-          "isNew": true
+          "isNew": false
         },
         {
           "termEn": "Functional Decomposition",
@@ -1453,7 +1493,7 @@ window.COURSE_DATA.cse414 = {
             "file": "Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
             "location": "Sayfa 28–29"
           },
-          "isNew": true
+          "isNew": false
         },
         {
           "termEn": "Balancing (Conservation Principle)",
@@ -1462,7 +1502,7 @@ window.COURSE_DATA.cse414 = {
             "file": "Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
             "location": "Sayfa 33–35"
           },
-          "isNew": true
+          "isNew": false
         },
         {
           "termEn": "Data Flow Splitting",
@@ -1471,7 +1511,7 @@ window.COURSE_DATA.cse414 = {
             "file": "Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
             "location": "Sayfa 36–38"
           },
-          "isNew": true
+          "isNew": false
         },
         {
           "termEn": "Current Physical / Current Logical / New Logical / New Physical DFD",
@@ -1480,7 +1520,7 @@ window.COURSE_DATA.cse414 = {
             "file": "Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
             "location": "Sayfa 39–40"
           },
-          "isNew": true
+          "isNew": false
         },
         {
           "termEn": "Gap Analysis",
@@ -1489,7 +1529,7 @@ window.COURSE_DATA.cse414 = {
             "file": "Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
             "location": "Sayfa 47"
           },
-          "isNew": true
+          "isNew": false
         },
         {
           "termEn": "Decision Table (Condition/Action Stubs, Rules, Indifferent Condition)",
@@ -1498,7 +1538,7 @@ window.COURSE_DATA.cse414 = {
             "file": "Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
             "location": "Sayfa 53–56"
           },
-          "isNew": true
+          "isNew": false
         }
       ],
       "formulas": [],
@@ -1510,7 +1550,7 @@ window.COURSE_DATA.cse414 = {
             "file": "Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
             "location": "Sayfa 13–14"
           },
-          "isNew": true
+          "isNew": false
         },
         {
           "textTr": "TABLE 7-2 temel kurallar: Sadece çıktısı olan process ('miracle') ve sadece girdisi olan process ('black hole') yasaktır (A–B). Data store ↔ data store (D), source → data store (E), data store → sink (F) ve source → sink (H) doğrudan akışları yasaktır; arada process gerekir. Process verb phrase, data store/source-sink/data flow noun phrase etiketi alır (C, G, I, P).",
@@ -1518,7 +1558,7 @@ window.COURSE_DATA.cse414 = {
             "file": "Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
             "location": "Sayfa 25–27"
           },
-          "isNew": true
+          "isNew": false
         },
         {
           "textTr": "TABLE 7-2 Data Flow kuralları (J–P): Fork (K) ve Join (L) aynı verinin kopyalarını gösterir; bir veri akışı çıktığı process'e doğrudan geri dönemez (M). Data store'a giden ok update (delete/change), çıkan ok retrieve/use anlamındadır (N–O).",
@@ -1526,7 +1566,7 @@ window.COURSE_DATA.cse414 = {
             "file": "Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
             "location": "Sayfa 26–27"
           },
-          "isNew": true
+          "isNew": false
         },
         {
           "textTr": "TABLE 7-3 ileri kurallar (Q–T): Bileşik veri akışı bölünürken yeni veri eklenmez (Q). Girdiler çıktıları üretmeye yeterli olmalıdır (R). En alt seviyede hata/onay mesajları gibi istisnai akışlar eklenebilir (S). Çizgi kesişmesini önlemek için data store veya source/sink özel işaretle (double line / diagonal line) tekrarlanabilir (T).",
@@ -1534,7 +1574,7 @@ window.COURSE_DATA.cse414 = {
             "file": "Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
             "location": "Sayfa 38"
           },
-          "isNew": true
+          "isNew": false
         },
         {
           "textTr": "DFD çizim kılavuzları: Completeness (CASE repository/dictionary tanımı), Consistency, Timing (sistem hiç başlamamış ve hiç durmayacak gibi çizilir) ve Iterative Development.",
@@ -1542,7 +1582,7 @@ window.COURSE_DATA.cse414 = {
             "file": "Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
             "location": "Sayfa 41–42"
           },
-          "isNew": true
+          "isNew": false
         },
         {
           "textTr": "IBM Credit Corporation BPR örneği: Beş görev uzmanı grubu yerine tek uzman memur (generalist) ve tek bilgisayar sistemi kullanılmasıyla belge akışı sadeleştirildi ve aynı sürede daha az kişiyle 100 kat (100-fold, %100 değil) daha fazla sözleşme işlendi.",
@@ -1550,7 +1590,7 @@ window.COURSE_DATA.cse414 = {
             "file": "Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
             "location": "Sayfa 49–52"
           },
-          "isNew": true
+          "isNew": false
         },
         {
           "textTr": "Decision Table oluşturma 5 adımı: (1) Koşul ve değerlerini adlandır, (2) Tüm olası eylemleri adlandır, (3) Tüm olası kuralları listele, (4) Her kural için eylemleri tanımla, (5) Tabloyu sadeleştir. Payroll örneğinde maaşlı çalışan ('S') için Hours worked bir indifferent condition'dır.",
@@ -1558,13 +1598,21 @@ window.COURSE_DATA.cse414 = {
             "file": "Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
             "location": "Sayfa 55–57"
           },
-          "isNew": true
+          "isNew": false
         },
         {
           "textTr": "Pine Valley Furniture WebStore e-ticaret örneğinde JAD oturumu tamamlandıktan sonra sistem yapısı 6 üst düzey sürece sahip bir Level-0 DFD'ye çevrilmiştir.",
           "source": {
             "file": "Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
             "location": "Sayfa 58–60"
+          },
+          "isNew": false
+        },
+        {
+          "textTr": "Görsel tablo (Table 7-4 WebStore Level-0 6 süreç): 1.0 Browse Catalog, 2.0 Select Item for Purchase, 3.0 Display Shopping Cart, 4.0 Check Out Process Order, 5.0 Add/Modify Account Profile ve 6.0 Order Status Request.",
+          "source": {
+            "file": "Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
+            "location": "Sayfa 59"
           },
           "isNew": true
         }
@@ -2599,7 +2647,7 @@ window.COURSE_DATA.cse414 = {
         "file": "Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
         "location": "Sayfa 13–14, 42"
       },
-      "isNew": true
+      "isNew": false
     },
     {
       "id": "cse414-ex-046",
@@ -2624,7 +2672,7 @@ window.COURSE_DATA.cse414 = {
         "file": "Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
         "location": "Sayfa 17, 19–20"
       },
-      "isNew": true
+      "isNew": false
     },
     {
       "id": "cse414-ex-047",
@@ -2649,7 +2697,7 @@ window.COURSE_DATA.cse414 = {
         "file": "Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
         "location": "Sayfa 25"
       },
-      "isNew": true
+      "isNew": false
     },
     {
       "id": "cse414-ex-048",
@@ -2674,7 +2722,7 @@ window.COURSE_DATA.cse414 = {
         "file": "Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
         "location": "Sayfa 25–27"
       },
-      "isNew": true
+      "isNew": false
     },
     {
       "id": "cse414-ex-049",
@@ -2699,7 +2747,7 @@ window.COURSE_DATA.cse414 = {
         "file": "Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
         "location": "Sayfa 33–35"
       },
-      "isNew": true
+      "isNew": false
     },
     {
       "id": "cse414-ex-050",
@@ -2724,7 +2772,7 @@ window.COURSE_DATA.cse414 = {
         "file": "Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
         "location": "Sayfa 38"
       },
-      "isNew": true
+      "isNew": false
     },
     {
       "id": "cse414-ex-051",
@@ -2749,7 +2797,7 @@ window.COURSE_DATA.cse414 = {
         "file": "Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
         "location": "Sayfa 50, 52"
       },
-      "isNew": true
+      "isNew": false
     },
     {
       "id": "cse414-ex-052",
@@ -2774,7 +2822,7 @@ window.COURSE_DATA.cse414 = {
         "file": "Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
         "location": "Sayfa 54–56"
       },
-      "isNew": true
+      "isNew": false
     }
   ],
   "exams": [
@@ -2808,7 +2856,7 @@ window.COURSE_DATA.cse414 = {
             "file": "Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
             "location": "Sayfa 9, 12, 40"
           },
-          "isNew": true
+          "isNew": false
         },
         {
           "id": "cse414-e1-q02-v2",
@@ -2834,7 +2882,7 @@ window.COURSE_DATA.cse414 = {
             "file": "Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
             "location": "Sayfa 15"
           },
-          "isNew": true
+          "isNew": false
         },
         {
           "id": "cse414-e1-q03-v2",
@@ -2860,7 +2908,7 @@ window.COURSE_DATA.cse414 = {
             "file": "Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
             "location": "Sayfa 25"
           },
-          "isNew": true
+          "isNew": false
         },
         {
           "id": "cse414-e1-q04-v2",
@@ -2886,7 +2934,7 @@ window.COURSE_DATA.cse414 = {
             "file": "Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
             "location": "Sayfa 57"
           },
-          "isNew": true
+          "isNew": false
         },
         {
           "id": "cse414-e1-q05",
@@ -3466,7 +3514,7 @@ window.COURSE_DATA.cse414 = {
             "file": "Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
             "location": "Sayfa 16"
           },
-          "isNew": true
+          "isNew": false
         },
         {
           "id": "cse414-e2-q02-v2",
@@ -3492,7 +3540,7 @@ window.COURSE_DATA.cse414 = {
             "file": "Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
             "location": "Sayfa 31–32"
           },
-          "isNew": true
+          "isNew": false
         },
         {
           "id": "cse414-e2-q03-v2",
@@ -3518,7 +3566,7 @@ window.COURSE_DATA.cse414 = {
             "file": "Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
             "location": "Sayfa 25–27"
           },
-          "isNew": true
+          "isNew": false
         },
         {
           "id": "cse414-e2-q04",
@@ -3570,7 +3618,7 @@ window.COURSE_DATA.cse414 = {
             "file": "Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
             "location": "Sayfa 39–40"
           },
-          "isNew": true
+          "isNew": false
         },
         {
           "id": "cse414-e2-q06",
@@ -4124,7 +4172,7 @@ window.COURSE_DATA.cse414 = {
             "file": "Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
             "location": "Sayfa 19–20"
           },
-          "isNew": true
+          "isNew": false
         },
         {
           "id": "cse414-e3-q02-v2",
@@ -4150,7 +4198,7 @@ window.COURSE_DATA.cse414 = {
             "file": "Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
             "location": "Sayfa 26–27"
           },
-          "isNew": true
+          "isNew": false
         },
         {
           "id": "cse414-e3-q03-v2",
@@ -4176,7 +4224,7 @@ window.COURSE_DATA.cse414 = {
             "file": "Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
             "location": "Sayfa 36–38"
           },
-          "isNew": true
+          "isNew": false
         },
         {
           "id": "cse414-e3-q04-v2",
@@ -4202,7 +4250,7 @@ window.COURSE_DATA.cse414 = {
             "file": "Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
             "location": "Sayfa 44–45"
           },
-          "isNew": true
+          "isNew": false
         },
         {
           "id": "cse414-e3-q05",
@@ -4782,7 +4830,7 @@ window.COURSE_DATA.cse414 = {
             "file": "Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
             "location": "Sayfa 47"
           },
-          "isNew": true
+          "isNew": false
         },
         {
           "id": "cse414-e4-q02-v2",
@@ -4808,7 +4856,7 @@ window.COURSE_DATA.cse414 = {
             "file": "Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
             "location": "Sayfa 26"
           },
-          "isNew": true
+          "isNew": false
         },
         {
           "id": "cse414-e4-q03-v2",
@@ -4834,7 +4882,7 @@ window.COURSE_DATA.cse414 = {
             "file": "Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
             "location": "Sayfa 41–42"
           },
-          "isNew": true
+          "isNew": false
         },
         {
           "id": "cse414-e4-q04-v2",
@@ -4860,7 +4908,7 @@ window.COURSE_DATA.cse414 = {
             "file": "Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
             "location": "Sayfa 55–56"
           },
-          "isNew": true
+          "isNew": false
         },
         {
           "id": "cse414-e4-q05",
@@ -5440,7 +5488,7 @@ window.COURSE_DATA.cse414 = {
             "file": "Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
             "location": "Sayfa 30, 32, 43"
           },
-          "isNew": true
+          "isNew": false
         },
         {
           "id": "cse414-e5-q02-v2",
@@ -5466,7 +5514,7 @@ window.COURSE_DATA.cse414 = {
             "file": "Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
             "location": "Sayfa 38"
           },
-          "isNew": true
+          "isNew": false
         },
         {
           "id": "cse414-e5-q03-v2",
@@ -5492,7 +5540,7 @@ window.COURSE_DATA.cse414 = {
             "file": "Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
             "location": "Sayfa 24–26"
           },
-          "isNew": true
+          "isNew": false
         },
         {
           "id": "cse414-e5-q04-v2",
@@ -5518,7 +5566,7 @@ window.COURSE_DATA.cse414 = {
             "file": "Lecture #9_DENİZHAN_DEMİRKOL_WEEK_9.pdf",
             "location": "Sayfa 58–60"
           },
-          "isNew": true
+          "isNew": false
         },
         {
           "id": "cse414-e5-q05",

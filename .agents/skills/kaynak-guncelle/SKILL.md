@@ -36,8 +36,8 @@ Dönem içinde bir dersin klasörüne yeni sunum, ödev veya sınav eklendiğind
    - `site/kaynaklar/<ders>.json` dosyasıyla karşılaştır.
    - **Yeni dosyalar**, **değişen dosyalar** (hash farklı) ve **silinen dosyalar** listesini çıkar ve **kullanıcıya raporla**.
    - Değişiklik yoksa işlemi sonlandır ve kullanıcıyı bilgilendir.
-2. **Yalnızca Yeni ve Değişen Dosyaları Oku:**
-   - `kaynak-okuma` skill'ini yalnızca yeni/değişen dosyalar için çalıştır; okunamayan dosya/sayfa varsa raporla.
+2. **Yalnızca Yeni ve Değişen Dosyaları Kayıpsız Oku:**
+   - Yalnızca yeni/değişen dosyalar için `kaynak-okuma` akışıyla birincil olarak **`lossless-context-guard` (`lcg_index` + `lcg_read(mode="exact", ocr="auto")`)** kullan (düşük OCR güveninde `preview_image` görsel doğrulamasıyla); okunamayan dosya/sayfa varsa raporla. `lcg_*` erişilemezse yedek olarak `scripts/extract_course_sources.py` kullanılır.
 3. **İçerikleri Güncelle (`isNew: true` ile):**
    - **Özetler (`ozet-yazma`):** Yeni dosyalar için özet kartı ekle, değişen dosyaların özetini güncelle; eklenen/değişen maddeleri `isNew: true` yap.
    - **Alıştırmalar (`alistirma-uretme`):** Yeni konulardan alıştırmalar ekle, `isNew: true` yap; dokunulmayanların `id` değerini koru.

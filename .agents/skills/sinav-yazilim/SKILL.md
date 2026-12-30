@@ -9,7 +9,7 @@ description: >-
 
 # Yazılım Mühendisliği Sınavı Üretme (`sinav-yazilim`)
 
-Hedef ders: **`CSE305`** (`CSE305 _Software_Engineering`).
+Hedef ders: **`CSE305`** (`CSE305_Software_Engineering`).
 
 ## Sınav Formatı ve Kurallar
 
@@ -34,7 +34,7 @@ Hedef ders: **`CSE305`** (`CSE305 _Software_Engineering`).
 
 ## Adımlar
 
-1. `CSE305 _Software_Engineering/` içindeki tüm PDF ve TXT kaynaklarını (varsa geçmiş sınav dahil) incele.
+1. `CSE305_Software_Engineering/` içindeki tüm PDF ve TXT kaynaklarını (varsa geçmiş sınav dahil) incele.
 2. 5 deneme × 5 soru için tüm ders konularını kapsayan dengeli bir senaryo planı oluştur.
 3. Her soru için:
    - İngilizce vaka/senaryo ve net alt görevler yaz.

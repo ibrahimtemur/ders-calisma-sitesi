@@ -34,7 +34,7 @@ Bu proje, çalışma alanındaki ders klasörlerinden statik ve çevrimdışı �
 
 | Ders Kodu | Ders Klasörü (Salt Okunur) | Veri Dosyası | Kaynak Takip Dosyası | Sınav Skill'i | Ek Skill |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `cse305` | `CSE305 _Software_Engineering/` | `site/data/cse305.js` | `site/kaynaklar/cse305.json` | `sinav-yazilim` | — |
+| `cse305` | `CSE305_Software_Engineering/` | `site/data/cse305.js` | `site/kaynaklar/cse305.json` | `sinav-yazilim` | — |
 | `cse309` | `CSE309_Computer_Architecture/` | `site/data/cse309.js` | `site/kaynaklar/cse309.json` | `sinav-mimari` | `kopya-kagidi` |
 | `cse317` | `CSE317_Numerical_Analysis/` | `site/data/cse317.js` | `site/kaynaklar/cse317.json` | `sinav-numerik` | — |
 | `cse321` | `CSE321_PM_EE/` | `site/data/cse321.js` | `site/kaynaklar/cse321.json` | `sinav-test` | — |

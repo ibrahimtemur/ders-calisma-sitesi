@@ -18,7 +18,7 @@ window.COURSES = [
     code: "cse305",
     title: "Software Engineering",
     titleTr: "Yazılım Mühendisliği",
-    folder: "CSE305 _Software_Engineering/",
+    folder: "CSE305_Software_Engineering/",
     dataFile: "data/cse305.js",
     accent: "cse305",
     examDate: "2027-01-15",

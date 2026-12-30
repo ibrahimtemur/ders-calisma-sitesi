@@ -15,7 +15,7 @@
 
 ## CSE305 — Software Engineering
 
-- **Klasör:** `CSE305 _Software_Engineering/`
+- **Klasör:** `CSE305_Software_Engineering/`
 - **Toplam Dosya:** 13
 
 ### Sunumlar / Ders Notları (13)

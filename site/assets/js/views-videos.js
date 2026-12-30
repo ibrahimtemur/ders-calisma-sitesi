@@ -36,7 +36,7 @@
 
   // YouTube API'sini yalnızca oynatma istendiğinde yükle.
   let playerReady;
-  function followPlaylist(frame, onIndex) {
+  function followPlaylist(frame, onIndex, onEnded) {
     if (!playerReady) {
       playerReady = new Promise(resolve => {
         if (window.YT && window.YT.Player) return resolve();
@@ -48,7 +48,10 @@
       if (!frame.isConnected) return;
       new window.YT.Player(frame, { events: {
         onStateChange(event) {
-          if (frame.isConnected && event.data === window.YT.PlayerState.PLAYING) {
+          if (!frame.isConnected) return;
+          if (event.data === window.YT.PlayerState.ENDED && onEnded) {
+            onEnded();
+          } else if (event.data === window.YT.PlayerState.PLAYING) {
             onIndex(event.target.getPlaylistIndex());
           }
         }
@@ -233,6 +236,8 @@
           stage.insertBefore(frame, controls);
           followPlaylist(frame, i => {
             if (queue[i] && queue[i] !== current) select(queue[i], true, frame);
+          }, () => {
+            if (current) mark(current, true);
           });
         }
       }

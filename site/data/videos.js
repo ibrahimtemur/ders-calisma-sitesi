@@ -153,7 +153,7 @@ window.App.videoWeeks = {
       week: 10,
       title: "Kök bulma ve sabit nokta iterasyonu",
       sources: ["10_Root_finding_2025.pdf, Sayfa 3–72"],
-      note: "Ek okuma · Newton için yeter koşul, katlı kökler ve yakınsama mertebesi s. 31–49, Secant yakınsaması s. 54, sabit nokta teoremi ve hata sınırı s. 61–72.",
+      note: "Ek okuma · Ortalama Değer Teoremi ve kökün tekliği s. 7–12, Bisection hata sınırı s. 24–26, Newton için yeter koşul, katlı kökler ve yakınsama mertebesi s. 31–49, Secant yakınsaması s. 54, sabit nokta teoremi ve hata sınırı s. 61–72.",
       period: "final",
       videos: [
         { id: "_5pSoqYr5uA", title: "Lineer Olmayan Bir Bilinmeyenli Denklem Nedir?", channel: "BUders", seconds: 623 },
@@ -179,7 +179,7 @@ window.App.videoWeeks = {
       week: 11,
       title: "Sayısal türev, Richardson ve Euler",
       sources: ["11_Numerical_Differentiation_2025.pdf, Sayfa 3–48"],
-      note: "Merkezî farkların hata mertebeleri s. 8–28, merkezî olmayan formüllerin türetimi s. 29–34.",
+      note: "Ek okuma · Merkezî farkların hata mertebeleri ve 2.–4. türev formülleri s. 8–28, merkezî olmayan formüllerin türetimi s. 29–34, genel Richardson extrapolation teoremi s. 36–40.",
       period: "final",
       videos: [
         { id: "q54_HhbMr4I", title: "Sayısal türeve giriş", channel: "BUders", seconds: 1285 },
@@ -199,7 +199,7 @@ window.App.videoWeeks = {
       week: 12,
       title: "Sayısal integral ve bileşik kurallar",
       sources: ["12_Numerical_Integration_2025.pdf, Sayfa 3–56"],
-      note: "Ek okuma · Taylor ile integral s. 6–8, kesinlik derecesi ve hata tahminleri s. 23–30, açık ve kapalı Newton–Cotes s. 31–40, bileşik kurallar s. 41–56.",
+      note: "Ek okuma · Taylor ile integral s. 6–7, açık ve kapalı Newton–Cotes tanımı ve kuralları s. 18–19 ve 31–39, kesinlik derecesi ve hata tahminleri s. 23–30, bileşik orta nokta/yamuk/Simpson kuralları s. 41–56.",
       period: "final",
       videos: [
         { id: "dwEZmv9YVU4", title: "Sayısal İntegrasyon Kavramı ve Çeşitleri", channel: "BUders", seconds: 583 },
@@ -221,12 +221,13 @@ window.App.videoWeeks = {
       week: 13,
       title: "Romberg, özdeğerler ve kuvvet yöntemleri",
       sources: ["13_Eigenvalue_Problem_2025.pdf, Sayfa 3–59", "1-CSE317-Syllabus_2026.pdf, Sayfa 4"],
-      note: "Simetrik matrisler haftalık planda yer alıyor. İlk sunumda Gershgorin çemberleri s. 21–26. Baskın özdeğer, iç çarpım ve normalizasyonla Power Method, Inverse Power ve kaydırma için Türkçe video doğrulanamadı. Bu bölümü s. 27–59’dan çalış.",
+      note: "Simetrik matrisler haftalık planda yer alıyor (sunumda ayrı başlık yok). İlk sunumda 3×3 özdeğer ve köşegenleştirme örneği s. 13–19, Gershgorin çemberleri s. 21–25. Baskın özdeğer, iç çarpım ve normalizasyonla Power Method, Inverse Power ve kaydırma için Türkçe video doğrulanamadı. Bu bölümü s. 27–59’dan çalış.",
       period: "final",
       videos: [
         { id: "pMmPb8V9wu8", title: "Romberg integrasyonu", channel: "RecepEdu", seconds: 548 },
         { id: "M7_Uj42CDq4", title: "Özdeğerler ve özvektörler", channel: "BUders", seconds: 1533 },
         { id: "0b8QoN_26jk", title: "2×2 matrislerde özdeğer ve özvektör bulma", channel: "BUders", seconds: 1197 },
+        { id: "2IPZa7o8_8c", title: "Köşegenleştirme", channel: "BUders", seconds: 1198 },
         { id: "Jp3s2kSujEM", title: "Simetrik matris", channel: "BUders", seconds: 175 },
         { id: "j8Is7u_KEmY", title: "Gershgorin teoremi · Kararlılık uygulaması", channel: "mathworldBD", seconds: 588 },
       ]
@@ -235,10 +236,9 @@ window.App.videoWeeks = {
       week: 14,
       title: "Simetrik olmayan matrislerde özdeğerler · Geçici",
       sources: ["1-CSE317-Syllabus_2026.pdf, Sayfa 4"],
-      note: "Haftalık plana göre geçici seçim. Köşegenleştirme ve karmaşık özdeğer videoları ön hazırlık içindir. 14. hafta sunumu henüz eklenmedi.",
+      note: "Haftalık plana göre geçici seçim. Karmaşık özdeğer videosu ön hazırlık içindir. 14. hafta sunumu henüz eklenmedi.",
       period: "final",
       videos: [
-        { id: "2IPZa7o8_8c", title: "Köşegenleştirme", channel: "BUders", seconds: 1198 },
         { id: "Pt7mFo2sU8k", title: "Karmaşık özdeğer ve özvektörler", channel: "Sürekli Matematik", seconds: 1204 },
       ]
     },
@@ -287,6 +287,7 @@ window.App.videoWeeks = {
     },
     {
       title: "Runge–Kutta yöntemleri",
+      note: "BUders oynatma listesinden ek çalışma. Mevcut sunumlarda ayrı bir konu başlığı olarak yer almıyor.",
       period: "extra",
       videos: [
         { id: "z3aAU99e9Oc", title: "Runge-Kutta Metoduna Giriş", channel: "BUders", seconds: 1229 },

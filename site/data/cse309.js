@@ -1399,6 +1399,24 @@ window.COURSE_DATA.cse309 = {
             "location": "Slayt 91–97"
           },
           "isNew": true
+        },
+        {
+          "textTr": "Fig 8.22–8.23 (ARM Memory System & Virtual Memory Translation): ARM MMU; `Access control hardware` (hata durumunda ARM core'a `Abort` sinyali), `TLB` ve `Virtual memory translation hardware` bileşenlerinden oluşur. 4 bellek bölgesi boyutu desteklenir: `Supersections (16 MB)`, `Sections (1 MB)`, `Large pages (64 KB)` ve `Small pages (4 KB)`. Small page için 2-seviyeli çeviride 32-bit sanal adres `L1 index (bits 31..20, 4096 girdi) + L2 index (bits 19..12, 256 girdi) + page index (bits 11..0, 4 KB)` olarak çözülür.",
+          "period": "both",
+          "source": {
+            "file": "Lecture #5.pptx",
+            "location": "Slayt 98–100"
+          },
+          "isNew": true
+        },
+        {
+          "textTr": "Fig 8.24 & Table 8.6 (ARM Memory-Management Parameters & Access Control): Tanımlayıcı parametreleri `AP/APX` (erişim izni: No access, Read only, Read-write; privileged-only ayrımı), `B` (Bufferable), `C` (Cacheable), `TEX` (Type Extension), `nG` (not Global: 0=global, 1=process-specific), `S` (Shared), `SBZ` (Should Be Zero), `XN` (Execute Never: 0=executable, 1=not executable) ve `Domain` (16 domain) şeklindedir. Domain erişiminde `Clients` bölüm/sayfa izinlerine uyar, `Managers` tablo izinlerini bypass eder.",
+          "period": "both",
+          "source": {
+            "file": "Lecture #5.pptx",
+            "location": "Slayt 101–103"
+          },
+          "isNew": true
         }
       ]
     },

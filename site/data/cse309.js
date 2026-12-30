@@ -289,6 +289,42 @@ window.COURSE_DATA.cse309 = {
             "location": "Slayt 89–90"
           },
           "isNew": false
+        },
+        {
+          "textTr": "Table 1.2 (Computer Generations): 1. nesil (1946–1957, Vacuum tube, 40.000 ops/s), 2. nesil (1957–1964, Transistor, 200.000 ops/s), 3. nesil (1965–1971, SSI/MSI, 1.000.000 ops/s), 4. nesil (1972–1977, LSI, 10.000.000 ops/s), 5. nesil (1978–1991, VLSI, 100.000.000 ops/s) ve 6. nesil (1991–, ULSI, >1.000.000.000 ops/s).",
+          "period": "midterm",
+          "source": {
+            "file": "Lecture #1.pptx",
+            "location": "Slayt 30"
+          },
+          "isNew": true
+        },
+        {
+          "textTr": "Fig 2.1 (Typical I/O Device Data Rates): Tipik veri aktarım hızları — Keyboard (~$10^2$ bps), Mouse (~$3\\times 10^2$ bps), Scanner / Laser printer (~$10^7$ bps), Optical disc (~$5\\times 10^8$ bps), Hard disk (~$10^9$ bps), Wi-Fi / Graphics display (~$10^{10}$ bps) ve Ethernet (~$10^{11}$ bps).",
+          "period": "midterm",
+          "source": {
+            "file": "Lecture #1.pptx",
+            "location": "Slayt 73"
+          },
+          "isNew": true
+        },
+        {
+          "textTr": "Table 2.1 (Performance Factors & System Attributes): Sistem bileşenlerinin performans parametrelerine etkisi — ISA ($I_c, p$), Compiler ($I_c, p, m$), Processor implementation ($p, \\tau$) ve Cache/memory hierarchy ($k, \\tau$).",
+          "period": "midterm",
+          "source": {
+            "file": "Lecture #1.pptx",
+            "location": "Slayt 84"
+          },
+          "isNew": true
+        },
+        {
+          "textTr": "Fig 2.7 (SPEC Evaluation Flowchart): SPEC değerlendirme akışında her benchmark programı 3 kez çalıştırılır, medyan (median) süre seçilir, $\\text{Ratio} = T_{\\text{ref}} / T_{\\text{SUT}}$ oranı hesaplanır ve tüm program oranlarının Geometric Mean değeri alınır.",
+          "period": "midterm",
+          "source": {
+            "file": "Lecture #1.pptx",
+            "location": "Slayt 99"
+          },
+          "isNew": true
         }
       ]
     },
@@ -539,6 +575,51 @@ window.COURSE_DATA.cse309 = {
             "location": "Slayt 133"
           },
           "isNew": false
+        },
+        {
+          "textTr": "Fig 10.12–10.13 (Booth's Algorithm): Başlangıçta $A=0, Q_{-1}=0$ atanır; $(Q_0, Q_{-1})$ bit çifti `10` ise $A \\leftarrow A - M$, `01` ise $A \\leftarrow A + M$, `00`/`11` ise işlem yapılmaz; ardından $(A, Q, Q_{-1})$ üzerinde Arithmetic Shift Right uygulanır ($7 \\times 3$ örneğinde 4 çevrimde `0001 0101` = 21 elde edilir).",
+          "period": "midterm",
+          "source": {
+            "file": "Lecture #2.pptx",
+            "location": "Slayt 66–67"
+          },
+          "isNew": true
+        },
+        {
+          "textTr": "Fig 10.16–10.17 (Restoring Unsigned Division): Her adımda $(A, Q)$ sola kaydırılır (Shift Left) ve $A \\leftarrow A - M$ hesaplanır; $A < 0$ ise $Q_0 \\leftarrow 0$ yapılıp $A \\leftarrow A + M$ ile geri yükleme (restore) yapılır, aksi halde $Q_0 \\leftarrow 1$ atanır; $n$ adım sonunda bölüm $Q$, kalan $A$ kayıtçısında kalır ($7/3 \\Rightarrow Q=2, A=1$).",
+          "period": "midterm",
+          "source": {
+            "file": "Lecture #2.pptx",
+            "location": "Slayt 70–71"
+          },
+          "isNew": true
+        },
+        {
+          "textTr": "Table 10.5 & 10.7 ve Fig 10.22–10.24 (IEEE 754 NaN ve FP Çarpma/Bölme Bias Kuralı): `qNaN` (üs tüm 1, fraction ilk biti `1`) ve `sNaN` (ilk bit `0`) ayrılır; `qNaN` üreten işlemler `sNaN` içeren işlemler, $(\\pm\\infty)-(\\pm\\infty)$, $0\\times\\infty$, $0/0$, $\\infty/\\infty$, $x \\text{ REM } 0$, $\\infty \\text{ REM } y$ ve $x<0$ için $\\sqrt{x}$ şeklindedir. FP çarpmada üsler toplanıp bias çıkarılır (`Add Exponents -> Subtract Bias`), bölmede üsler çıkarılıp bias eklenir (`Subtract Exponents -> Add Bias`).",
+          "period": "midterm",
+          "source": {
+            "file": "Lecture #2.pptx",
+            "location": "Slayt 86–88, 90–92, 97"
+          },
+          "isNew": true
+        },
+        {
+          "textTr": "Fig 11.27 & Fig 11.31 (Flip-Flops & 3-Bit J-K Synchronous Counter): S-R flip-flop'ta `11` girişi tanımsız, J-K flip-flop'ta `11` toggle ($\\overline{Q_n}$), D flip-flop'ta $Q_{n+1}=D$ olur; 3-bit senkron J-K sayıcı giriş denklemleri $J_A=K_A=1$, $J_B=K_B=A$, $J_C=K_C=BA$ şeklindedir.",
+          "period": "midterm",
+          "source": {
+            "file": "Lecture #2.pptx",
+            "location": "Slayt 156, 161"
+          },
+          "isNew": true
+        },
+        {
+          "textTr": "Table 11.11 & Fig 11.34 (PLD / PLA / PAL / CPLD / FPGA): PLA programlanabilir AND + programlanabilir OR, PAL ise programlanabilir AND + sabit OR dizisine sahiptir; tipik FPGA mantık bloğu 4-girişli `16×1` LUT, D Flip-Flop ve 2-to-1 MUX bileşenlerinden oluşur.",
+          "period": "midterm",
+          "source": {
+            "file": "Lecture #2.pptx",
+            "location": "Slayt 162–165"
+          },
+          "isNew": true
         }
       ]
     },
@@ -730,6 +811,42 @@ window.COURSE_DATA.cse309 = {
             "location": "Slayt 45"
           },
           "isNew": false
+        },
+        {
+          "textTr": "Table 3.1 (Classes of Interrupts): 4 kesme sınıfı — `Program` (arithmetic overflow, 0'a bölme, illegal instruction, bellek sınır aşımı), `Timer` (işlemci içi zamanlayıcı), `I/O` (normal tamamlanma veya hata) ve `Hardware failure` (güç kesintisi, bellek parity hatası).",
+          "period": "midterm",
+          "source": {
+            "file": "Lecture #3.pptx",
+            "location": "Slayt 13"
+          },
+          "isNew": true
+        },
+        {
+          "textTr": "Fig 3.14 (Multiple Interrupts Zaman İzlemesi): Öncelik sırası Communication > Disk > Printer iken $t=0$'da User programı başlar, $t=10$'da Printer ISR'ye geçilir, $t=15$'te yüksek öncelikli Communication kesmesi araya girer ($t=25$'te biter), ardından bekleyen Disk ISR çalışır ($t=25\\text{--}35$) ve son olarak Printer ISR $t=40$'ta tamamlanır.",
+          "period": "midterm",
+          "source": {
+            "file": "Lecture #3.pptx",
+            "location": "Slayt 21"
+          },
+          "isNew": true
+        },
+        {
+          "textTr": "QPI Katman Birimleri: QPI protokol yığınında Protocol katmanı `Packets`, Link katmanı 80-bit `Flits` (`72-bit payload + 8-bit CRC`), Physical katmanı ise `Phits` (20 veri şeridi `lane 0..19` + ayrı saat şeridi) birimleriyle çalışır.",
+          "period": "midterm",
+          "source": {
+            "file": "Lecture #3.pptx",
+            "location": "Slayt 32–35"
+          },
+          "isNew": true
+        },
+        {
+          "textTr": "PCIe Physical & TLP/DLLP Yapısı: PCIe fiziksel katmanı `128b/130b` kodlama ve `Scrambler -> 128b/130b -> P/S -> Differential Driver` verici zincirini kullanır; Transaction Layer 4 adres alanı (Memory, I/O, Configuration, Message) tanımlar. TLP bayt düzeni `STP(1) + Seq(2) + Header(12/16) + Data(0–4096) + ECRC(0/4) + LCRC(4) + STP(1)`, DLLP bayt düzeni `Start(1) + DLLP(4) + CRC(2) + End(1)` biçimindedir.",
+          "period": "midterm",
+          "source": {
+            "file": "Lecture #3.pptx",
+            "location": "Slayt 40–41, 44–45"
+          },
+          "isNew": true
         }
       ]
     },
@@ -971,6 +1088,51 @@ window.COURSE_DATA.cse309 = {
             "location": "Slayt 49"
           },
           "isNew": false
+        },
+        {
+          "textTr": "Fig 4.15 (2-Way Set Associative Örnek): 16 MB ana bellek (24-bit adres) ve 16K satırlı (8K set, 4-bayt blok) 2-way set associative cache tasarımında adres `Tag = 9 bit`, `Set = 13 bit`, `Word = 2 bit` olarak bölünür.",
+          "period": "midterm",
+          "source": {
+            "file": "Lecture #4.pptx",
+            "location": "Slayt 43"
+          },
+          "isNew": true
+        },
+        {
+          "textTr": "Table 4.4–4.5 & Fig 4.18 (Intel Cache Evrimi ve Pentium 4 CD/NW Modları): Intel önbellek evrimi `386` (harici) $\\to$ `486` (on-chip L1) $\\to$ `Pentium` (split I/D) $\\to$ `Pentium Pro` (back-side bus L2) $\\to$ `Pentium II` (on-chip L2) $\\to$ `Pentium 4` (on-chip L3: L1I `12K μops`, L1D `16 KB`, L2 `512 KB`, L3 `1 MB`) biçimindedir. `CD/NW` kontrol bitlerinde `(0,0)` tümü açık, `(1,0)` cache fills kapalı / WT+invalidates açık, `(1,1)` tümü kapalı, `CD=0, NW=1` ise geçersiz kombinasyondur.",
+          "period": "midterm",
+          "source": {
+            "file": "Lecture #4.pptx",
+            "location": "Slayt 53–55"
+          },
+          "isNew": true
+        },
+        {
+          "textTr": "Fig 5.10 (Hamming 8-Bit Somut Örnek): Saklanan 8-bit veri `00111001` için üretilen kontrol bitleri `C8..C1 = 0111` olur; 6. veri biti bozulduğunda yeniden hesaplanan `0001` ile XOR alındığında syndrome `0110` (`=6`) doğrudan hatalı bit konumunu gösterir.",
+          "period": "midterm",
+          "source": {
+            "file": "Lecture #4.pptx",
+            "location": "Slayt 77"
+          },
+          "isNew": true
+        },
+        {
+          "textTr": "Fig 5.13 (SDRAM Zamanlaması) & DDR1–DDR4 Karşılaştırma Tablosu: SDRAM `BL=4, CAS=2` okuma zamanlamasında `T0`'da verilen okuma komutu sonrası veriler `T3..T6` çevrimlerinde çıkar; DDR1/2/3/4 için prefetch `2/4/8/8` bit, çalışma voltajı `2.5 / 1.8 / 1.5 / 1.2 V` ve FSB aktarım hızı `200–400 / 400–1066 / 800–2133 / 2133–4266 Mbps` aralığındadır.",
+          "period": "midterm",
+          "source": {
+            "file": "Lecture #4.pptx",
+            "location": "Slayt 83, 85"
+          },
+          "isNew": true
+        },
+        {
+          "textTr": "RAID 2/3/6, SSD vs HDD ve Blu-Ray: RAID 2 Hamming kodu kullanır (ticari olarak kullanılmaz), RAID 3 bit-interleaved parity ile tek disk işlem hızında çalışır, RAID 6'da veri kaybı için MTTR içinde 3 disk arızası gerekir; SSD (`200–550 Mbps`, `2–3 W`, ~`0.50 USD/GB`) vs HDD (`50–120 Mbps`, `6–7 W`, ~`0.15 USD/GB`); Blu-Ray `405 nm` mavi-mor lazer ile tek katmanda `25 GB` depolar.",
+          "period": "midterm",
+          "source": {
+            "file": "Lecture #4.pptx",
+            "location": "Slayt 118–119, 121, 124"
+          },
+          "isNew": true
         }
       ]
     },
@@ -1192,6 +1354,51 @@ window.COURSE_DATA.cse309 = {
             "location": "Slayt 90–91, 96"
           },
           "isNew": false
+        },
+        {
+          "textTr": "Fig 7.8 (82C59A Cascading): 1 Master ve 8 Slave 82C59A kesme denetleyicisi kaskad bağlanarak 80386 işlemcisinin tek `INTR` hattına 64 harici cihaz (`00–63`) bağlanabilir.",
+          "period": "both",
+          "source": {
+            "file": "Lecture #5.pptx",
+            "location": "Slayt 21"
+          },
+          "isNew": true
+        },
+        {
+          "textTr": "Fig 7.13 (DMA vs Interrupt Breakpoints): DMA breakpoint'leri tek bir komut içindeki her bus-cycle sınırında (Instruction, Operand veya Store öncesi) oluşabilirken, Interrupt breakpoint'i yalnızca komut yürütmesi tamamen bittikten sonra (Store Result sonrası) oluşur.",
+          "period": "both",
+          "source": {
+            "file": "Lecture #5.pptx",
+            "location": "Slayt 27"
+          },
+          "isNew": true
+        },
+        {
+          "textTr": "Fig 7.15 (8237A) & Fig 7.17 (Normal DMA vs DDIO): 8237A DMA denetleyicisi `DREQ -> HRQ -> HLDA -> DACK` el sıkışma sinyallerini ve `IOR, IOW, MEMR, MEMW` kontrol hatlarını kullanır; Intel DDIO (Direct Data I/O) ise normal DMA'daki main memory aşamasını atlayarak veriyi doğrudan Last Level Cache (LLC) içine enjekte eder (gelen 3 adım, giden 2 adım).",
+          "period": "both",
+          "source": {
+            "file": "Lecture #5.pptx",
+            "location": "Slayt 29, 38"
+          },
+          "isNew": true
+        },
+        {
+          "textTr": "Fig 8.18–8.19 (TLB ve Cache İşleyişi): CPU önce TLB'yi sorgular; TLB miss durumunda Page Table'a başvurulur, sayfa ana bellekte değilse page fault rutini (diskten okuma, gerekirse page replacement, tablo güncelleme ve komuta dönüş) çalışır; elde edilen fiziksel adres (`Tag + Remainder`) ardından Cache'te aranır.",
+          "period": "both",
+          "source": {
+            "file": "Lecture #5.pptx",
+            "location": "Slayt 87–88"
+          },
+          "isNew": true
+        },
+        {
+          "textTr": "Fig 8.20–8.21 & Table 8.5 (x86 Bellek Yönetimi ve Koruma Düzeyleri): x86'da 4 koruma düzeyi bulunur (Level 0 en korumalı, Level 3 en az korumalı; erişim için `clearance <= classification` gerekir). İki aşamalı adres çevirimi Logical (`16-bit selector [Index + TI + RPL] + 32-bit offset`) $\\to$ GDT (Segment Descriptor: `Base, Limit, G, D/B, DPL, P`) $\\to$ 32-bit Linear (`10-bit Dir + 10-bit Table + 12-bit Offset`) $\\to$ 2-seviyeli Page Directory (1024 girdi) + Page Table (1024 girdi; `P, RW, US, PWT, PCD, A, D, PS`) $\\to$ Physical biçimindedir (sayfa boyutu `4 KB` veya `4 MB`, TLB 32 girdi).",
+          "period": "both",
+          "source": {
+            "file": "Lecture #5.pptx",
+            "location": "Slayt 91–97"
+          },
+          "isNew": true
         }
       ]
     },

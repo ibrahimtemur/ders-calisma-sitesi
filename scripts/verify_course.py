@@ -195,7 +195,8 @@ def verify_course(course_code: str, check_clean: bool = False) -> int:
 
     # 1. Disk & SHA-256 hash integrity
     disk_files = {}
-    for r, _, fns in os.walk(course_dir):
+    for r, dirs, fns in os.walk(course_dir):
+        dirs[:] = [d for d in dirs if d != "videoları"]
         for fn in fns:
             fp = Path(r) / fn
             if fp.suffix.lower() in {".pdf", ".pptx", ".docx", ".txt", ".csv"}:

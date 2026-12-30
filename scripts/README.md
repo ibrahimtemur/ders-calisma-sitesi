@@ -13,3 +13,23 @@ Bu klasör, `AGENTS.md` Kural 11 uyarınca tekrar kullanılacak kalıcı gelişt
   - Sayfa aralığı okuma: `python scripts/extract_course_sources.py --read ".tmp/<ders>_text/<dosya>.txt" --start-page 1 --end-page 20`
 - **`verify_course.py`**: `site/data/<ders>.js` ve `site/kaynaklar/<ders>.json` üzerinde SHA-256 bütünlük, %100 özet kapsamı, hariç/bağlam dosya ve isim sızıntısı, gerçek PDF sayfa aralığı, sınav formatı/kimlik/tekrarsızlık, dil kuralları, KaTeX dengesi, çevrimdışı hijyen ve `.tmp/` temizlik kontrolünü yürütür.
   - Kullanım: `python scripts/verify_course.py --course cse317 [--check-clean]`
+
+## Kaynak kayıtlarını yenileme
+
+Önce güncelleme yapılacak dersin yeni, değişen ve silinen belgelerini belirleyin. Betik hem manifest üretiminde hem metin çıkarımında ders klasörünün adıyla eşleşen `site/kaynaklar/<ders>.json` kaydını okur. Aynı göreli yoldaki belgelerin `excluded`, `context` ve `duplicate` durumlarını korur. Komutta açıkça verilen sınıflandırma önceliklidir.
+
+Yeni veya yeniden adlandırılmış belgeler için sınıflandırmayı kontrol edin. Özel durum belirtilmeyen yeni belgeler kapsama alınır. Her seçenek dosya adı veya klasöre göre göreli yol alır ve birden fazla kez kullanılabilir.
+
+| Seçenek | Kullanım |
+| --- | --- |
+| `--exclude` | Not, yoklama ve sınav salonu listeleri |
+| `--context` | Syllabus ve Organizational Issues belgeleri |
+| `--duplicate` | Aynı materyalin ikinci kopyası |
+
+Örneğin CSE317 için ilk kaydı oluştururken iki özel belgeyi şu şekilde belirtin.
+
+```bash
+python scripts/extract_course_sources.py --course-dir CSE317_Numerical_Analysis --course-code cse317 --exclude "Sinav_Calisma/CSE317 - Nümerik Analiz _Arasınav.pdf" --context "Sunumlar/1-CSE317-Syllabus_2026.pdf" --manifest-out site/kaynaklar/cse317.json
+```
+
+Güncellemeden sonra belge yollarını ve kapsam sayılarını karşılaştırın. `node scripts/validate_data.js` ve `python scripts/verify_course.py --course cse317 --check-clean` komutlarını çalıştırın. Diğer derslerde ilgili ders kodunu kullanın.

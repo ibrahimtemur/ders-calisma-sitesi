@@ -5,8 +5,8 @@ tarar, SHA-256 hash manifesti üretir ve PDF/PPTX/DOCX metinlerini sayfa/slayt
 numaralarını koruyarak çıkarır (gerekirse düşük metinli sayfalara 200 DPI RapidOCR uygular).
 
 Kullanım:
-  python scripts/extract_course_sources.py --course-dir "CSE317_Numerical_Analysis" --manifest-out "site/kaynaklar/cse317.json" --course-code "cse317" --exclude "CSE317_MT+HW1_Grades.pdf" --exclude "CSE317 - Nümerik Analiz _Arasınav.pdf" --context "1-CSE317-Syllabus_2026.pptx"
-  python scripts/extract_course_sources.py --course-dir "CSE317_Numerical_Analysis" --extract-out ".tmp/cse317_text" --exclude "CSE317_MT+HW1_Grades.pdf" --exclude "CSE317 - Nümerik Analiz _Arasınav.pdf" --context "1-CSE317-Syllabus_2026.pptx"
+  python scripts/extract_course_sources.py --course-dir "CSE317_Numerical_Analysis" --manifest-out "site/kaynaklar/cse317.json" --course-code "cse317" --exclude "CSE317 - Nümerik Analiz _Arasınav.pdf" --context "1-CSE317-Syllabus_2026.pdf"
+  python scripts/extract_course_sources.py --course-dir "CSE317_Numerical_Analysis" --extract-out ".tmp/cse317_text" --exclude "CSE317 - Nümerik Analiz _Arasınav.pdf" --context "1-CSE317-Syllabus_2026.pdf"
   python scripts/extract_course_sources.py --read ".tmp/cse317_text/01_Preliminaries.pdf.txt" --start-page 1 --end-page 15
 """
 import argparse
@@ -416,9 +416,28 @@ def extract_text_lines(path: Path, out_file: Path):
     return {"lines": len(lines)}
 
 
+def preserve_classifications(course_dir: Path, excludes: set, contexts: set, duplicates: set):
+    """Mevcut dersin özel durumlarını hem manifest hem metin çıkarımı için koru."""
+    records = Path(__file__).resolve().parents[1] / "site" / "kaynaklar"
+    folder = course_dir.resolve().name
+    path = records / (folder.split("_", 1)[0].lower() + ".json")
+    if not path.is_file():
+        return
+    manifest = json.loads(path.read_text(encoding="utf-8"))
+    if manifest["courseFolder"].casefold() != folder.casefold():
+        return
+    groups = {"excluded": excludes, "context": contexts, "duplicate": duplicates}
+    explicit = excludes | contexts | duplicates
+    for entry in manifest["files"]:
+        status = entry["status"]
+        if status in groups and entry["path"] not in explicit and entry["fileName"] not in explicit:
+            groups[status].add(entry["path"])
+
+
 def build_manifest(course_dir: Path, course_code: str, excludes: set, contexts: set, duplicates: set):
     files = []
-    for root, _, filenames in os.walk(course_dir):
+    for root, dirs, filenames in os.walk(course_dir):
+        dirs[:] = [d for d in dirs if d != "videoları"]
         for fn in sorted(filenames):
             fp = Path(root) / fn
             if fp.suffix.lower() not in SUPPORTED_EXTS:
@@ -525,6 +544,7 @@ def main():
     excludes = set(args.exclude)
     contexts = set(args.context)
     duplicates = set(args.duplicate)
+    preserve_classifications(course_dir, excludes, contexts, duplicates)
 
     if args.manifest_out:
         manifest = build_manifest(course_dir, args.course_code or course_dir.name.lower(), excludes, contexts, duplicates)
@@ -542,7 +562,8 @@ def main():
         out_dir = Path(args.extract_out)
         out_dir.mkdir(parents=True, exist_ok=True)
         report = []
-        for root, _, filenames in os.walk(course_dir):
+        for root, dirs, filenames in os.walk(course_dir):
+            dirs[:] = [d for d in dirs if d != "videoları"]
             for fn in sorted(filenames):
                 fp = Path(root) / fn
                 ext = fp.suffix.lower()

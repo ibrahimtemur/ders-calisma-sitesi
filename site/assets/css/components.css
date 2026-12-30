@@ -349,6 +349,7 @@
 /* ÖZET AKORDEONLARI (<details>) */
 .summary-list { display: flex; flex-direction: column; gap: 12px; }
 .summary-card {
+  overflow-wrap: anywhere;
   background: var(--bg-surface);
   border: 1px solid var(--border-default);
   border-radius: var(--radius-md);
@@ -382,6 +383,17 @@
   flex-direction: column;
   gap: 10px;
 }
+/* Geniş denklemler yalnızca kendi alanlarında kaydırılır. */
+:is(.summary-card, .q-card) .math-inline {
+  display: inline-block;
+  vertical-align: middle;
+  /* KaTeX alt indislerinin sağa uzanan kısmına yer bırak. */
+  padding-right: 0.2em;
+  margin-right: -0.2em;
+  max-width: 100%;
+  overflow-x: auto;
+}
+:is(.summary-card, .q-card) .math-display { overflow-x: auto; }
 .formula-block {
   padding: 10px 14px;
   background: var(--bg-elevated);
@@ -393,9 +405,6 @@
 
 /* Kaynak etiketi & YENİ rozeti */
 .source-tag {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
   margin-top: 8px;
   font-family: var(--font-mono);
   font-size: 12px;
@@ -460,6 +469,7 @@
 
 /* Soru Kartı */
 .q-card {
+  overflow-wrap: anywhere;
   background: var(--bg-surface);
   border: 1px solid var(--border-default);
   border-radius: var(--radius-md);
@@ -501,6 +511,7 @@
 /* MCQ şıkları */
 .opt-list { display: flex; flex-direction: column; gap: 8px; }
 .opt-btn {
+  overflow-wrap: anywhere;
   width: 100%;
   min-height: 44px;
   padding: 10px 12px;
@@ -513,6 +524,7 @@
   border-radius: var(--radius-sm);
   line-height: 1.45;
 }
+.opt-btn > span:last-child, .rubric-item > :nth-child(2) { min-width: 0; }
 .opt-btn:hover:not(:disabled) { border-color: var(--accent); }
 .opt-btn:disabled { cursor: default; }
 .opt-key {
@@ -843,6 +855,14 @@ kbd {
     gap: 8px;
   }
   .row-shortcuts { justify-content: flex-start; }
+}
+
+@media (max-width: 640px) {
+  .summary-card > summary {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+  }
 }
 
 /* Haftalık video listesi */

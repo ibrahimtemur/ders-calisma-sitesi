@@ -2,7 +2,7 @@
 
 # Ders Çalışma Sitesi
 
-**Çevrimdışı öncelikli, sıfır bağımlılıklı, kaynak doğrulamalı CS final çalışma platformu.**
+**Beş bilgisayar mühendisliği dersi için çevrimdışı çalışma ve deneme sınavları.**
 
 [![Validate Data](https://github.com/ibrahimtemur/ders-calisma-sitesi/actions/workflows/validate.yml/badge.svg)](https://github.com/ibrahimtemur/ders-calisma-sitesi/actions/workflows/validate.yml)
 [![Live Demo](https://img.shields.io/badge/Vercel-Live%20Site-000000?logo=vercel&logoColor=white)](https://ders-calisma-sitesi-xi.vercel.app)
@@ -18,83 +18,82 @@
 
 ## Genel Bakış
 
-Bu depo, 5 bilgisayar mühendisliği dersi için **yalnızca ilgili ders kaynaklarından** (PDF, PPTX, DOCX, CSV, TXT) üretilmiş özetleri, alıştırmaları, 5'er adet deneme sınavını ve çift yüz yazdırılabilir A4 çalışma notunu sunan **saf statik** bir web uygulamasıdır.
+[site/index.html](site/index.html) dosyasını tarayıcıda açarak çalışmaya başlayabilirsiniz. Özetler, alıştırmalar, sınavlar ve CSE309 A4 notları internet bağlantısı olmadan çalışır. Matematik gösterimi için yerel KaTeX kullanılır.
 
-- **İnternet gerektirmez:** `site/index.html` dosyasına çift tıklandığında (`file://`) harici CDN veya `fetch` kullanmadan eksiksiz çalışır.
-- **Kapalı kaynak ilkesi:** Tüm özet, soru, cevap ve açıklamalar doğrudan ilgili dosya ve sayfa/slayt referansı taşır.
-- **Gizlilik:** Ham ders klasörleri, PDF/PPTX/DOCX kaynakları, not/oturma listeleri ve ortam değişkenleri `.gitignore` ile repo dışında tutulur.
+Özetler ve sorular yalnızca ilgili dersin belgelerinden hazırlanır. Her madde, dosya adı ve sayfa, slayt veya ilgili metin konumuyla kaynağına bağlanır. [Kaynak envanterinde](site/envanter.md) 70 belge kayıtlıdır. Bunların 64'ü özete dahildir. Dördü yalnızca bağlam sağlar, biri kapsam dışıdır ve biri mükerrer kopyadır.
 
 ## Özellikler
 
-- **Yapılandırılmış Ders Özetleri:** Konu başlıkları, tanımlar, formüller ve sınavda öne çıkan noktalar (`isNew` rozetiyle güncel eklemeler işaretli).
-- **Konu Bazlı Alıştırmalar:** Cevap ve Türkçe açıklama (İngilizce teknik terimlerle) varsayılan olarak gizli; kontrol sonrası açılır.
-- **5 Deneme Sınavı / Ders:** Dersin sınav formatına uygun çoktan seçmeli, klasik senaryo (rubrikli), çok şıklı sayısal ve karma sınavlar.
-- **Yerel KaTeX Desteği:** Matematiksel ifadeler `site/vendor/katex/` altındaki yerel kopyayla sıfır CDN bağımlılığıyla render edilir.
-- **Çift Yüz A4 Kopya Kağıdı (`CSE309`):** `priority: 1` (ön yüz) ve `priority: 2–3` (arka yüz) dengeli dağılım, dönem (`period`) etiketi ve yazdırma önizlemesi.
-- **Otomatik Şema Doğrulama (CI):** Her `push` ve `pull_request` işleminde GitHub Actions üzerinden `node scripts/validate_data.js` çalışır.
+- **Çalışma konsolu** yaklaşan sınavı öne çıkarır. Dersleri tarihe veya koda göre sıralayabilir, sınav tarihini düzenleyebilir ve koyu veya açık tema seçebilirsiniz.
+- **Özetler** konu başlıklarını, tanımları, formülleri ve sınavda öne çıkan noktaları bir araya getirir. Son güncellemede değişen maddeler `YENİ` etiketi taşır.
+- **Alıştırmalar ve denemeler** İngilizce sorularla çalışmanızı sağlar. Çoktan seçmeli sorularda yanlış yanıtın nedenini Türkçe görebilir, açık uçlu soruları örnek cevap ve puanlama ölçütleriyle değerlendirebilirsiniz.
+- **Sınav gezgininde** önceki ve sonraki soru için yön tuşlarını, işaretlemek için `F` tuşunu kullanabilirsiniz. Telefonda gezgin alt çubuktan açılır.
+- **CSE309** için vize öncesi ve sonrası filtreleri vardır. Her denemede en az üç soru ödevlerden türetilir. A4 notlarının ön yüzünde 23 kritik madde, arka yüzünde 16 ek madde bulunur.
+- **CSE317 Videolar** sekmesi 149 YouTube videosunu vize, final ve ek örnekler için gruplar. Plan ve izleme işaretleri çevrimdışı kullanılabilir. Oynatma internet gerektirir. `file://` üzerinden açıldığında bağlantılar YouTube'a yönlendirir. Yayındaki sitede gömülü oynatıcı yalnızca oynatma başlatıldığında yüklenir.
+
+Tema, tarih değişiklikleri, cevaplar ve izleme ilerlemesi tarayıcının `localStorage` alanına kaydedilir. Yerel dosya ile yayındaki site bu kayıtları paylaşmaz.
 
 ## Ders Kapsamı
 
-| Ders | Türkçe Adı | Sınav Tarihi | Format | Özet | Alıştırma | Deneme |
-| :--- | :--- | :---: | :--- | :---: | :---: | :---: |
-| **CSE317** | Nümerik Analiz | 11 Oca 2027 (`16:00–17:30`) | 5×5 çok şıklı (`a-b-c`) | 13 | 50 | 5 |
-| **CSE305** | Yazılım Mühendisliği | 15 Oca 2027 (`08:30–10:00`) | 5×5 senaryo klasik (rubrikli) | 13 | 50 | 5 |
-| **CSE414** | Sistem Analizi ve Tasarım | 18 Oca 2027 (`15:30–17:00`) | 5×25 çoktan seçmeli | 7 | 52 | 5 |
-| **CSE309** | Bilgisayar Mimarisi | 21 Oca 2027 (`15:45–17:15`) | 5×15 karma + çift yüz A4 | 8 | 48 | 5 |
-| **CSE321** | Proje Yönetimi ve Müh. Ekonomisi | 22 Oca 2027 (`14:30–16:00`) | 5×25 çoktan seçmeli | 21 | 48 | 5 |
+| Ders | Türkçe adı | Final tarihi | Her denemenin içeriği | Özet | Alıştırma | Deneme |
+| :--- | :--- | :--- | :--- | ---: | ---: | ---: |
+| **CSE317** | Nümerik Analiz | 11 Oca 2027 · 16:00–17:30 | 5 sayısal soru, her biri a/b/c | 14 | 54 | 5 |
+| **CSE305** | Yazılım Mühendisliği | 15 Oca 2027 · 08:30–10:00 | 5 senaryo, puanlama ölçütleriyle | 13 | 50 | 5 |
+| **CSE414** | Sistem Analizi ve Tasarım | 18 Oca 2027 · 15:30–17:00 | 25 çoktan seçmeli soru | 7 | 52 | 5 |
+| **CSE309** | Bilgisayar Mimarisi | 21 Oca 2027 · 15:45–17:15 | 8 test, 4 klasik, 3 problem | 9 | 54 | 5 |
+| **CSE321** | Proje Yönetimi ve Mühendislik Ekonomisi | 22 Oca 2027 · 14:30–16:00 | 25 çoktan seçmeli soru | 21 | 48 | 5 |
+| **Toplam** | | | **375 ana soru** | **64** | **258** | **25** |
 
-*Toplam: **62 özet kartı**, **248 alıştırma**, **25 deneme sınavı**.*
+Tarihler ve içerik sayıları [ders kataloğundan](site/data/courses.js) alınır. CSE317'nin 75 alt sorusu ana soru toplamına ayrıca eklenmez.
 
 ## Hızlı Başlangıç
 
-Kurulum veya derleme adımı gerekmez:
+Özel depoya erişiminiz varsa aşağıdaki komutlarla yerel kopyayı alabilirsiniz.
 
 ```bash
 git clone https://github.com/ibrahimtemur/ders-calisma-sitesi.git
 cd ders-calisma-sitesi
 ```
 
-`site/index.html` dosyasını herhangi bir tarayıcıda doğrudan açmanız yeterlidir.
+`site/index.html` dosyasına çift tıklayın. Siteyi kullanmak için derleme, sunucu veya ham ders belgeleri gerekmez.
 
 ## Doğrulama ve Geliştirme
 
-Veri bütünlüğü, benzersiz kimlikler, kaynak referansları ve puan toplamları Node.js ve Python betikleriyle denetlenir:
+Şema, kimlikler, kaynak alanları, puanlar ve katalog sayıları için proje kökünde Node.js ile aşağıdaki testleri çalıştırın. GitHub Actions, `main` dalına yapılan push ve bu dalı hedefleyen pull request işlemlerinde ilk komutu çalıştırır.
 
 ```bash
-# 1. Şema, id tekilliği, kaynak alanı ve puan doğrulaması (Node built-in, bağımlılıksız)
 node scripts/validate_data.js
-
-# 2. Bir dersin manifest, sayfa aralığı, KaTeX, dil ve isim sızıntısı denetimi
-python scripts/verify_course.py --course cse305 --check-clean
-python scripts/verify_course.py --course cse414 --check-clean
-
-# 3. Kaynak klasöründen SHA-256 manifest üretme ve metin/OCR çıkarma
-python scripts/extract_course_sources.py --course-dir "<ders_klasörü>" --course-code "<ders>" --manifest-out "site/kaynaklar/<ders>.json"
+node scripts/validate_data.js --fixture
 ```
+
+Kaynak kontrolü için yerel ders klasörleri, Node.js, Python, PyMuPDF, python-pptx ve python-docx gerekir. Her ders ayrı doğrulanır.
+
+```bash
+python scripts/verify_course.py --course cse305 --check-clean
+python scripts/verify_course.py --course cse309 --check-clean
+python scripts/verify_course.py --course cse317 --check-clean
+python scripts/verify_course.py --course cse321 --check-clean
+python scripts/verify_course.py --course cse414 --check-clean
+```
+
+Bu kontroller SHA-256 değerlerini, kaynak konumlarını, sınav biçimini, dil kurallarını, isim sızıntılarını, KaTeX ifadelerini ve geçici dosya temizliğini denetler. İçerik değiştiğinde ayrıca ilgili sayfalar yeniden okunur ve cevaplar bağımsız olarak çözülür.
+
+Kaynak güncellemesinde [proje kurallarını](AGENTS.md) ve [yardımcı araçların kullanımını](scripts/README.md) izleyin. Tek seferde bir derse ait yeni ve değişen belgeleri işleyin. Değişmeyen soru kimliklerini koruyun. Ders verisi, katalog, kaynak kaydı ve envanterin uyumunu kontrol edin.
 
 ## Proje Yapısı
 
-```text
-.
-├── .github/workflows/validate.yml   # GitHub Actions veri doğrulama CI
-├── scripts/
-│   ├── validate_data.js             # Şema ve bütünlük doğrulayıcı
-│   ├── verify_course.py             # Kaynak, KaTeX, dil ve hijyen denetimi
-│   ├── extract_course_sources.py    # SHA-256 manifest & PDF/PPTX/OCR çıkarıcı
-│   └── README.md                    # Yardımcı araç kullanım notları
-├── site/                            # Vercel'e gönderilen tek klasör
-│   ├── index.html                   # Uygulama giriş noktası (file:// uyumlu)
-│   ├── assets/                      # Stil ve uygulama mantığı
-│   ├── data/                        # courses.js ve ders veri dosyaları (<ders>.js)
-│   ├── kaynaklar/                   # Dosya adı ve SHA-256 kaynak manifestleri
-│   ├── vendor/                      # Yerel KaTeX kopyası (CDN'siz)
-│   └── envanter.md                  # Kaynak envanter notları
-├── AGENTS.md                        # Proje kuralları ve iş akışı
-├── DESIGN.md                        # Tasarım ilkeleri
-└── LICENSE                          # MIT Lisansı
-```
+| Konum | Görev |
+| :--- | :--- |
+| [site/index.html](site/index.html) | Statik uygulamanın giriş noktası |
+| [site/assets/js/](site/assets/js/) | Hash tabanlı gezinme, yerel kayıtlar ve ekranlar |
+| [site/assets/css/](site/assets/css/) | Tema, mobil düzen ve A4 baskı stilleri |
+| [site/data/](site/data/) | Ders kataloğu, seçildiğinde yüklenen ders verileri ve `videos.js` çalışma planı |
+| [site/vendor/katex/](site/vendor/katex/) | Yerel matematik kütüphanesi ve fontlar |
+| [site/kaynaklar/](site/kaynaklar/) | Belge yolları, kapsamları ve SHA-256 değerleri |
+| [scripts/](scripts/) | Kaynak çıkarma ve doğrulama araçları |
+| [DESIGN.md](DESIGN.md) | Görsel tasarım ve etkileşim kuralları |
 
-> **Not:** Ders klasörleri (`CSE305/`, `CSE309/`, `CSE317/`, `CSE321/`, `CSE414/`), ham PDF/PPTX/DOCX dosyaları ve `.env` dosyaları `.gitignore` altındadır ve bu depoda barındırılmaz.
+Ham ders klasörleri, not ve oturma listeleri ile ortam dosyaları depoya eklenmez. Vercel dağıtımının kökü `site/` klasörüdür. [.vercelignore](site/.vercelignore) envanteri, kaynak kayıtlarını ve örnek veri dosyasını dağıtım dışında bırakır.
 
 ## Lisans
 

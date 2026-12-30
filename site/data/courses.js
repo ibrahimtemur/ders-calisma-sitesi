@@ -54,7 +54,7 @@ window.COURSES = [
     examFormat: "mixed",
     hasCheatSheet: true,
     hasPeriod: true,
-    counts: { summaries: 8, exercises: 48, exams: 5 }
+    counts: { summaries: 9, exercises: 54, exams: 5 }
   },
   {
     code: "cse321",

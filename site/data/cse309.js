@@ -1196,6 +1196,208 @@ window.COURSE_DATA.cse309 = {
       ]
     },
     {
+      "id": "cse309-sum-09",
+      "file": "Presentations/Lecture #6.pdf",
+      "title": "06 — CPU: Structure & Function (Registers, Instruction Cycle, Pipelining, x86 & ARM)",
+      "period": "final",
+      "isNew": true,
+      "topics": [
+        {
+          "text": "Processor organization: 5 temel işlemci gereksinimi (fetch/interpret instruction, fetch/process/write data) ve CPU iç yapısı",
+          "range": "Sayfa 2–4",
+          "period": "final",
+          "source": {
+            "file": "Lecture #6.pdf",
+            "location": "Sayfa 2–4"
+          },
+          "isNew": true
+        },
+        {
+          "text": "Register organization: User-visible registers (general, data, address, condition codes + avantaj/dezavantaj), Control & Status registers (PC, IR, MAR, MBR, PSW) ve MC68000 / 8086 / 80386–Pentium 4 örnekleri",
+          "range": "Sayfa 5–10",
+          "period": "final",
+          "source": {
+            "file": "Lecture #6.pdf",
+            "location": "Sayfa 5–10"
+          },
+          "isNew": true
+        },
+        {
+          "text": "Instruction cycle (Fetch, Indirect, Execute, Interrupt), state diagram ve Fetch/Indirect/Interrupt data flow diyagramları",
+          "range": "Sayfa 11–16",
+          "period": "final",
+          "source": {
+            "file": "Lecture #6.pdf",
+            "location": "Sayfa 11–16"
+          },
+          "isNew": true
+        },
+        {
+          "text": "Instruction pipelining: 2-stage ve 6-stage pipeline (FI, DI, CO, FO, EI, WO), conditional branch penalty ve speedup faktörleri",
+          "range": "Sayfa 17–24",
+          "period": "final",
+          "source": {
+            "file": "Lecture #6.pdf",
+            "location": "Sayfa 17–24"
+          },
+          "isNew": true
+        },
+        {
+          "text": "Pipeline hazards (Resource, Data: RAW/WAR/WAW, Control) ve branch yönetimi (Multiple Streams, Prefetch Branch Target, Loop Buffer, Static/Dynamic Branch Prediction, BHT, Delayed Branch)",
+          "range": "Sayfa 25–37",
+          "period": "final",
+          "source": {
+            "file": "Lecture #6.pdf",
+            "location": "Sayfa 25–37"
+          },
+          "isNew": true
+        },
+        {
+          "text": "Intel 80486 5-stage pipelining (Fetch, D1, D2, Execute, Write back) ve zamanlama örnekleri (no load delay, pointer load delay, branch timing)",
+          "range": "Sayfa 38–39",
+          "period": "final",
+          "source": {
+            "file": "Lecture #6.pdf",
+            "location": "Sayfa 38–39"
+          },
+          "isNew": true
+        },
+        {
+          "text": "x86 işlemci ailesi: 32/64-bit integer ve FPU registerları, EFLAGS, CR0–CR4, MMX–FP eşlemesi, Interrupts vs. Exceptions ve x86 Vector Table",
+          "range": "Sayfa 40–45",
+          "period": "final",
+          "source": {
+            "file": "Lecture #6.pdf",
+            "location": "Sayfa 40–45"
+          },
+          "isNew": true
+        },
+        {
+          "text": "ARM işlemci: RISC özellikleri, 7 processor mode (User + 5 Exception + System), banked registers (R0–R15, CPSR, SPSR) ve ARM Interrupt Vector Table",
+          "range": "Sayfa 46–52",
+          "period": "final",
+          "source": {
+            "file": "Lecture #6.pdf",
+            "location": "Sayfa 46–52"
+          },
+          "isNew": true
+        }
+      ],
+      "definitions": [
+        {
+          "termEn": "User-Visible vs. Control & Status Registers",
+          "textTr": "User-visible registers makine/assembly programcısının ana bellek erişimini azaltmak için kullandığı kaydedicilerdir (general, data, address, condition codes); Control & Status registers (PC, IR, MAR, MBR, PSW) kontrol birimi ve işletim sistemi tarafından yürütmeyi yönetmek için kullanılır.",
+          "period": "final",
+          "source": {
+            "file": "Lecture #6.pdf",
+            "location": "Sayfa 5–9"
+          },
+          "isNew": true
+        },
+        {
+          "termEn": "Pipeline Hazard (Bubble)",
+          "textTr": "Koşullar kesintisiz yürütmeye izin vermediğinde pipeline'ın bir kısmının duraklamasıdır (stall/bubble). Üç türü vardır: Resource (donanım çakışması), Data (RAW/WAR/WAW) ve Control (branch tahmini hatası).",
+          "period": "final",
+          "source": {
+            "file": "Lecture #6.pdf",
+            "location": "Sayfa 25–29"
+          },
+          "isNew": true
+        },
+        {
+          "termEn": "RAW, WAR, WAW Data Hazards",
+          "textTr": "RAW (Read After Write / true dependency): yazma bitmeden okuma; WAR (Write After Read / antidependency): okuma bitmeden yazma; WAW (Write After Write / output dependency): aynı konuma yazmaların ters sırada tamamlanmasıdır.",
+          "period": "final",
+          "source": {
+            "file": "Lecture #6.pdf",
+            "location": "Sayfa 28"
+          },
+          "isNew": true
+        },
+        {
+          "termEn": "Static vs. Dynamic Branch Prediction",
+          "textTr": "Static yaklaşımlar (predict never taken, predict always taken, predict by opcode) yürütme geçmişine bakmaz; Dynamic yaklaşımlar (taken/not-taken switch, branch history table) çalışma zamanı geçmişini kullanır.",
+          "period": "final",
+          "source": {
+            "file": "Lecture #6.pdf",
+            "location": "Sayfa 34–37"
+          },
+          "isNew": true
+        },
+        {
+          "termEn": "Hardware Interrupts vs. Software Exceptions (x86)",
+          "textTr": "Interrupts donanım sinyaliyle rastgele zamanlarda tetiklenir (maskable / nonmaskable); Exceptions ise bir komutun yürütülmesiyle yazılımsal olarak oluşur (processor-detected / programmed).",
+          "period": "final",
+          "source": {
+            "file": "Lecture #6.pdf",
+            "location": "Sayfa 44"
+          },
+          "isNew": true
+        },
+        {
+          "termEn": "ARM Processor Modes & Banked Registers",
+          "textTr": "ARM 7 çalışma modu destekler: User mode + 6 Privileged mode (5 Exception mode: Supervisor, Abort, Undefined, FIQ, IRQ + System mode). Exception modlarına ayrılmış özel (banked) registerlar bağlam değişimini hızlandırır.",
+          "period": "final",
+          "source": {
+            "file": "Lecture #6.pdf",
+            "location": "Sayfa 48–50, 52"
+          },
+          "isNew": true
+        }
+      ],
+      "formulas": [
+        {
+          "expr": "$$T_{1} = n \\cdot k \\cdot \\tau, \\qquad T_{k} = [k + (n - 1)]\\tau, \\qquad S_{k} = \\frac{T_{1}}{T_{k}} = \\frac{n \\cdot k}{k + (n - 1)}$$",
+          "noteTr": "$k$ aşamalı ideal instruction pipeline'da $n$ komutun yürütülme süresi ve hızlanma (speedup) faktörü ($n \\to \\infty$ iken $S_k \\to k$).",
+          "period": "final",
+          "source": {
+            "file": "Lecture #6.pdf",
+            "location": "Sayfa 20, 24"
+          },
+          "isNew": true
+        },
+        {
+          "expr": "$$\\text{6-Stage Pipeline: } \\text{FI} \\to \\text{DI} \\to \\text{CO} \\to \\text{FO} \\to \\text{EI} \\to \\text{WO}$$",
+          "noteTr": "Fetch Instruction, Decode Instruction, Calculate Operands, Fetch Operands, Execute Instruction, Write Operand.",
+          "period": "final",
+          "source": {
+            "file": "Lecture #6.pdf",
+            "location": "Sayfa 19–22"
+          },
+          "isNew": true
+        }
+      ],
+      "highlights": [
+        {
+          "textTr": "Branch prediction sınıflandırmasında 1–3 (never taken, always taken, by opcode) STATIC, 4–5 (taken/not-taken switch, branch history table) DYNAMIC olarak ayrılır; sınavlarda sık karışır.",
+          "period": "final",
+          "source": {
+            "file": "Lecture #6.pdf",
+            "location": "Sayfa 34"
+          },
+          "isNew": true
+        },
+        {
+          "textTr": "ARM'da System mode privileged olmasına rağmen bir exception ile girilmez ve User mode ile aynı register setini kullanır; FIQ ise R8_fiq–R14_fiq özel registerlarıyla register kaydetme yükünü azaltır ve kesilemez.",
+          "period": "final",
+          "source": {
+            "file": "Lecture #6.pdf",
+            "location": "Sayfa 49–50, 52"
+          },
+          "isNew": true
+        },
+        {
+          "textTr": "x86 EFLAGS bayrakları Status (S), Control (C: DF) ve System (X) olarak üç gruba ayrılır; MMX registerları (MM0–MM7) ayrı fiziksel donanım değil, FPU registerlarına eşlenir.",
+          "period": "final",
+          "source": {
+            "file": "Lecture #6.pdf",
+            "location": "Sayfa 41, 43"
+          },
+          "isNew": true
+        }
+      ]
+    },
+    {
       "id": "cse309-sum-06",
       "file": "Homeworks/Homework #1.pdf",
       "title": "HW1 — Architecture vs. Org, CPU/Core, Benchmark MIPS/HM, IAS & Cortex-R",
@@ -2686,6 +2888,138 @@ window.COURSE_DATA.cse309 = {
         "location": "Slayt 32, 36–37"
       },
       "isNew": false
+    },
+    {
+      "id": "cse309-ex-049",
+      "topic": "CPU Structure, Pipelining, x86 & ARM",
+      "period": "final",
+      "type": "mcq",
+      "question": "In the six-stage instruction pipeline (FI, DI, CO, FO, EI, WO), what is the exact role of the CO (Calculate Operands) stage?",
+      "options": [
+        "Read the next expected instruction into a prefetch buffer",
+        "Calculate the effective address of each source operand",
+        "Perform the arithmetic or logical operation in the ALU",
+        "Store the final execution result back into main memory"
+      ],
+      "correctAnswer": 1,
+      "explanationTr": "Sayfa 19'a göre CO (Calculate Operands) aşaması her kaynak operandın effective address hesabını (displacement, register indirect, indirect vb.) yapar.",
+      "optionExplanationsTr": [
+        "Bu görev FI (Fetch Instruction) aşamasına aittir.",
+        null,
+        "Bu görev EI (Execute Instruction) aşamasına aittir.",
+        "Bu görev WO (Write Operand) aşamasına aittir."
+      ],
+      "source": {
+        "file": "Lecture #6.pdf",
+        "location": "Sayfa 19"
+      },
+      "isNew": true
+    },
+    {
+      "id": "cse309-ex-050",
+      "topic": "CPU Structure, Pipelining, x86 & ARM",
+      "period": "final",
+      "type": "mcq",
+      "question": "Which type of data hazard is also called an antidependency?",
+      "options": [
+        "Read After Write (RAW)",
+        "Write After Write (WAW)",
+        "Write After Read (WAR)",
+        "Control (Branch) Hazard"
+      ],
+      "correctAnswer": 2,
+      "explanationTr": "Sayfa 28'e göre RAW = true dependency, WAR = antidependency (sonraki komutun yazma işlemini önceki komutun okumasından önce bitirmesi), WAW = output dependency'dir.",
+      "optionExplanationsTr": [
+        "RAW, true dependency olarak adlandırılır.",
+        "WAW, output dependency olarak adlandırılır.",
+        null,
+        "Control hazard bir data hazard değil, dallanma tahmininden doğan hazard türüdür."
+      ],
+      "source": {
+        "file": "Lecture #6.pdf",
+        "location": "Sayfa 28"
+      },
+      "isNew": true
+    },
+    {
+      "id": "cse309-ex-051",
+      "topic": "CPU Structure, Pipelining, x86 & ARM",
+      "period": "final",
+      "type": "mcq",
+      "question": "Which pair of branch prediction techniques consists strictly of DYNAMIC approaches that depend on execution history?",
+      "options": [
+        "Predict never taken and Predict by opcode",
+        "Predict always taken and Taken/not taken switch",
+        "Taken/not taken switch and Branch history table",
+        "Predict by opcode and Branch history table"
+      ],
+      "correctAnswer": 2,
+      "explanationTr": "Sayfa 34'e göre 1–3 (predict never taken, predict always taken, predict by opcode) static; 4–5 (taken/not taken switch ve branch history table) dynamic yöntemlerdir.",
+      "optionExplanationsTr": [
+        "Her ikisi de static yöntemdir; yürütme geçmişine bakmaz.",
+        "Predict always taken static bir yöntemdir.",
+        null,
+        "Predict by opcode static bir yöntemdir."
+      ],
+      "source": {
+        "file": "Lecture #6.pdf",
+        "location": "Sayfa 34"
+      },
+      "isNew": true
+    },
+    {
+      "id": "cse309-ex-052",
+      "topic": "CPU Structure, Pipelining, x86 & ARM",
+      "period": "final",
+      "type": "mcq",
+      "question": "In the ARM architecture, how many execution modes exist in total, and which privileged mode is NOT entered by any exception?",
+      "options": [
+        "7 modes in total; System mode",
+        "6 modes in total; Supervisor mode",
+        "7 modes in total; Abort mode",
+        "5 modes in total; User mode"
+      ],
+      "correctAnswer": 0,
+      "explanationTr": "Sayfa 48–49'a göre ARM 7 yürütme modu destekler: User mode + 6 Privileged mode. Bu 6 privileged moddan 5'i exception modudur (Supervisor, Abort, Undefined, FIQ, IRQ); System mode ise herhangi bir exception ile girilmeyen ve User mode registerlarını kullanan privileged moddur.",
+      "optionExplanationsTr": [
+        null,
+        "Toplam 7 mod vardır ve Supervisor bir exception modudur.",
+        "Abort mode bir bellek erişim hatasıyla girilen exception modudur.",
+        "User mode privileged değildir ve toplam mod sayısı 7'dir."
+      ],
+      "source": {
+        "file": "Lecture #6.pdf",
+        "location": "Sayfa 48–49"
+      },
+      "isNew": true
+    },
+    {
+      "id": "cse309-ex-053",
+      "topic": "CPU Structure, Pipelining, x86 & ARM",
+      "period": "final",
+      "type": "short",
+      "question": "Name the four Control and Status registers essential to instruction execution in a processor.",
+      "correctAnswer": "Program Counter (PC), Instruction Register (IR), Memory Address Register (MAR), and Memory Buffer Register (MBR).",
+      "explanationTr": "Sayfa 8'e göre komut yürütme için temel dört kontrol/durum kaydedicisi PC (sonraki komut adresi), IR (en son çekilen komut), MAR (bellek adresi) ve MBR (belleğe yazılacak veya bellekten okunan veri sözcüğü)'dir.",
+      "source": {
+        "file": "Lecture #6.pdf",
+        "location": "Sayfa 8"
+      },
+      "isNew": true
+    },
+    {
+      "id": "cse309-ex-054",
+      "topic": "CPU Structure, Pipelining, x86 & ARM",
+      "period": "final",
+      "type": "short",
+      "question": "List the five stages of the Intel 80486 instruction pipeline in execution order.",
+      "correctAnswer": "Fetch, Decode stage 1 (D1), Decode stage 2 (D2), Execute (EX), and Write back (WB).",
+      "explanationTr": "Sayfa 38'e göre Intel 80486 beş aşamalı bir pipeline kullanır: Fetch — prefetch buffer doldurma, Decode stage 1 (D1: opcode ve adresleme modu), Decode stage 2 (D2: ALU kontrol sinyalleri ve karmaşık adres hesabı), Execute (EX: ALU/cache/register) ve Write back (WB: register ve bayrak güncelleme).",
+      "source": {
+        "file": "Lecture #6.pdf",
+        "location": "Sayfa 38"
+      },
+      "isNew": true
     }
   ],
   "exams": [
@@ -2864,32 +3198,32 @@ window.COURSE_DATA.cse309 = {
           "isNew": false
         },
         {
-          "id": "cse309-e1-q07",
+          "id": "cse309-e1-q07-v2",
           "type": "mcq",
-          "topic": "RAID",
-          "period": "midterm",
+          "topic": "Pipeline Hazards",
+          "period": "final",
           "homeworkDerived": false,
           "points": 4,
-          "question": "In RAID Level 4, how many disk operations are required for a small single-strip write?",
+          "question": "In the instruction sequence `ADD EAX, EBX` followed immediately by `SUB ECX, EAX`, if `SUB` attempts to read `EAX` before `ADD` completes writing `EAX`, which hazard occurs?",
           "options": [
-            "One write only",
-            "One read and one write",
-            "Two reads and two writes",
-            "Four reads and zero writes"
+            "Write After Read (WAR) antidependency",
+            "Read After Write (RAW) true dependency",
+            "Write After Write (WAW) output dependency",
+            "Control (branch) hazard"
           ],
-          "correctIndex": 2,
-          "explanationTr": "Slayt 116'ya göre RAID 4'te küçük bir şerit yazmasında yeni parity hesaplamak için eski veri şeridi ve eski parity şeridi okunur, sonra yeni veri ve yeni parity yazılır (2 okuma + 2 yazma).",
+          "correctIndex": 1,
+          "explanationTr": "Sayfa 27–28'deki örneğe göre ilk komut (`ADD`) `EAX` kaydedicisini güncelleyip sonraki komut (`SUB`) yazma tamamlanmadan `EAX`'i okumaya çalıştığında Read After Write (RAW / true dependency) data hazard oluşur.",
           "optionExplanationsTr": [
-            "Tek yazma parity bilgisini güncelleyemez ve tutarsızlık yaratır.",
-            "Eski veri ve eski parity'nin ikisi de okunup yeni ikisi yazılmalıdır.",
+            "WAR, önceki komutun okuduğu konuma sonraki komutun erken yazmasıdır.",
             null,
-            "Yazma işleminde diske en az veri ve parity olmak üzere iki yazma zorunludur."
+            "WAW, iki komutun aynı konuma ters sırada yazmasıdır.",
+            "Control hazard koşullu dallanma tahmini hatasından doğar."
           ],
           "source": {
-            "file": "Lecture #4.pptx",
-            "location": "Slayt 116"
+            "file": "Lecture #6.pdf",
+            "location": "Sayfa 27–28"
           },
-          "isNew": false
+          "isNew": true
         },
         {
           "id": "cse309-e1-q08",
@@ -3084,50 +3418,66 @@ window.COURSE_DATA.cse309 = {
           "isNew": false
         },
         {
-          "id": "cse309-e1-q12",
+          "id": "cse309-e1-q12-v2",
           "type": "classic",
-          "topic": "Memory Hierarchy & Locality",
-          "period": "midterm",
+          "topic": "Control Hazards & Branch Prediction",
+          "period": "final",
           "homeworkDerived": false,
           "points": 8,
-          "scenario": "A program repeatedly executes a tight loop that iterates sequentially through elements of a large array stored in contiguous memory locations.",
-          "question": "Explain how both temporal locality and spatial locality occur in this loop and how a cache memory exploits each principle.",
-          "modelAnswerEn": "Temporal locality occurs because the loop instructions and loop-control variables (such as the index and accumulator) are referenced repeatedly within a short time; the cache keeps these recently accessed items close to the CPU for fast reuse. Spatial locality occurs because array elements are stored in contiguous addresses accessed sequentially; when a cache miss occurs, the cache fetches an entire block (line) containing adjacent words so subsequent accesses to neighboring elements become cache hits.",
-          "explanationTr": "Aynı değişken/komutların tekrar erişimi temporal locality, bitişik dizi elemanlarına sıralı erişim spatial locality'dir.",
+          "scenario": "A deeply pipelined CPU experiences frequent conditional branches inside tight loops, causing repeated pipeline flushes and wasted clock cycles.",
+          "question": "Explain what a control (branch) hazard is, contrast static vs. dynamic branch prediction techniques, and describe how a loop buffer helps reduce branch penalties in loops.",
+          "modelAnswerEn": "A control (branch) hazard occurs when the pipeline makes an incorrect branch decision and fetches instructions that must subsequently be discarded (flushed). Static branch prediction techniques (predict never taken, predict always taken, predict by opcode) do not use prior execution history, whereas dynamic techniques (taken/not-taken switch, branch history table) adapt predictions based on runtime branch execution history. A loop buffer is a small, very high-speed memory maintained by the fetch stage holding the n most recently fetched sequential instructions; when a loop branches back to a target already in the buffer, instructions are supplied without main memory access time, minimizing branch delay.",
+          "explanationTr": "Control hazard yanlış dallanma kararıyla pipeline'a alınan komutların atılmasıdır; static yöntemler geçmişe bakmazken dynamic yöntemler (switch, BHT) çalışma geçmişini kullanır; loop buffer ise son n ardışık komutu hızlı tamponda tutarak döngü dallanmalarında bellek erişimini ortadan kaldırır.",
           "rubric": [
             {
-              "id": "cse309-e1-q12-r1",
-              "textTr": "Temporal locality örneğini ve cache'in son erişilen veriyi saklayarak yararlanmasını açıklar",
+              "id": "cse309-e1-q12-v2-r1",
+              "textTr": "Control (branch) hazard kavramını ve yanlış komutların atılmasını (flush) açıklar",
               "termsEn": [
-                "temporal locality",
-                "reuse"
+                "control hazard",
+                "branch",
+                "discarded"
               ],
-              "points": 4,
+              "points": 2,
               "source": {
-                "file": "Lecture #4.pptx",
-                "location": "Slayt 18–19, 22"
+                "file": "Lecture #6.pdf",
+                "location": "Sayfa 29"
               }
             },
             {
-              "id": "cse309-e1-q12-r2",
-              "textTr": "Spatial locality örneğini ve blok/line doldurma mekanizmasını açıklar",
+              "id": "cse309-e1-q12-v2-r2",
+              "textTr": "Static (never/always/opcode) ve dynamic (switch, BHT) branch prediction farkını verir",
               "termsEn": [
-                "spatial locality",
-                "cache line",
-                "contiguous"
+                "static",
+                "dynamic",
+                "branch history table",
+                "execution history"
               ],
-              "points": 4,
+              "points": 3,
               "source": {
-                "file": "Lecture #4.pptx",
-                "location": "Slayt 20–21, 23"
+                "file": "Lecture #6.pdf",
+                "location": "Sayfa 34"
+              }
+            },
+            {
+              "id": "cse309-e1-q12-v2-r3",
+              "textTr": "Loop buffer'ın ardışık n komutu saklayarak döngülerde gecikmeyi nasıl azalttığını açıklar",
+              "termsEn": [
+                "loop buffer",
+                "sequence",
+                "memory access"
+              ],
+              "points": 3,
+              "source": {
+                "file": "Lecture #6.pdf",
+                "location": "Sayfa 32–33"
               }
             }
           ],
           "source": {
-            "file": "Lecture #4.pptx",
-            "location": "Slayt 17–23"
+            "file": "Lecture #6.pdf",
+            "location": "Sayfa 29, 32–34"
           },
-          "isNew": false
+          "isNew": true
         },
         {
           "id": "cse309-e1-q13",
@@ -3408,32 +3758,32 @@ window.COURSE_DATA.cse309 = {
           "isNew": false
         },
         {
-          "id": "cse309-e2-q02",
+          "id": "cse309-e2-q02-v2",
           "type": "mcq",
-          "topic": "Computer Generations",
-          "period": "midterm",
+          "topic": "Register Organization & PSW",
+          "period": "final",
           "homeworkDerived": false,
           "points": 4,
-          "question": "According to Table 1.2, which hardware technology defines the second generation of computers (1957-1964)?",
+          "question": "Which register contains the word of data to be written to memory or the word most recently read from memory?",
           "options": [
-            "Vacuum tube",
-            "Transistor",
-            "Very large scale integration (VLSI)",
-            "Ultra large scale integration (ULSI)"
+            "Memory Address Register (MAR)",
+            "Instruction Register (IR)",
+            "Memory Buffer Register (MBR)",
+            "Program Status Word (PSW)"
           ],
-          "correctIndex": 1,
-          "explanationTr": "Table 1.2 (Slayt 30)'ye göre 1. nesil (1946–1957) vacuum tube, 2. nesil (1957–1964) transistor teknolojisiyle tanımlanır.",
+          "correctIndex": 2,
+          "explanationTr": "Sayfa 8'e göre MBR (Memory Buffer Register) belleğe yazılacak veya bellekten en son okunan veri sözcüğünü tutar; MAR ise yalnızca bellek konumunun adresini tutar.",
           "optionExplanationsTr": [
-            "Vacuum tube, 1. neslin (1946–1957) donanım teknolojisidir; 2. nesle ait değildir.",
+            "MAR veri sözcüğünü değil, erişilecek bellek konumunun adresini tutar.",
+            "IR bellekten en son çekilen komutu tutar.",
             null,
-            "VLSI, 5. neslin (1978–1991) donanım teknolojisidir; 2. nesil transistor kullanır.",
-            "ULSI, 6. neslin (1991–) donanım teknolojisidir; 2. nesilden çok sonradır."
+            "PSW durum bayraklarını (Sign, Zero, Carry, Overflow, Interrupt Enable, Supervisor vb.) tutar."
           ],
           "source": {
-            "file": "Lecture #1.pptx",
-            "location": "Slayt 29–30"
+            "file": "Lecture #6.pdf",
+            "location": "Sayfa 8–9"
           },
-          "isNew": false
+          "isNew": true
         },
         {
           "id": "cse309-e2-q03",
@@ -3976,68 +4326,81 @@ window.COURSE_DATA.cse309 = {
           "isNew": false
         },
         {
-          "id": "cse309-e2-q15",
+          "id": "cse309-e2-q15-v2",
           "type": "problem",
-          "topic": "Twos Complement Overflow & IEEE 754 Decoding",
-          "period": "midterm",
+          "topic": "Instruction Pipeline Performance & Branch Penalty",
+          "period": "final",
           "homeworkDerived": false,
           "points": 12,
-          "question": "(a) Add the two 8-bit twos complement numbers 01011010 and 01001100. State the decimal values of both operands, the 8-bit binary result, its signed decimal interpretation, and whether overflow occurred. (b) Decode the IEEE 754 binary32 pattern 0 10000010 10100000000000000000000 into its exact decimal value.",
-          "finalAnswer": "(a) 90 + 76 = 166; 8-bit result = 10100110 (-90 signed); overflow = YES. (b) +13.0.",
+          "question": "A 6-stage instruction pipeline (FI, DI, CO, FO, EI, WO) operates with a clock cycle time of $\\tau = 2$ ns (each stage takes 1 clock cycle) and executes a sequence of $n = 12$ instructions. Calculate: (a) the non-pipelined execution time $T_1$ (in cycles and ns), (b) the ideal pipelined execution time $T_k$ without hazards or branches (in cycles and ns), (c) the ideal speedup factor $S_k$ (rounded to 4 decimal places), and (d) the new total pipelined time and speedup if 1 taken conditional branch incurs a 4-cycle branch penalty (as in Figure 14.11).",
+          "finalAnswer": "(a) 72 cycles (144 ns), (b) 17 cycles (34 ns), (c) 4.2353, (d) 21 cycles (42 ns), speedup = 3.4286.",
           "solutionStepsTr": [
-            "(a) Operandlar: `01011010` $= 64+16+8+2 = +90$ ve `01001100` $= 64+8+4 = +76$.",
-            "İkili toplama: `01011010 + 01001100 = 10100110` (işaretli 8-bit karşılığı $-128+32+4+2 = -90$).",
-            "İki pozitif sayı toplanıp negatif sonuç elde edildiğinden ve $+166 > +127$ olduğundan overflow VAR.",
-            "(b) IEEE 754 binary32: sign $s = 0$ (pozitif), biased exponent $= 10000010_2 = 130$, bias $= 127 \\Rightarrow e = 130 - 127 = 3$.",
-            "Significand (gizli 1 bitiyle): $1.101_2 = 1 + 1/2 + 1/8 = 1.625$.",
-            "Değer: $(+1) \\times 1.625 \\times 2^3 = 1.625 \\times 8 = +13.0$."
+            "(a) Pipeline olmadan $n = 12$ komutun her biri $k = 6$ çevrim sürer: $T_1 = n \\cdot k = 12 \\times 6 = 72$ çevrim; süre $72 \\times 2\\text{ ns} = 144$ ns.",
+            "(b) İdeal $k = 6$ aşamalı pipeline'da ilk komut 6 çevrimde, kalan $n - 1 = 11$ komut her çevrimde 1 adet tamamlanır: $T_k = k + (n - 1) = 6 + 11 = 17$ çevrim; süre $17 \\times 2\\text{ ns} = 34$ ns.",
+            "(c) İdeal hızlanma: $S_k = \\frac{T_1}{T_k} = \\frac{72}{17} \\approx 4.2353$ (teorik üst sınır $k = 6$).",
+            "(d) 1 koşullu dallanma 4 çevrim branch penalty eklediğinde (Figure 14.11'deki gibi 4 komut atılır): $T_{k,\\text{branch}} = 17 + 4 = 21$ çevrim ($21 \\times 2\\text{ ns} = 42$ ns) ve yeni hızlanma $S = \\frac{72}{21} = \\frac{24}{7} \\approx 3.4286$ olur."
           ],
-          "explanationTr": "Aynı işaretli iki sayının toplamında işaret değişmesi kesin overflow göstergesidir; IEEE 754 normal sayılarda gizli `1.` biti unutulmamalıdır.",
+          "explanationTr": "6 aşamalı pipeline'da ideal süre $k + (n-1)$ çevrimdir; alınan bir koşullu dallanma pipeline'daki 4 komutu boşaltarak (4 çevrim penalty) hızlanmayı $4.2353$'ten $3.4286$'ya düşürür.",
           "rubric": [
             {
-              "id": "cse309-e2-q15-r1",
-              "textTr": "8-bit toplamı (10100110 = -90) ve overflow oluşumunu (+90+76) doğru gösterir",
+              "id": "cse309-e2-q15-v2-r1",
+              "textTr": "Pipeline olmayan süreyi doğru hesaplar (72 çevrim / 144 ns)",
               "termsEn": [
-                "overflow",
-                "10100110"
+                "72",
+                "144 ns"
               ],
-              "points": 6,
+              "points": 3,
               "source": {
-                "file": "Lecture #2.pptx",
-                "location": "Slayt 47"
+                "file": "Lecture #6.pdf",
+                "location": "Sayfa 20, 24"
               }
             },
             {
-              "id": "cse309-e2-q15-r2",
-              "textTr": "IEEE 754 üssünü (3) ve gizli 1'li significand'ı (1.625) doğru çıkarır",
+              "id": "cse309-e2-q15-v2-r2",
+              "textTr": "İdeal pipeline süresini doğru hesaplar (17 çevrim / 34 ns)",
               "termsEn": [
-                "bias 127",
-                "significand"
+                "17",
+                "34 ns"
               ],
-              "points": 4,
+              "points": 3,
               "source": {
-                "file": "Lecture #2.pptx",
-                "location": "Slayt 83"
+                "file": "Lecture #6.pdf",
+                "location": "Sayfa 20"
               }
             },
             {
-              "id": "cse309-e2-q15-r3",
-              "textTr": "Sonucu (+13.0) doğru hesaplar",
+              "id": "cse309-e2-q15-v2-r3",
+              "textTr": "İdeal speedup değerini doğru bulur (72/17 = 4.2353)",
               "termsEn": [
-                "13.0"
+                "4.2353",
+                "speedup"
               ],
-              "points": 2,
+              "points": 3,
               "source": {
-                "file": "Lecture #2.pptx",
-                "location": "Slayt 83"
+                "file": "Lecture #6.pdf",
+                "location": "Sayfa 24"
+              }
+            },
+            {
+              "id": "cse309-e2-q15-v2-r4",
+              "textTr": "4 çevrim branch penalty ile yeni süre (21 çevrim / 42 ns) ve speedup (3.4286) değerini bulur",
+              "termsEn": [
+                "21",
+                "42 ns",
+                "3.4286"
+              ],
+              "points": 3,
+              "source": {
+                "file": "Lecture #6.pdf",
+                "location": "Sayfa 21"
               }
             }
           ],
           "source": {
-            "file": "Lecture #2.pptx",
-            "location": "Slayt 47, 83"
+            "file": "Lecture #6.pdf",
+            "location": "Sayfa 19–24"
           },
-          "isNew": false
+          "isNew": true
         }
       ]
     },
@@ -4048,32 +4411,32 @@ window.COURSE_DATA.cse309 = {
       "totalPoints": 100,
       "questions": [
         {
-          "id": "cse309-e3-q01",
+          "id": "cse309-e3-q01-v2",
           "type": "mcq",
-          "topic": "Computer Evolution",
-          "period": "midterm",
+          "topic": "Intel 80486 Pipelining",
+          "period": "final",
           "homeworkDerived": false,
           "points": 4,
-          "question": "In the IAS computer, what does the opcode 00001011 (0B hex, MUL M(X)) do?",
+          "question": "In the Intel 80486 5-stage pipeline, what is the specific responsibility of Decode Stage 2 (D2)?",
           "options": [
-            "Multiplies M(X) by MQ, placing most significant bits in AC and least significant bits in MQ",
-            "Multiplies AC by 2 using a left bit shift",
-            "Divides AC by M(X), placing quotient in MQ and remainder in AC",
-            "Transfers the absolute value of M(X) into AC"
+            "Expand each opcode into ALU control signals and control complex addressing-mode computations",
+            "Keep the prefetch buffers full independently of other stages",
+            "Update registers and status flags modified during Execute",
+            "Decode the first 3 bytes of opcode and addressing-mode info from prefetch buffers"
           ],
           "correctIndex": 0,
-          "explanationTr": "Table 1.1 (Slayt 28)'e göre `00001011` (`MUL M(X)`), `M(X)` ile `MQ`'yu çarpar; en anlamlı 40 bit `AC`'ye, en anlamsız 40 bit `MQ`'ya yazılır.",
+          "explanationTr": "Sayfa 38'e göre Intel 80486'da D2 (Decode stage 2) her opcode'u ALU kontrol sinyallerine genişletir ve karmaşık adresleme modlarının hesabını yönetir.",
           "optionExplanationsTr": [
             null,
-            "AC'yi 2 ile çarpan sola kaydırma komutu `LSH` (`00010100`)'dir.",
-            "Bölme işlemi `DIV M(X)` (`00001100`) komutunun görevidir.",
-            "Mutlak değeri AC'ye yükleyen komut `LOAD |M(X)|` (`00000011`)'tür."
+            "Bu görev Fetch aşamasına aittir.",
+            "Bu görev Write back (WB) aşamasına aittir.",
+            "Bu görev Decode stage 1 (D1) aşamasına aittir."
           ],
           "source": {
-            "file": "Lecture #1.pptx",
-            "location": "Slayt 26, 28"
+            "file": "Lecture #6.pdf",
+            "location": "Sayfa 38"
           },
-          "isNew": false
+          "isNew": true
         },
         {
           "id": "cse309-e3-q02",
@@ -4390,50 +4753,69 @@ window.COURSE_DATA.cse309 = {
           "isNew": false
         },
         {
-          "id": "cse309-e3-q11",
+          "id": "cse309-e3-q11-v2",
           "type": "classic",
-          "topic": "SSD vs. HDD Trade-offs",
-          "period": "midterm",
+          "topic": "ARM Processor Modes & FIQ",
+          "period": "final",
           "homeworkDerived": false,
           "points": 8,
-          "scenario": "A data center is comparing solid-state drives (SSDs) based on flash memory against traditional magnetic hard disk drives (HDDs).",
-          "question": "Explain three advantages of SSDs over HDDs and note one practical degradation issue associated with SSD flash memory.",
-          "modelAnswerEn": "SSDs outperform HDDs with higher random I/O performance (no mechanical seek or rotational delay), lower power consumption and quieter/cooler operation, and greater durability/shock resistance since there are no moving parts. A practical issue is that SSD performance tends to degrade over time as flash memory requires erasing entire blocks before rewriting pages, causing fragmentation and wear over repeated write cycles.",
-          "explanationTr": "Mekanik parça içermeyen SSD'ler daha düşük gecikme, daha az güç ve yüksek dayanıklılık sunar; ancak flash blok silme/yazma kısıtları nedeniyle zamanla performans düşüşü (practical issues) yaşanabilir.",
+          "scenario": "An embedded real-time system built on an ARM processor must service high-frequency external data transfers with minimal context-switching overhead.",
+          "question": "Describe ARM's 7 processor modes (distinguishing User, Exception, and System modes) and explain how FIQ (Fast Interrupt) and banked registers reduce context-switching overhead.",
+          "modelAnswerEn": "ARM supports 7 execution modes: 1 unprivileged User mode (for normal applications, unable to access protected resources or change mode directly) and 6 Privileged modes consisting of 5 Exception modes (Supervisor, Abort, Undefined, IRQ, FIQ) plus System mode (a privileged mode for OS tasks that is not entered by an exception and shares User mode's registers). Each exception mode has dedicated banked registers (such as its own SP/R13, LR/R14, and SPSR). FIQ goes further by providing private banked registers R8_fiq through R14_fiq plus SPSR_fiq, eliminating the need to save general-purpose registers to memory during fast data-transfer interrupts and minimizing context-switch overhead; moreover, an FIQ cannot be interrupted.",
+          "explanationTr": "ARM'daki 7 modun ayrımı (1 User + 5 Exception + 1 System) ve özellikle FIQ modunun R8_fiq–R14_fiq özel (banked) kaydedicileri sayesinde bellek üzerine register kaydetme yükünü ortadan kaldırarak hızlı bağlam değişimi sağlaması temel noktadır.",
           "rubric": [
             {
-              "id": "cse309-e3-q11-r1",
-              "textTr": "SSD'nin HDD'ye göre en az üç avantajını doğru sıralar",
+              "id": "cse309-e3-q11-v2-r1",
+              "textTr": "7 modu (User, 5 Exception modu ve System modu) doğru sınıflandırır",
               "termsEn": [
-                "no moving parts",
-                "power",
-                "I/O performance"
-              ],
-              "points": 5,
-              "source": {
-                "file": "Lecture #4.pptx",
-                "location": "Slayt 120–121"
-              }
-            },
-            {
-              "id": "cse309-e3-q11-r2",
-              "textTr": "SSD performans düşüşü / flash pratik sorununu doğru belirtir",
-              "termsEn": [
-                "degrade",
-                "flash memory"
+                "User",
+                "Supervisor",
+                "Abort",
+                "Undefined",
+                "IRQ",
+                "FIQ",
+                "System"
               ],
               "points": 3,
               "source": {
-                "file": "Lecture #4.pptx",
-                "location": "Slayt 123"
+                "file": "Lecture #6.pdf",
+                "location": "Sayfa 48–49"
+              }
+            },
+            {
+              "id": "cse309-e3-q11-v2-r2",
+              "textTr": "System mode'un exception ile girilmediğini ve User registerlarını paylaştığını belirtir",
+              "termsEn": [
+                "System mode",
+                "exception",
+                "User mode"
+              ],
+              "points": 2,
+              "source": {
+                "file": "Lecture #6.pdf",
+                "location": "Sayfa 49"
+              }
+            },
+            {
+              "id": "cse309-e3-q11-v2-r3",
+              "textTr": "FIQ'nun özel banked registerları (R8_fiq–R14_fiq) ile register kaydetme maliyetini düşürdüğünü açıklar",
+              "termsEn": [
+                "FIQ",
+                "private registers",
+                "context switching"
+              ],
+              "points": 3,
+              "source": {
+                "file": "Lecture #6.pdf",
+                "location": "Sayfa 50, 52"
               }
             }
           ],
           "source": {
-            "file": "Lecture #4.pptx",
-            "location": "Slayt 120–123"
+            "file": "Lecture #6.pdf",
+            "location": "Sayfa 48–50, 52"
           },
-          "isNew": false
+          "isNew": true
         },
         {
           "id": "cse309-e3-q12",
@@ -4876,32 +5258,32 @@ window.COURSE_DATA.cse309 = {
           "isNew": false
         },
         {
-          "id": "cse309-e4-q07",
+          "id": "cse309-e4-q07-v2",
           "type": "mcq",
-          "topic": "External Memory & Optical",
-          "period": "midterm",
+          "topic": "x86 Interrupts & Exceptions",
+          "period": "final",
           "homeworkDerived": false,
           "points": 4,
-          "question": "Which storage medium in Lecture #4 uses the same sequential reading/writing principle as magnetic disks on a ribbon rather than a spinning platter?",
+          "question": "In x86 interrupt processing, what is the key distinction between an Interrupt and an Exception?",
           "options": [
-            "Flash memory",
-            "CD-ROM",
-            "Magnetic tape",
-            "SRAM"
+            "Interrupts are generated by software instructions, whereas exceptions come from external hardware pins",
+            "Interrupts are generated by a hardware signal at random times (maskable/nonmaskable), whereas exceptions are generated from software by instruction execution",
+            "Exceptions use the interrupt vector table, whereas hardware interrupts bypass it",
+            "Interrupts can only occur in real mode, whereas exceptions only occur in 64-bit mode"
           ],
-          "correctIndex": 2,
-          "explanationTr": "Slayt 132'ye göre magnetic tape sistemleri manyetik diskle aynı okuma/yazma prensiplerini kullanır ancak dönen platter yerine şerit üzerinde sıralı erişim yapar.",
+          "correctIndex": 1,
+          "explanationTr": "Sayfa 44'e göre Interrupts donanım sinyaliyle rastgele zamanlarda (maskable/nonmaskable) oluşur; Exceptions ise bir komutun yürütülmesiyle yazılımsal olarak (processor-detected veya programmed) tetiklenir.",
           "optionExplanationsTr": [
-            "Flash bellek yarı iletken tabanlıdır; manyetik okuma/yazma kullanmaz.",
-            "CD-ROM optik disk teknolojisiyle (lazer ışınıyla) okuma gerçekleştirir.",
+            "Tanımlar tam tersi verilmiştir: donanım kaynaklı olan interrupt, komut kaynaklı olan exception'dır.",
             null,
-            "SRAM flip-flop tabanlı uçucu yarı iletken bellektir."
+            "Hem interrupt hem exception türleri vector numarasıyla interrupt vector table'ı indeksler.",
+            "Bu ayrım çalışma moduna göre değil, tetikleyici kaynağa (donanım vs. komut) göre yapılır."
           ],
           "source": {
-            "file": "Lecture #4.pptx",
-            "location": "Slayt 132"
+            "file": "Lecture #6.pdf",
+            "location": "Sayfa 44–45"
           },
-          "isNew": false
+          "isNew": true
         },
         {
           "id": "cse309-e4-q08",
@@ -5393,32 +5775,32 @@ window.COURSE_DATA.cse309 = {
       "totalPoints": 100,
       "questions": [
         {
-          "id": "cse309-e5-q01",
+          "id": "cse309-e5-q01-v2",
           "type": "mcq",
-          "topic": "Computer Evolution",
-          "period": "midterm",
+          "topic": "ARM RISC Architecture",
+          "period": "final",
           "homeworkDerived": false,
           "points": 4,
-          "question": "Which fundamental hardware pair did Lecture #1 identify as sufficient to implement storage, processing, movement, and control in integrated circuits?",
+          "question": "How does ARM's conditional execution of instructions improve pipeline efficiency?",
           "options": [
-            "Gates and memory cells",
-            "Vacuum tubes and magnetic tapes",
-            "Caches and DMA controllers",
-            "Page tables and multiplexers exclusively"
+            "It eliminates the need for an ALU and shifter unit",
+            "It converts all 32-bit instructions into variable-length x86 instructions",
+            "It minimizes the need for conditional branch instructions, thereby reducing pipeline flushing",
+            "It allows arithmetic operations to execute directly on main memory operands"
           ],
-          "correctIndex": 0,
-          "explanationTr": "Slayt 34–35'e göre dijital bilgisayarın dört temel işlevini gerçekleştirmek için yalnızca iki temel bileşen yeterlidir: gates (işleme) ve memory cells (saklama).",
+          "correctIndex": 2,
+          "explanationTr": "Sayfa 46'ya göre ARM'daki conditional execution özelliği koşullu dallanma (conditional branch) ihtiyacını azaltarak pipeline flushing (boşaltma) sayısını düşürür ve verimliliği artırır.",
           "optionExplanationsTr": [
+            "ARM'da ayrı ALU ve barrel shifter birimleri mevcuttur.",
+            "ARM sabit uzunluklu komutlar (32-bit standart, 16-bit Thumb) kullanır.",
             null,
-            "Vacuum tube ve tape tarihsel teknolojilerdir; temel entegre devre yapı çifti gates + memory cells'dir.",
-            "Cache ve DMA daha üst düzey alt sistemlerdir.",
-            "Page table işletim sistemi veri yapısıdır."
+            "ARM bir load/store mimarisidir; veri işleme komutları yalnızca registerlar üzerinde çalışır."
           ],
           "source": {
-            "file": "Lecture #1.pptx",
-            "location": "Slayt 34–35"
+            "file": "Lecture #6.pdf",
+            "location": "Sayfa 46"
           },
-          "isNew": false
+          "isNew": true
         },
         {
           "id": "cse309-e5-q02",
@@ -5735,51 +6117,53 @@ window.COURSE_DATA.cse309 = {
           "isNew": false
         },
         {
-          "id": "cse309-e5-q11",
+          "id": "cse309-e5-q11-v2",
           "type": "classic",
-          "topic": "Cache Coherency Approaches",
-          "period": "midterm",
+          "topic": "Condition Codes Trade-offs",
+          "period": "final",
           "homeworkDerived": false,
           "points": 8,
-          "scenario": "Two processor cores share a common main memory over a bus, and each core has its own private L1 cache. Core 1 modifies a shared variable cached by Core 2.",
-          "question": "Explain why this causes a cache coherency hazard even under a write-through policy, and describe the three coherency approaches listed in Lecture #4.",
-          "modelAnswerEn": "Even under write-through, when Core 1 updates a word in its cache and main memory, Core 2's private cache still holds the old stale copy of that word. The three Lecture #4 approaches are: (1) Bus watching with write through—each cache controller snoops bus writes by other masters and invalidates matching entries; (2) Hardware transparency—extra hardware ensures updates to main memory are immediately reflected (updated) in all other caches containing the matching word; (3) Non-cacheable memory—shared memory regions are marked non-cacheable so every access goes directly to main memory.",
-          "explanationTr": "Write-through ana belleği güncel tutsa bile diğer çekirdeklerin önbelleğindeki eski kopyayı geçersiz kılmaz; bus watching, hardware transparency ve non-cacheable memory ile tutarlılık sağlanır.",
+          "scenario": "A CPU design team is debating whether to include hardware condition code flags (PSW flags) in a new pipelined processor ISA.",
+          "question": "Provide two advantages and two disadvantages of using condition codes in a processor architecture, including their impact on pipelined implementations.",
+          "modelAnswerEn": "Advantages: (1) Since normal arithmetic and data movement instructions set condition codes automatically, fewer explicit COMPARE and TEST instructions are needed; (2) conditional branches are simplified (and multiway branches are easier, e.g., a single TEST followed by two branches), and condition codes can be saved on the stack during subroutine calls. Disadvantages: (1) Condition codes add hardware/software complexity because different instructions modify flags differently, complicating microprogramming and compiler design, and they are irregular (outside the main data path, needing extra hardware connections); (2) in a pipelined implementation, condition codes require special synchronization to avoid conflicts.",
+          "explanationTr": "Sayfa 7 tablosuna göre condition code'lar COMPARE/TEST ihtiyacını azaltır, dallanmaları ve alt program yığın kaydını kolaylaştırır; ancak donanım/derleyici karmaşıklığı, veri yolu dışı bağlantılar ve özellikle pipeline'da senkronizasyon zorunluluğu getirir.",
           "rubric": [
             {
-              "id": "cse309-e5-q11-r1",
-              "textTr": "Write-through altında bile eski kopya (stale data) sorununu açıklar",
+              "id": "cse309-e5-q11-v2-r1",
+              "textTr": "Condition codes için en az iki geçerli avantaj verir (daha az COMPARE/TEST, sade/çok yollu branch, stack'e kayıt)",
               "termsEn": [
-                "write-through",
-                "coherency",
-                "invalidate"
+                "COMPARE",
+                "TEST",
+                "multiway",
+                "stack"
               ],
-              "points": 2,
+              "points": 4,
               "source": {
-                "file": "Lecture #4.pptx",
-                "location": "Slayt 48"
+                "file": "Lecture #6.pdf",
+                "location": "Sayfa 7"
               }
             },
             {
-              "id": "cse309-e5-q11-r2",
-              "textTr": "Üç yaklaşımı (bus watching, hardware transparency, non-cacheable memory) doğru tanımlar",
+              "id": "cse309-e5-q11-v2-r2",
+              "textTr": "En az iki geçerli dezavantaj ve pipeline senkronizasyon etkisini açıklar",
               "termsEn": [
-                "bus watching",
-                "hardware transparency",
-                "non-cacheable memory"
+                "complexity",
+                "irregular",
+                "pipelined",
+                "synchronization"
               ],
-              "points": 6,
+              "points": 4,
               "source": {
-                "file": "Lecture #4.pptx",
-                "location": "Slayt 48"
+                "file": "Lecture #6.pdf",
+                "location": "Sayfa 7"
               }
             }
           ],
           "source": {
-            "file": "Lecture #4.pptx",
-            "location": "Slayt 48"
+            "file": "Lecture #6.pdf",
+            "location": "Sayfa 7"
           },
-          "isNew": false
+          "isNew": true
         },
         {
           "id": "cse309-e5-q12",
@@ -6838,18 +7222,18 @@ window.COURSE_DATA.cse309 = {
       "isNew": false
     },
     {
-      "id": "cse309-cs-023",
+      "id": "cse309-cs-040",
       "side": "front",
       "priority": 1,
-      "period": "midterm",
-      "category": "K-Map, NAND Universal & 4-to-1 MUX (L2)",
-      "type": "note",
-      "content": "**K-Map:** Group adjacent $2^k$ (`1,2,4,8`) `1`s (edges wrap around); variables that change inside a group drop out. **NAND is universal:** Fig 11.11 maps 2-level SOP $\\equiv$ 2-level NAND-NAND.\n**4-to-1 MUX (Table 11.7):** `S1 S0 = 00->D0, 01->D1, 10->D2, 11->D3`; only 1 AND gate outputs data into OR gate.",
+      "period": "final",
+      "category": "Instruction Pipeline, Speedup & Hazards (L6)",
+      "type": "formula",
+      "content": "**6-Stage:** FI -> DI -> CO -> FO -> EI -> WO. **80486 (5-Stage):** Fetch -> D1 -> D2 -> EX -> WB.\n**Ideal Time:** $T_1 = nk\\tau$, $T_k = [k+(n-1)]\\tau$, $S_k = \\frac{nk}{k+(n-1)} \\to k$. **Branch Penalty (Fig 14.11):** +4 cycles.\n**Hazards (Bubble):** Resource | Data (**RAW** true, **WAR** anti, **WAW** output) | Control (branch).",
       "source": {
-        "file": "Lecture #2.pptx",
-        "location": "Slayt 120–136"
+        "file": "Lecture #6.pdf",
+        "location": "Sayfa 19–28, 38"
       },
-      "isNew": false
+      "isNew": true
     },
     {
       "id": "cse309-cs-024",
@@ -7175,42 +7559,32 @@ window.COURSE_DATA.cse309 = {
       "isNew": false
     },
     {
-      "id": "cse309-cs-038",
+      "id": "cse309-cs-041",
       "side": "back",
-      "priority": 3,
-      "period": "midterm",
-      "category": "Disk Structure, SSD vs. HDD & Optical/Tape",
+      "priority": 2,
+      "period": "final",
+      "category": "CPU Registers, PSW & Branch Handling (L6)",
       "type": "note",
-      "content": "**SSD vs. HDD:** No moving parts $\\to$ faster random I/O, lower power/heat, higher shock durability. **Practical issue:** SSD performance degrades over time as flash requires erasing entire blocks before rewriting pages (fragmentation/wear).\n**Optical:** CD-ROM (large read-only distribution), CD-R (write-once), CD-RW (rewritable).",
+      "content": "**Registers:** User-Visible (General, Data, Address, Condition Codes) vs. Control/Status (**PC, IR, MAR, MBR, PSW**).\n**PSW Flags:** Sign, Zero, Carry, Equal, Overflow, Interrupt Enable, Supervisor.\n**Branches:** Multiple Streams, Prefetch Target (IBM 360/91), Loop Buffer (256B sequential), Delayed Branch.\n**Prediction:** Static (never/always/opcode) vs. Dynamic (taken/not-taken switch, Branch History Table).",
       "source": {
-        "file": "Lecture #4.pptx",
-        "location": "Slayt 102–103, 120–134"
+        "file": "Lecture #6.pdf",
+        "location": "Sayfa 5–9, 29–37"
       },
-      "isNew": false
+      "isNew": true
     },
     {
-      "id": "cse309-cs-039",
+      "id": "cse309-cs-042",
       "side": "back",
       "priority": 3,
-      "period": "both",
-      "category": "I/O Evolution, Generations & MCQ Traps",
+      "period": "final",
+      "category": "x86 Registers/Interrupts & ARM Modes (L6)",
       "type": "note",
-      "content": "**I/O Evolution (6):** CPU direct $\\to$ Programmed $\\to$ Interrupt $\\to$ DMA $\\to$ I/O Channel (dedicated ISA) $\\to$ I/O Processor (local memory).\n**MCQ Traps:** Clock rate alone != speed · AM of rates is WRONG (use HM) · Write-through still needs coherency · Single-1 Hamming syndrome = check-bit error.",
-      "source": [
-        {
-          "file": "Lecture #1.pptx",
-          "location": "Slayt 30, 34–35, 83, 88"
-        },
-        {
-          "file": "Lecture #4.pptx",
-          "location": "Slayt 48, 75"
-        },
-        {
-          "file": "Lecture #5.pptx",
-          "location": "Slayt 39–48"
-        }
-      ],
-      "isNew": false
+      "content": "**x86:** 32-bit (8 Gen, 6 Seg, EFLAGS, EIP); 64-bit (16 Gen, RFLAGS, RIP); FPU (8x80b, MMX mapped to FP).\n**x86 Int vs. Exc:** Interrupt = hardware (maskable/NMI); Exception = software instruction (fault/trap/programmed).\n**ARM (RISC, load/store, 32b/16b Thumb, conditional exec):** 7 modes = User + 6 Privileged (5 Exception: Supervisor, Abort, Undefined, IRQ, FIQ + System). FIQ has banked R8_fiq–R14_fiq, SPSR_fiq (fast switch, uninterruptible).",
+      "source": {
+        "file": "Lecture #6.pdf",
+        "location": "Sayfa 40–52"
+      },
+      "isNew": true
     }
   ]
 };

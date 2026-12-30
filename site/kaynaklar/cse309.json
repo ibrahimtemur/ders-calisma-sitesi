@@ -1,11 +1,12 @@
 {
   "course": "cse309",
   "courseFolder": "CSE309_Computer_Architecture",
-  "updatedAt": "2026-12-26T22:29:29+03:00",
-  "fileCount": 9,
-  "includedCount": 8,
+  "updatedAt": "2026-12-30T15:52:47+03:00",
+  "fileCount": 10,
+  "includedCount": 9,
   "contextCount": 1,
   "excludedCount": 0,
+  "duplicateCount": 0,
   "files": [
     {
       "path": "Homeworks/Homework #1.pdf",
@@ -78,6 +79,15 @@
       "status": "included",
       "summarized": true,
       "slides": 106
+    },
+    {
+      "path": "Presentations/Lecture #6.pdf",
+      "fileName": "Lecture #6.pdf",
+      "sha256": "77442188a34daf6ffbb582e22142aa474a1c70f907bcffeef858da3430e59608",
+      "sizeBytes": 3706377,
+      "status": "included",
+      "summarized": true,
+      "pages": 55
     },
     {
       "path": "Presentations/Organizational Issues.pptx",

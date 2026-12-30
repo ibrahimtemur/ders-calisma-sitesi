@@ -1,11 +1,12 @@
 {
   "course": "cse317",
   "courseFolder": "CSE317_Numerical_Analysis",
-  "updatedAt": "2026-12-28T21:36:50+03:00",
+  "updatedAt": "2026-12-30T13:20:34+03:00",
   "fileCount": 16,
-  "includedCount": 13,
+  "includedCount": 14,
   "contextCount": 1,
-  "excludedCount": 2,
+  "excludedCount": 1,
+  "duplicateCount": 0,
   "files": [
     {
       "path": "Sinav_Calisma/CSE317 - Nümerik Analiz _Arasınav.pdf",
@@ -25,16 +26,6 @@
       "status": "included",
       "summarized": true,
       "pages": 4
-    },
-    {
-      "path": "Sinav_Calisma/CSE317_MT+HW1_Grades.pdf",
-      "fileName": "CSE317_MT+HW1_Grades.pdf",
-      "sha256": "03654f832552bfab81c47d673fb4430164ec5cd0f17d967511a55de10eced9ce",
-      "sizeBytes": 113849,
-      "status": "excluded",
-      "summarized": false,
-      "pages": 3,
-      "notes": "Hariç tutuldu (not listesi / yoklama / sınav yer listesi)."
     },
     {
       "path": "Sinav_Calisma/Cse317_practice.pdf",
@@ -115,8 +106,8 @@
       "sizeBytes": 173128,
       "status": "context",
       "summarized": false,
-      "notes": "Bağlam dosyası (Syllabus / Organizational Issues); özet ve soru üretilmez.",
-      "pages": 8
+      "pages": 8,
+      "notes": "Bağlam dosyası (Syllabus / Organizational Issues); özet ve soru üretilmez."
     },
     {
       "path": "Sunumlar/10_Root_finding_2025.pdf",
@@ -153,6 +144,15 @@
       "status": "included",
       "summarized": true,
       "pages": 60
+    },
+    {
+      "path": "Sunumlar/14_Symmetric_Eigenvalue_Problem_2025.pdf",
+      "fileName": "14_Symmetric_Eigenvalue_Problem_2025.pdf",
+      "sha256": "0366834e163f3dfe776da81278b3d0fdb4c19edfe5ca64c71ad1955f97bcf13a",
+      "sizeBytes": 471198,
+      "status": "included",
+      "summarized": true,
+      "pages": 40
     }
   ]
 }

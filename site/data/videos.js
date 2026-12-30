@@ -234,9 +234,9 @@ window.App.videoWeeks = {
     },
     {
       week: 14,
-      title: "Simetrik olmayan matrislerde özdeğerler · Geçici",
-      sources: ["1-CSE317-Syllabus_2026.pdf, Sayfa 4"],
-      note: "Haftalık plana göre geçici seçim. Karmaşık özdeğer videosu ön hazırlık içindir. 14. hafta sunumu henüz eklenmedi.",
+      title: "Simetrik özdeğer problemi, Aitken ve Rayleigh Quotient",
+      sources: ["14_Symmetric_Eigenvalue_Problem_2025.pdf, Sayfa 2–39", "1-CSE317-Syllabus_2026.pdf, Sayfa 4"],
+      note: "14. hafta sunumu eklendi: Shifted Inverse Power s. 9–14, Aitken Δ² hızlandırması s. 15–19, simetrik/ortogonal matrisler ve QᵀAQ=D s. 21–31, Rayleigh Quotient Iteration s. 33–39. Karmaşık özdeğer videosu haftalık plandaki simetrik olmayan özdeğerler için ön hazırlık olarak bırakıldı.",
       period: "final",
       videos: [
         { id: "Pt7mFo2sU8k", title: "Karmaşık özdeğer ve özvektörler", channel: "Sürekli Matematik", seconds: 1204 },

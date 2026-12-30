@@ -12,7 +12,7 @@ window.COURSES = [
     examFormat: "multipart",
     hasCheatSheet: false,
     hasPeriod: false,
-    counts: { summaries: 13, exercises: 50, exams: 5 }
+    counts: { summaries: 14, exercises: 54, exams: 5 }
   },
   {
     code: "cse305",

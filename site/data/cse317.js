@@ -1894,6 +1894,153 @@ window.COURSE_DATA.cse317 = {
       ]
     },
     {
+      "id": "cse317-sum-14",
+      "file": "Sunumlar/14_Symmetric_Eigenvalue_Problem_2025.pdf",
+      "title": "14 — Shifted Inverse Power, Aitken Acceleration & Symmetric Eigenvalue Problem",
+      "isNew": true,
+      "topics": [
+        {
+          "text": "Inverse Power Method tekrarı: en küçük özdeğeri $A^{-1}$ üzerinde Power Method ve $Ay = x_k$ ($LU$) çözümüyle bulma",
+          "range": "Sayfa 2–8",
+          "source": {
+            "file": "14_Symmetric_Eigenvalue_Problem_2025.pdf",
+            "location": "Sayfa 2–8"
+          },
+          "isNew": true
+        },
+        {
+          "text": "Shifted Inverse Power Method: $(qI - A)y = x_k$ çözümüyle $q$ değerine en yakın özdeğer ve $A = \\begin{bmatrix}9 & 7 \\\\ 7 & 9\\end{bmatrix}$, $q = 12$ örneği",
+          "range": "Sayfa 9–14",
+          "source": {
+            "file": "14_Symmetric_Eigenvalue_Problem_2025.pdf",
+            "location": "Sayfa 9–14"
+          },
+          "isNew": true
+        },
+        {
+          "text": "Aitken $\\Delta^2$ Acceleration Process teoremi ve Power Method yakınsamasını hızlandırma örneği",
+          "range": "Sayfa 15–19",
+          "source": {
+            "file": "14_Symmetric_Eigenvalue_Problem_2025.pdf",
+            "location": "Sayfa 15–19"
+          },
+          "isNew": true
+        },
+        {
+          "text": "Symmetric ve orthogonal matrices, $Q^T A Q = D$ teoremi ve $3\\times 3$ simetrik matrisin ortogonal köşegenleştirme örneği",
+          "range": "Sayfa 21–31",
+          "source": {
+            "file": "14_Symmetric_Eigenvalue_Problem_2025.pdf",
+            "location": "Sayfa 21–31"
+          },
+          "isNew": true
+        },
+        {
+          "text": "Rayleigh quotient $r(x)$ ve Rayleigh Quotient Iteration Method (RQM) algoritması ile $2\\times 2$ örneği",
+          "range": "Sayfa 33–39",
+          "source": {
+            "file": "14_Symmetric_Eigenvalue_Problem_2025.pdf",
+            "location": "Sayfa 33–39"
+          },
+          "isNew": true
+        }
+      ],
+      "definitions": [
+        {
+          "termEn": "Aitken Delta-Squared Acceleration",
+          "textTr": "Doğrusal yakınsayan bir $\\{r_n\\}$ dizisinden $s_n = \\frac{r_n r_{n+2} - r_{n+1}^2}{r_{n+2} - 2r_{n+1} + r_n}$ formülüyle aynı limite daha hızlı yakınsayan yeni bir $\\{s_n\\}$ dizisi üretme yöntemidir.",
+          "source": {
+            "file": "14_Symmetric_Eigenvalue_Problem_2025.pdf",
+            "location": "Sayfa 15–16"
+          },
+          "isNew": true
+        },
+        {
+          "termEn": "Symmetric & Orthogonal Matrix",
+          "textTr": "$A^T = A$ ise $A$ symmetric, $Q^T = Q^{-1}$ (yani $Q^T Q = I$) ise $Q$ orthogonal matristir; bir matris ancak sütunları orthonormal vektörlerden oluşuyorsa orthogonaldir.",
+          "source": {
+            "file": "14_Symmetric_Eigenvalue_Problem_2025.pdf",
+            "location": "Sayfa 21"
+          },
+          "isNew": true
+        },
+        {
+          "termEn": "Real Symmetric Matrix Spectral Theorem",
+          "textTr": "Reel simetrik bir $n\\times n$ matrisin ($A^T = A$) tüm özdeğerleri reeldir, $n$ adet linearly independent eigenvector vardır ve $Q^T A Q = D$ olacak şekilde bir orthogonal matrix $Q$ mevcuttur.",
+          "source": {
+            "file": "14_Symmetric_Eigenvalue_Problem_2025.pdf",
+            "location": "Sayfa 22"
+          },
+          "isNew": true
+        },
+        {
+          "termEn": "Rayleigh Quotient",
+          "textTr": "Sıfırdan farklı bir $x$ vektörü ve reel simetrik $A$ için özdeğer yaklaşımı veren $r(x) = \\frac{x^T A x}{x^T x}$ skaler ifadesidir.",
+          "source": {
+            "file": "14_Symmetric_Eigenvalue_Problem_2025.pdf",
+            "location": "Sayfa 33–34"
+          },
+          "isNew": true
+        }
+      ],
+      "formulas": [
+        {
+          "expr": "$$(qI - A)y = x_k, \\qquad \\lambda = \\frac{1}{q - \\mu} \\implies \\mu \\approx q - \\frac{1}{\\rho_{k+1}}$$",
+          "noteTr": "Shifted Inverse Power Method: $q$ değerine en yakın $\\mu$ özdeğerini bulmak için $(qI - A)^{-1}$ üzerinde Power Method uygulanır.",
+          "source": {
+            "file": "14_Symmetric_Eigenvalue_Problem_2025.pdf",
+            "location": "Sayfa 9, 12"
+          },
+          "isNew": true
+        },
+        {
+          "expr": "$$s_n = \\frac{r_n r_{n+2} - r_{n+1}^2}{r_{n+2} - 2r_{n+1} + r_n} \\qquad (n \\ge 0)$$",
+          "noteTr": "Aitken $\\Delta^2$ hızlandırma formülü; $\\frac{s_n - r}{r_n - r} \\to 0$ olarak daha hızlı yakınsar.",
+          "source": {
+            "file": "14_Symmetric_Eigenvalue_Problem_2025.pdf",
+            "location": "Sayfa 16"
+          },
+          "isNew": true
+        },
+        {
+          "expr": "$$Q^T Q = I, \\qquad Q^T A Q = D$$",
+          "noteTr": "Reel simetrik matrisin orthogonal diagonalization bağıntısı ($D$: özdeğerler, $Q$: orthonormal özvektör sütunları).",
+          "source": {
+            "file": "14_Symmetric_Eigenvalue_Problem_2025.pdf",
+            "location": "Sayfa 21–22, 31"
+          },
+          "isNew": true
+        },
+        {
+          "expr": "$$(A - \\lambda^{(k-1)} I)y^{(k)} = x^{(k-1)}, \\quad x^{(k)} = \\frac{y^{(k)}}{\\|y^{(k)}\\|}, \\quad \\lambda^{(k)} = (x^{(k)})^T A x^{(k)}$$",
+          "noteTr": "Rayleigh Quotient Iteration Method (RQM) algoritması (yalnızca reel simetrik matrislerde yakınsaması garantilidir).",
+          "source": {
+            "file": "14_Symmetric_Eigenvalue_Problem_2025.pdf",
+            "location": "Sayfa 33, 35"
+          },
+          "isNew": true
+        }
+      ],
+      "examTips": [
+        {
+          "textTr": "Shifted Inverse Power Method sorularında $(qI - A)$ matrisi ile $(A - qI)$ matrisi işaret farkı taşır! Dersteki formül $(qI - A)y = x_k$ olduğundan özdeğer geri dönüşümü $\\mu = q - 1/\\lambda$ şeklindedir.",
+          "source": {
+            "file": "14_Symmetric_Eigenvalue_Problem_2025.pdf",
+            "location": "Sayfa 9, 12"
+          },
+          "isNew": true
+        },
+        {
+          "textTr": "Slayt notu: Sayfa 29 metninde $\\lambda_3 = 1$ yazım hatası vardır (doğrusu Sayfa 30'da verildiği gibi $\\lambda_3 = -1$'dir). Ayrıca Sayfa 37–39'daki RQM örneği, Sayfa 35'teki $(A - \\lambda^{(k-1)}I)y^{(k)} = x^{(k-1)}$ sistemini çözmek yerine $y^{(1)} = Ax^{(0)}$ (Power Method with inner product) adımıyla ilerler.",
+          "source": {
+            "file": "14_Symmetric_Eigenvalue_Problem_2025.pdf",
+            "location": "Sayfa 29–30, 35–39"
+          },
+          "isNew": true
+        }
+      ]
+    },
+    {
       "id": "cse317-sum-12",
       "file": "Sinav_Calisma/CSE317_2024_25_fall_Midterm.pdf",
       "title": "Geçmiş Sınav — 2024–25 Fall Midterm Exam (25.11.2025)",
@@ -3052,6 +3199,82 @@ window.COURSE_DATA.cse317 = {
         "location": "Sayfa 43–45"
       },
       "isNew": false
+    },
+    {
+      "id": "cse317-ex-051",
+      "topic": "11. Symmetric Eigenvalue Problem & Acceleration",
+      "type": "mcq",
+      "question": "Which statement is ALWAYS true for an $n \\times n$ real symmetric matrix $A$ ($A^T = A$)?",
+      "options": [
+        "Its eigenvalues may be non-real complex conjugate pairs.",
+        "All eigenvalues are real and there exists an orthogonal matrix $Q$ such that $Q^T A Q = D$.",
+        "It always has $n$ distinct eigenvalues.",
+        "Its diagonal entries must all be strictly positive."
+      ],
+      "correctAnswer": 1,
+      "explanationTr": "Reel simetrik matris teoremine göre ($A^T = A$) tüm özdeğerler reeldir, $n$ adet linearly independent eigenvector vardır ve $Q^T A Q = D$ olacak şekilde bir orthogonal matrix $Q$ bulunur (özdeğerler tekrarlı olabilir ve köşegen elemanları pozitif olmak zorunda değildir).",
+      "optionExplanationsTr": [
+        "Yanlış: Reel simetrik matrislerin tüm özdeğerleri reeldir, karmaşık olamaz.",
+        null,
+        "Yanlış: Özdeğerler tekrarlı olabilir; yine de $n$ lineer bağımsız özvektör vardır.",
+        "Yanlış: Köşegen elemanları sıfır veya negatif olabilir (simetri sadece $a_{ij}=a_{ji}$ şartıdır)."
+      ],
+      "source": {
+        "file": "14_Symmetric_Eigenvalue_Problem_2025.pdf",
+        "location": "Sayfa 21–22"
+      },
+      "isNew": true
+    },
+    {
+      "id": "cse317-ex-052",
+      "topic": "11. Symmetric Eigenvalue Problem & Acceleration",
+      "type": "short",
+      "question": "Apply one step of Aitken's $\\Delta^2$ acceleration process to the consecutive eigenvalue estimates $r_1 = 8$, $r_2 = 6$, and $r_3 = 5$ to compute $s_1$.",
+      "correctAnswer": "4",
+      "explanationTr": "Formül: $s_1 = \\frac{r_1 r_3 - r_2^2}{r_3 - 2r_2 + r_1} = \\frac{8 \\cdot 5 - 6^2}{5 - 2(6) + 8} = \\frac{40 - 36}{1} = 4$.",
+      "source": {
+        "file": "14_Symmetric_Eigenvalue_Problem_2025.pdf",
+        "location": "Sayfa 16, 18"
+      },
+      "isNew": true
+    },
+    {
+      "id": "cse317-ex-053",
+      "topic": "11. Symmetric Eigenvalue Problem & Acceleration",
+      "type": "short",
+      "question": "Compute the Rayleigh quotient $r(x) = \\frac{x^T A x}{x^T x}$ for the symmetric matrix $A = \\begin{bmatrix} 5 & 2 \\\\ 2 & 2 \\end{bmatrix}$ and the vector $x = [1, 2]^T$. Give your answer as a decimal.",
+      "correctAnswer": "4.2",
+      "explanationTr": "$Ax = \\begin{bmatrix} 5(1)+2(2) \\\\ 2(1)+2(2) \\end{bmatrix} = \\begin{bmatrix} 9 \\\\ 6 \\end{bmatrix}$. Pay: $x^T Ax = 1(9) + 2(6) = 21$. Payda: $x^T x = 1^2 + 2^2 = 5$. Dolayısıyla $r(x) = \\frac{21}{5} = 4.2$.",
+      "source": {
+        "file": "14_Symmetric_Eigenvalue_Problem_2025.pdf",
+        "location": "Sayfa 33–34"
+      },
+      "isNew": true
+    },
+    {
+      "id": "cse317-ex-054",
+      "topic": "11. Symmetric Eigenvalue Problem & Acceleration",
+      "type": "mcq",
+      "question": "In the Shifted Inverse Power Method solving $(qI - A)y = x_k$, if $\\lambda$ is the dominant eigenvalue estimate of $(qI - A)^{-1}$, which formula recovers the eigenvalue $\\mu$ of $A$ closest to $q$?",
+      "options": [
+        "$\\mu = q + \\frac{1}{\\lambda}$",
+        "$\\mu = q - \\frac{1}{\\lambda}$",
+        "$\\mu = \\frac{1}{q - \\lambda}$",
+        "$\\mu = \\lambda - q$"
+      ],
+      "correctAnswer": 1,
+      "explanationTr": "Ders notuna göre $(qI - A)v = (q - \\mu)v$ olduğundan $(qI - A)^{-1}$ matrisinin özdeğeri $\\lambda = \\frac{1}{q - \\mu}$ olur. Buradan $q - \\mu = \\frac{1}{\\lambda} \\implies \\mu = q - \\frac{1}{\\lambda}$ elde edilir.",
+      "optionExplanationsTr": [
+        "Yanlış: İşaret $(A - qI)$ kullanıldığında geçerlidir; derste $(qI - A)$ kullanılır.",
+        null,
+        "Yanlış: Bu ifade tersine çevirme hatasıdır; $\\lambda$ ve $\\mu$ yer değiştirmiştir.",
+        "Yanlış: Ters matris özdeğeri $1/\\lambda$ olarak geri dönüştürülmelidir."
+      ],
+      "source": {
+        "file": "14_Symmetric_Eigenvalue_Problem_2025.pdf",
+        "location": "Sayfa 9, 12"
+      },
+      "isNew": true
     }
   ],
   "exams": [
@@ -3595,51 +3818,51 @@ window.COURSE_DATA.cse317 = {
           "isNew": false
         },
         {
-          "id": "cse317-e3-q02",
+          "id": "cse317-e3-q02-v2",
           "type": "multipart",
-          "topic": "Iterative Methods: SOR",
+          "topic": "Symmetric Eigenvalue Problem & Orthogonal Diagonalization",
           "points": 20,
-          "stem": "Consider the linear system $\\begin{cases} 4x + 2y = 8 \\\\ 2x + 5y - 2z = 10 \\\\ -2y + 5z = 1 \\end{cases}$ and take the relaxation parameter $w = 1.25$.",
+          "stem": "Consider the real matrix $A = \\begin{bmatrix} 3 & 0 & 2 \\\\ 0 & 2 & 0 \\\\ 2 & 0 & 3 \\end{bmatrix}$.",
           "parts": [
             {
               "label": "a",
-              "question": "Show that the SOR method with $w = 1.25$ converges to the unique solution for any initial vector $x^{(0)}$ (verify SPD using Cholesky factorization).",
-              "answer": "$A$ is symmetric, admits Cholesky factor $G = \\begin{bmatrix} 2 & 0 & 0 \\\\ 1 & 2 & 0 \\\\ 0 & -1 & 2 \\end{bmatrix}$, and $0 < w = 1.25 < 2$.",
-              "solutionTr": "$A^T = A$ olduğundan simetriktir. Cholesky: $g_{11}=2$, $g_{21}=2/2=1$, $g_{31}=0$; $g_{22}=\\sqrt{5-1}=2$; $g_{32}=-2/2=-1$; $g_{33}=\\sqrt{5-1}=2$. Tüm köşegen elemanlar pozitif olduğundan $A$ positive definite'tir. Ayrıca $0 < w = 1.25 < 2$ sağlandığından SOR her $x^{(0)}$ için yakınsar.",
+              "question": "Verify that $A$ is symmetric, write its characteristic polynomial $p_A(\\lambda) = \\det(\\lambda I_3 - A)$, and find its eigenvalues ordered as $\\lambda_1 > \\lambda_2 > \\lambda_3$.",
+              "answer": "$A^T = A$; $p_A(\\lambda) = (\\lambda - 2)(\\lambda - 5)(\\lambda - 1)$; $\\lambda_1 = 5, \\lambda_2 = 2, \\lambda_3 = 1$",
+              "solutionTr": "Matrisin devriği $A^T = A$ olduğundan $A$ reel symmetric matristir. Karakteristik polinom: $p_A(\\lambda) = \\det\\begin{bmatrix}\\lambda-3 & 0 & -2 \\\\ 0 & \\lambda-2 & 0 \\\\ -2 & 0 & \\lambda-3\\end{bmatrix} = (\\lambda - 2)[(\\lambda - 3)^2 - 4] = (\\lambda - 2)(\\lambda - 5)(\\lambda - 1)$. Özdeğerler: $\\lambda_1 = 5, \\lambda_2 = 2, \\lambda_3 = 1$ (hepsi reel ve farklıdır).",
               "points": 6,
               "source": {
-                "file": "05_Permutation_Iterative_2026.pdf",
-                "location": "Sayfa 85–93"
+                "file": "14_Symmetric_Eigenvalue_Problem_2025.pdf",
+                "location": "Sayfa 21–26"
               }
             },
             {
               "label": "b",
-              "question": "Construct the SOR iteration scheme with $w = 1.25$ for this system.",
-              "answer": "$x^{(k+1)} = -0.25x^{(k)} + 1.25\\frac{8-2y^{(k)}}{4}$, $y^{(k+1)} = -0.25y^{(k)} + 1.25\\frac{10-2x^{(k+1)}+2z^{(k)}}{5}$, $z^{(k+1)} = -0.25z^{(k)} + 1.25\\frac{1+2y^{(k+1)}}{5}$",
-              "solutionTr": "Genel SOR formülünde $1 - w = 1 - 1.25 = -0.25$ yazılır ve her bileşen güncellendiği anda bir sonraki denkleme (Gauss-Seidel sırasıyla) yerleştirilir.",
-              "points": 4,
+              "question": "Find unit-length eigenvectors $x^{(1)}, x^{(2)}, x^{(3)}$ associated with $\\lambda_1, \\lambda_2, \\lambda_3$, form the orthogonal matrix $Q$ and diagonal matrix $D$, and verify that $Q^T Q = I_3$ and $Q^T A Q = D$.",
+              "answer": "$x^{(1)} = [1/\\sqrt{2}, 0, 1/\\sqrt{2}]^T$, $x^{(2)} = [0, 1, 0]^T$, $x^{(3)} = [1/\\sqrt{2}, 0, -1/\\sqrt{2}]^T$; $D = \\operatorname{diag}(5, 2, 1)$",
+              "solutionTr": "$\\lambda_1 = 5$ için $(5I_3 - A)x = 0 \\implies 2x_1 - 2x_3 = 0, x_2 = 0 \\implies x^{(1)} = [1/\\sqrt{2}, 0, 1/\\sqrt{2}]^T$. $\\lambda_2 = 2$ için $(2I_3 - A)x = 0 \\implies x_1 = x_3 = 0 \\implies x^{(2)} = [0, 1, 0]^T$. $\\lambda_3 = 1$ için $(I_3 - A)x = 0 \\implies -2x_1 - 2x_3 = 0, x_2 = 0 \\implies x^{(3)} = [1/\\sqrt{2}, 0, -1/\\sqrt{2}]^T$. Sütunları orthonormal olduğundan $Q = \\begin{bmatrix} 1/\\sqrt{2} & 0 & 1/\\sqrt{2} \\\\ 0 & 1 & 0 \\\\ 1/\\sqrt{2} & 0 & -1/\\sqrt{2} \\end{bmatrix}$ için $Q^T Q = I_3$ ve $Q^T A Q = D = \\begin{bmatrix} 5 & 0 & 0 \\\\ 0 & 2 & 0 \\\\ 0 & 0 & 1 \\end{bmatrix}$ sağlanır.",
+              "points": 9,
               "source": {
-                "file": "05_Permutation_Iterative_2026.pdf",
-                "location": "Sayfa 84, 94–95"
+                "file": "14_Symmetric_Eigenvalue_Problem_2025.pdf",
+                "location": "Sayfa 27–31"
               }
             },
             {
               "label": "c",
-              "question": "Perform 2 iterations starting with $x^{(0)} = [0,\\; 0,\\; 0]^T$, rounding every intermediate component to 2 decimal places.",
-              "answer": "$x^{(1)} = [2.50,\\; 1.25,\\; 0.88]^T$, $\\; x^{(2)} = [1.09,\\; 2.08,\\; 1.07]^T$",
-              "solutionTr": "1. adım: $x^{(1)} = 1.25(8/4) = 2.50$, $y^{(1)} = 1.25((10 - 2(2.50))/5) = 1.25$, $z^{(1)} = 1.25((1 + 2(1.25))/5) = 0.88$. 2. adım: $x^{(2)} = -0.25(2.50) + 1.25((8 - 2(1.25))/4) = 1.09$, $y^{(2)} = -0.25(1.25) + 1.25((10 - 2(1.09) + 2(0.88))/5) = 2.08$, $z^{(2)} = -0.25(0.88) + 1.25((1 + 2(2.08))/5) = 1.07$.",
-              "points": 10,
+              "question": "Compute the Rayleigh quotient $r(x) = \\frac{x^T A x}{x^T x}$ for the nonzero vector $x = [1, 1, 0]^T$, and state which exact eigenvalue of $A$ it is closest to.",
+              "answer": "$r(x) = 5/2 = 2.5$ (closest to $\\lambda_2 = 2$)",
+              "solutionTr": "$Ax = \\begin{bmatrix} 3 & 0 & 2 \\\\ 0 & 2 & 0 \\\\ 2 & 0 & 3 \\end{bmatrix} \\begin{bmatrix} 1 \\\\ 1 \\\\ 0 \\end{bmatrix} = \\begin{bmatrix} 3 \\\\ 2 \\\\ 2 \\end{bmatrix}$. Buradan $x^T Ax = 1(3) + 1(2) + 0(2) = 5$ ve $x^T x = 1^2 + 1^2 + 0^2 = 2$ elde edilir. Dolayısıyla $r(x) = \\frac{5}{2} = 2.5$ olup en yakın özdeğer $\\lambda_2 = 2$ (uzaklık $0.5$)'dir.",
+              "points": 5,
               "source": {
-                "file": "05_Permutation_Iterative_2026.pdf",
-                "location": "Sayfa 96–97"
+                "file": "14_Symmetric_Eigenvalue_Problem_2025.pdf",
+                "location": "Sayfa 33–34"
               }
             }
           ],
           "source": {
-            "file": "05_Permutation_Iterative_2026.pdf",
-            "location": "Sayfa 84–97"
+            "file": "14_Symmetric_Eigenvalue_Problem_2025.pdf",
+            "location": "Sayfa 21–34"
           },
-          "isNew": false
+          "isNew": true
         },
         {
           "id": "cse317-e3-q03",
@@ -4222,51 +4445,51 @@ window.COURSE_DATA.cse317 = {
           "isNew": false
         },
         {
-          "id": "cse317-e5-q05",
+          "id": "cse317-e5-q05-v2",
           "type": "multipart",
-          "topic": "Inverse Power Method & Shifting",
+          "topic": "Shifted Inverse Power Method & Aitken Acceleration",
           "points": 20,
-          "stem": "Consider the nonsingular matrix $A = \\begin{bmatrix} 4 & 2 \\\\ 2 & 7 \\end{bmatrix}$, whose exact eigenvalues are $\\lambda_1 = 8$ and $\\lambda_2 = 3$.",
+          "stem": "Consider the real symmetric matrix $A = \\begin{bmatrix} 5 & 2 \\\\ 2 & 5 \\end{bmatrix}$ with exact eigenvalues $\\lambda_1 = 7$ and $\\lambda_2 = 3$. We want to approximate the eigenvalue closest to $q = 8$.",
           "parts": [
             {
               "label": "a",
-              "question": "Show that if $(\\lambda, v)$ is an eigenpair of a nonsingular matrix $A$, then $(1/\\lambda, v)$ is an eigenpair of $A^{-1}$, and explain why each step solves $Ay = x_k$ rather than computing $A^{-1}$ directly.",
-              "answer": "$Av = \\lambda v \\implies A^{-1}v = \\frac{1}{\\lambda}v$; solving $Ay=x_k$ (e.g., via $LU$) avoids the high computational cost of explicitly inverting $A$.",
-              "solutionTr": "$Av = \\lambda v$ eşitliğinin solundan $A^{-1}$ ile çarpılıp $\\lambda \\ne 0$'a bölünürse $A^{-1}v = \\frac{1}{\\lambda}v$ bulunur. $A^{-1}$'i açıkça hesaplamak yüksek maliyetli olduğundan her adımda $Ay = x_k$ lineer sistemi (tercihen önceden çıkarılmış $LU$ ayrıştırmasıyla) çözülür.",
-              "points": 5,
+              "question": "Show that if $(\\mu, v)$ is an eigenpair of $A$ (with $\\mu \\ne q$), then $\\left(\\frac{1}{q - \\mu}, v\\right)$ is an eigenpair of $(qI - A)^{-1}$. Write the shifted matrix $qI - A$ for $q = 8$ and state the linear system solved at each iteration.",
+              "answer": "$(qI - A)^{-1}v = \\frac{1}{q-\\mu}v$; $8I - A = \\begin{bmatrix} 3 & -2 \\\\ -2 & 3 \\end{bmatrix}$; system $(8I - A)y = x_k$",
+              "solutionTr": "$Av = \\mu v \\implies (qI - A)v = (q - \\mu)v$. $q \\ne \\mu$ ise sol taraftan $(qI - A)^{-1}$ ile çarpılıp $(q - \\mu)$'a bölündüğünde $(qI - A)^{-1}v = \\frac{1}{q - \\mu}v$ bulunur. $q = 8$ için $8I - A = \\begin{bmatrix} 3 & -2 \\\\ -2 & 3 \\end{bmatrix}$ olur ve $A^{-1}$'i açıkça almak yerine her adımda $(8I - A)y = x_k$ sistemi çözülür.",
+              "points": 4,
               "source": {
-                "file": "13_Eigenvalue_Problem_2025.pdf",
-                "location": "Sayfa 49, 54"
+                "file": "14_Symmetric_Eigenvalue_Problem_2025.pdf",
+                "location": "Sayfa 4, 9, 12"
               }
             },
             {
               "label": "b",
-              "question": "Perform 2 iterations of the **Inverse Power Method with normalized vectors** starting from $x_0 = [1,\\; 0]^T$ (round to 4 decimal places) to estimate the smallest eigenvalue $\\lambda_2 \\approx 1/\\rho_2$, and compute its relative error.",
-              "answer": "$\\lambda_2 \\approx 3.1696$, $\\; x_2 = [1.0000,\\; -0.4149]^T$, $\\; R = 0.0565$",
-              "solutionTr": "1. adım: $Ay = x_0 \\implies y_1 = [0.2917, -0.0833]^T$, $\\rho_1 = 0.2917$, $x_1 = [1.0000, -0.2856]^T$, $\\lambda_2 \\approx 1/0.2917 = 3.4282$. 2. adım: $Ay = x_1 \\implies y_2 = [0.3155, -0.1309]^T$, $\\rho_2 = 0.3155$, $x_2 = [1.0000, -0.4149]^T$, $\\lambda_2 \\approx 1/0.3155 = 3.1696$. Relatif hata: $\\frac{|3.1696 - 3|}{3} = 0.0565$.",
-              "points": 9,
+              "question": "Perform 3 iterations of the **Shifted Inverse Power Method with normalized vectors** starting from $x_0 = [1,\\; 0]^T$ to obtain the estimates $\\mu_1, \\mu_2, \\mu_3$ via $\\mu_k = q - 1/\\rho_k$ (show exact fractions and values rounded to 4 decimal places).",
+              "answer": "$\\mu_1 = 19/3 \\approx 6.3333$, $\\; \\mu_2 = 89/13 \\approx 6.8462$, $\\; \\mu_3 = 439/63 \\approx 6.9683$",
+              "solutionTr": "$(8I - A)^{-1} = \\frac{1}{5}\\begin{bmatrix} 3 & 2 \\\\ 2 & 3 \\end{bmatrix}$ (determinant $5$). **1. adım:** $y_1 = [3/5, 2/5]^T = [0.6000, 0.4000]^T$, $\\rho_1 = 3/5 = 0.6000$, $x_1 = [1, 2/3]^T \\approx [1.0000, 0.6667]^T$, $\\mu_1 = 8 - 5/3 = 19/3 \\approx 6.3333$. **2. adım:** $y_2 = [13/15, 4/5]^T \\approx [0.8667, 0.8000]^T$, $\\rho_2 = 13/15 \\approx 0.8667$, $x_2 = [1, 12/13]^T \\approx [1.0000, 0.9231]^T$, $\\mu_2 = 8 - 15/13 = 89/13 \\approx 6.8462$. **3. adım:** $y_3 = [63/65, 62/65]^T \\approx [0.9692, 0.9538]^T$, $\\rho_3 = 63/65 \\approx 0.9692$, $x_3 = [1, 62/63]^T \\approx [1.0000, 0.9841]^T$, $\\mu_3 = 8 - 65/63 = 439/63 \\approx 6.9683$.",
+              "points": 10,
               "source": {
-                "file": "13_Eigenvalue_Problem_2025.pdf",
-                "location": "Sayfa 56–59"
+                "file": "14_Symmetric_Eigenvalue_Problem_2025.pdf",
+                "location": "Sayfa 10–14"
               }
             },
             {
               "label": "c",
-              "question": "Perform 1 iteration of the **Inverse Power Method with shifting** using $q = 7.5$ via the course equation $(qI - A)y = x_0$ (rounded to 4 decimal places) to estimate the eigenvalue closest to $7.5$ ($\\lambda \\approx q - 1/\\rho_1$).",
-              "answer": "$y_1 = [-0.2222,\\; -0.8889]^T$, $\\; \\rho_1 = -0.8889$, $\\; \\lambda \\approx 8.6250$",
-              "solutionTr": "$qI - A = \\begin{bmatrix} 3.5 & -2 \\\\ -2 & 0.5 \\end{bmatrix}$. $(qI-A)y = [1, 0]^T$ çözülürse $y_1 = [-0.2222, -0.8889]^T$ bulunur. Mutlak değeri en büyük bileşen $\\rho_1 = -0.8889$ olduğundan en yakın özdeğer tahmini $\\lambda \\approx 7.5 - 1/(-0.8889) = 8.6250$ (gerçek en yakın özdeğer $8$) elde edilir.",
+              "question": "Apply **Aitken's $\\Delta^2$ acceleration** to the exact sequence $(\\mu_1, \\mu_2, \\mu_3)$ to compute $s_1$ (round to 4 decimal places), and compare the absolute errors $|\\mu_3 - 7|$ and $|s_1 - 7|$.",
+              "answer": "$s_1 = 1093/156 \\approx 7.0064$; $|s_1 - 7| = 0.0064 < |\\mu_3 - 7| = 0.0317$",
+              "solutionTr": "Tam kesirlerle $s_1 = \\frac{\\mu_1 \\mu_3 - \\mu_2^2}{\\mu_3 - 2\\mu_2 + \\mu_1} = \\frac{(19/3)(439/63) - (89/13)^2}{439/63 - 2(89/13) + 19/3} = \\frac{1093}{156} \\approx 7.0064$ elde edilir. (4 ondalıklı $\\mu_k$ değerleri doğrudan girilirse $7.006448 \\approx 7.0064$ çıkar.) Mutlak hatalar: $|\\mu_3 - 7| = 2/63 \\approx 0.0317$ iken $|s_1 - 7| = 1/156 \\approx 0.0064$ olur; Aitken hızlandırması hatayı yaklaşık 5 kat azaltmıştır.",
               "points": 6,
               "source": {
-                "file": "13_Eigenvalue_Problem_2025.pdf",
-                "location": "Sayfa 55"
+                "file": "14_Symmetric_Eigenvalue_Problem_2025.pdf",
+                "location": "Sayfa 15–19"
               }
             }
           ],
           "source": {
-            "file": "13_Eigenvalue_Problem_2025.pdf",
-            "location": "Sayfa 48–59"
+            "file": "14_Symmetric_Eigenvalue_Problem_2025.pdf",
+            "location": "Sayfa 4, 9–19"
           },
-          "isNew": false
+          "isNew": true
         }
       ]
     }

@@ -46,16 +46,55 @@
     }
     playerReady.then(() => {
       if (!frame.isConnected) return;
-      new window.YT.Player(frame, { events: {
-        onStateChange(event) {
-          if (!frame.isConnected) return;
-          if (event.data === window.YT.PlayerState.ENDED && onEnded) {
-            onEnded();
-          } else if (event.data === window.YT.PlayerState.PLAYING) {
-            onIndex(event.target.getPlaylistIndex());
+      let lastVideoId;
+      let lastTime = 0;
+      let lastDuration = 0;
+      let endedId;
+      const sync = player => {
+        if (!frame.isConnected || !player) return;
+        const state = typeof player.getPlayerState === "function" ? player.getPlayerState() : -1;
+        const index = typeof player.getPlaylistIndex === "function" ? player.getPlaylistIndex() : -1;
+        const data = typeof player.getVideoData === "function" ? player.getVideoData() : null;
+        const videoId = data && data.video_id;
+        const time = typeof player.getCurrentTime === "function" ? player.getCurrentTime() : 0;
+        const dur = typeof player.getDuration === "function" ? player.getDuration() : 0;
+        if (videoId && lastVideoId && videoId !== lastVideoId) {
+          if (lastDuration > 0 && lastTime >= lastDuration - 5 && endedId !== lastVideoId) {
+            endedId = lastVideoId;
+            onEnded(lastVideoId);
           }
+          lastTime = 0;
+          lastDuration = 0;
         }
-      } });
+        if (videoId) {
+          lastVideoId = videoId;
+          if (dur > 0) lastDuration = dur;
+          if (time > lastTime) lastTime = time;
+        }
+        if (state === window.YT.PlayerState.ENDED) {
+          const targetId = videoId || lastVideoId;
+          if (targetId && endedId !== targetId) {
+            endedId = targetId;
+            onEnded(targetId);
+          }
+        } else if (state === window.YT.PlayerState.PLAYING && index >= 0) {
+          onIndex(index);
+        }
+      };
+      const player = new window.YT.Player(frame, {
+        host: "https://www.youtube-nocookie.com",
+        events: {
+          onReady(event) { sync(event.target); },
+          onStateChange(event) { sync(event.target); }
+        }
+      });
+      const timer = setInterval(() => {
+        if (!frame.isConnected) {
+          clearInterval(timer);
+          return;
+        }
+        sync(player);
+      }, 1000);
     });
   }
 
@@ -228,16 +267,18 @@
         stage.replaceChildren(el("small", { text: info }), el("h2", { text: v.title }), controls);
         refreshLinks();
         if (play && !local) {
+          const origin = location.origin && location.origin !== "null" ? "&origin=" + encodeURIComponent(location.origin) : "";
           const frame = el("iframe", {
-            src: "https://www.youtube-nocookie.com/embed/" + v.id + "?enablejsapi=1&autoplay=1&index=" + index + "&playlist=" + ids,
+            src: "https://www.youtube-nocookie.com/embed/" + v.id + "?enablejsapi=1&autoplay=1&index=" + index + "&playlist=" + ids + origin,
             title: v.title, allow: "autoplay; encrypted-media; picture-in-picture; fullscreen",
             referrerpolicy: "strict-origin-when-cross-origin"
           });
           stage.insertBefore(frame, controls);
           followPlaylist(frame, i => {
             if (queue[i] && queue[i] !== current) select(queue[i], true, frame);
-          }, () => {
-            if (current) mark(current, true);
+          }, videoId => {
+            const finished = queue.find(item => item.id === videoId) || current;
+            if (finished) mark(finished, true);
           });
         }
       }

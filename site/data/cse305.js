@@ -1271,6 +1271,22 @@ window.COURSE_DATA.cse305 = {
             "location": "Sayfa 27–28"
           },
           "isNew": false
+        },
+        {
+          "textTr": "Görsel (s. 2 zaman çizelgesi, 1970–2010): Iterative süreç örnekleri Spiral, RAD ve RUP; Agile (Adaptive) süreç örnekleri Scrum, XP, Lean, OpenUP, FDD ve Crystal olarak listelenir.",
+          "source": {
+            "file": "Agıle Process & Scrum..pdf",
+            "location": "Sayfa 2"
+          },
+          "isNew": true
+        },
+        {
+          "textTr": "Görsel (s. 33 Wishlist hiyerarşisi): Theme = Wishlist; Epic = wishlist oluşturup sonra alışverişe dönebilme; Stories = (1) ürünü wishlist'e kaydetme, (2) wishlist'i görüntüleme; Tasks = Add to wishlist butonu, yeni DB, görüntüleme sayfası ve ana sayfa bağlantısı.",
+          "source": {
+            "file": "Agıle Process & Scrum..pdf",
+            "location": "Sayfa 33"
+          },
+          "isNew": true
         }
       ]
     },
@@ -1389,6 +1405,15 @@ window.COURSE_DATA.cse305 = {
             "location": "Sayfa 36, 38"
           },
           "isNew": false
+        },
+        {
+          "termEn": "Lower Representational Gap",
+          "textTr": "UP Domain Model'deki gerçek dünya kavramlarının (ör. Sale, Payment) UP Design Model'deki yazılım sınıflarının adlandırmasına ve tanımına ilham vermesiyle, paydaş algısı ile yazılım temsili arasındaki farkın azaltılmasıdır.",
+          "source": {
+            "file": "Elaboratıon & Domaın Model..pdf",
+            "location": "Sayfa 15"
+          },
+          "isNew": true
         }
       ],
       "formulas": [
@@ -1468,6 +1493,14 @@ window.COURSE_DATA.cse305 = {
             "location": "Sayfa 33"
           },
           "isNew": false
+        },
+        {
+          "textTr": "Görsel (Table 9.1 Conceptual Class Category List): business transactions (Sale, Payment), transaction line items (SalesLineItem), product/service (Item), where recorded (Register, Ledger), roles (Cashier, Customer), places (Store), noteworthy events, physical objects, descriptions (ProductDescription), catalogs (ProductCatalog), containers (Store, Board), things in a container (Square), collaborating systems, records (Receipt), financial instruments (Cash, Check) ve schedules/manuals.",
+          "source": {
+            "file": "Elaboratıon & Domaın Model..pdf",
+            "location": "Sayfa 18"
+          },
+          "isNew": true
         }
       ]
     },
@@ -1656,6 +1689,22 @@ window.COURSE_DATA.cse305 = {
             "location": "Sayfa 10, 21"
           },
           "isNew": false
+        },
+        {
+          "textTr": "Görsel (s. 3 Analysis Model → Design Model alt öğeleri): Scenario-based (Use cases-text, Use case diagrams, Swimlane diagrams, Activity diagrams), Behavioral (State diagrams, Sequence diagrams) ve Class-based (Class diagrams, Analysis packages, CRC models, Collaboration diagrams) öğeleri Data/Class, Architectural, Interface ve Component-Level Design katmanlarına eşlenir.",
+          "source": {
+            "file": "Desıgn Concepts, Archıtectural Defınıtıons..pdf",
+            "location": "Sayfa 3"
+          },
+          "isNew": true
+        },
+        {
+          "textTr": "Görsel (s. 12 Design Class Example): FloorPlan (outsideDimensions, addCamera(), addWall(), addWindow(), deleteSegment(), draw()), Camera (type, ID, fieldView, panAngle, zoomSetting) ve Segment (startCoordinate, endCoordinate, getType(), draw(); alt sınıflar WallSegment, Window) örnek sınıfları gösterilir.",
+          "source": {
+            "file": "Desıgn Concepts, Archıtectural Defınıtıons..pdf",
+            "location": "Sayfa 12"
+          },
+          "isNew": true
         }
       ]
     },
@@ -2045,7 +2094,7 @@ window.COURSE_DATA.cse305 = {
       "id": "cse305-sum-13",
       "file": "testing.pdf",
       "title": "13 — Software Testing (Unit, Integration, Functional, Non-Functional & Testing Levels)",
-      "isNew": true,
+      "isNew": false,
       "topics": [
         {
           "text": "Unit Testing vs Integration Testing vs Functional Testing, Test Pyramid (ROI) ve Mobil Telefon / Login Page örnekleri",
@@ -2054,7 +2103,7 @@ window.COURSE_DATA.cse305 = {
             "file": "testing.pdf",
             "location": "Sayfa 1–4"
           },
-          "isNew": true
+          "isNew": false
         },
         {
           "text": "Unit Testing özellikleri, faydaları, araçları (JUnit, PHPUnit, NUnit) ve Integration Testing yaklaşımları (Big Bang, Top-Down / STUBS, Bottom-Up / DRIVERS)",
@@ -2063,7 +2112,7 @@ window.COURSE_DATA.cse305 = {
             "file": "testing.pdf",
             "location": "Sayfa 4–7"
           },
-          "isNew": true
+          "isNew": false
         },
         {
           "text": "Functional Testing (black-box teknik, 6 test case bileşeni, Requirement-Based / Business scenario-based) ve karşılaştırma tabloları",
@@ -2072,7 +2121,7 @@ window.COURSE_DATA.cse305 = {
             "file": "testing.pdf",
             "location": "Sayfa 8–9"
           },
-          "isNew": true
+          "isNew": false
         },
         {
           "text": "Functional vs Non-Functional Testing farkları ('what' vs 'how'), karşılaştırma tabloları ve kapsamları",
@@ -2081,7 +2130,7 @@ window.COURSE_DATA.cse305 = {
             "file": "testing.pdf",
             "location": "Sayfa 12–16"
           },
-          "isNew": true
+          "isNew": false
         },
         {
           "text": "Functional Testing türleri (Unit, Component, Integration, System/E2E, Regression, Sanity, Smoke) ve Non-Functional Testing türleri (Performance, Security, Visual, Stress, Scalability, Responsive, Load)",
@@ -2090,7 +2139,7 @@ window.COURSE_DATA.cse305 = {
             "file": "testing.pdf",
             "location": "Sayfa 14–18"
           },
-          "isNew": true
+          "isNew": false
         },
         {
           "text": "The Four Levels of Software Testing (Unit, Integration, System, Acceptance/UAT) ve Regression Testing'in ayrı bir seviye olmaması",
@@ -2099,7 +2148,7 @@ window.COURSE_DATA.cse305 = {
             "file": "testing.pdf",
             "location": "Sayfa 19–22"
           },
-          "isNew": true
+          "isNew": false
         }
       ],
       "definitions": [
@@ -2110,7 +2159,7 @@ window.COURSE_DATA.cse305 = {
             "file": "testing.pdf",
             "location": "Sayfa 1, 4–5, 20"
           },
-          "isNew": true
+          "isNew": false
         },
         {
           "termEn": "Integration Testing",
@@ -2119,7 +2168,7 @@ window.COURSE_DATA.cse305 = {
             "file": "testing.pdf",
             "location": "Sayfa 1, 5, 21"
           },
-          "isNew": true
+          "isNew": false
         },
         {
           "termEn": "Functional Testing",
@@ -2128,7 +2177,7 @@ window.COURSE_DATA.cse305 = {
             "file": "testing.pdf",
             "location": "Sayfa 1, 8, 12–13"
           },
-          "isNew": true
+          "isNew": false
         },
         {
           "termEn": "Big Bang Integration Approach",
@@ -2137,7 +2186,7 @@ window.COURSE_DATA.cse305 = {
             "file": "testing.pdf",
             "location": "Sayfa 6"
           },
-          "isNew": true
+          "isNew": false
         },
         {
           "termEn": "Top-Down Integration Approach (STUBS)",
@@ -2146,7 +2195,7 @@ window.COURSE_DATA.cse305 = {
             "file": "testing.pdf",
             "location": "Sayfa 6–7"
           },
-          "isNew": true
+          "isNew": false
         },
         {
           "termEn": "Bottom-Up Integration Approach (DRIVERS)",
@@ -2155,7 +2204,7 @@ window.COURSE_DATA.cse305 = {
             "file": "testing.pdf",
             "location": "Sayfa 7"
           },
-          "isNew": true
+          "isNew": false
         },
         {
           "termEn": "Non-Functional Testing",
@@ -2164,7 +2213,7 @@ window.COURSE_DATA.cse305 = {
             "file": "testing.pdf",
             "location": "Sayfa 12–13, 15–17"
           },
-          "isNew": true
+          "isNew": false
         },
         {
           "termEn": "Component Testing",
@@ -2173,7 +2222,7 @@ window.COURSE_DATA.cse305 = {
             "file": "testing.pdf",
             "location": "Sayfa 14"
           },
-          "isNew": true
+          "isNew": false
         },
         {
           "termEn": "Regression Testing",
@@ -2182,7 +2231,7 @@ window.COURSE_DATA.cse305 = {
             "file": "testing.pdf",
             "location": "Sayfa 14–15, 19"
           },
-          "isNew": true
+          "isNew": false
         },
         {
           "termEn": "Sanity Testing vs Smoke Testing",
@@ -2191,7 +2240,7 @@ window.COURSE_DATA.cse305 = {
             "file": "testing.pdf",
             "location": "Sayfa 15"
           },
-          "isNew": true
+          "isNew": false
         },
         {
           "termEn": "Load Testing vs Stress Testing vs Scalability Testing",
@@ -2200,7 +2249,7 @@ window.COURSE_DATA.cse305 = {
             "file": "testing.pdf",
             "location": "Sayfa 16–17"
           },
-          "isNew": true
+          "isNew": false
         },
         {
           "termEn": "Performance, Security, Visual & Responsive Testing",
@@ -2209,7 +2258,7 @@ window.COURSE_DATA.cse305 = {
             "file": "testing.pdf",
             "location": "Sayfa 16–17"
           },
-          "isNew": true
+          "isNew": false
         },
         {
           "termEn": "System Testing (End-to-End / E2E)",
@@ -2218,7 +2267,7 @@ window.COURSE_DATA.cse305 = {
             "file": "testing.pdf",
             "location": "Sayfa 14, 21"
           },
-          "isNew": true
+          "isNew": false
         },
         {
           "termEn": "Acceptance Testing (User Acceptance Testing / UAT)",
@@ -2227,7 +2276,7 @@ window.COURSE_DATA.cse305 = {
             "file": "testing.pdf",
             "location": "Sayfa 21–22"
           },
-          "isNew": true
+          "isNew": false
         }
       ],
       "formulas": [
@@ -2238,7 +2287,7 @@ window.COURSE_DATA.cse305 = {
             "file": "testing.pdf",
             "location": "Sayfa 2"
           },
-          "isNew": true
+          "isNew": false
         },
         {
           "expr": "Four Levels of Software Testing: Unit Testing → Integration Testing → System Testing → Acceptance Testing (UAT)  [Regression Testing applies across any level]",
@@ -2247,7 +2296,7 @@ window.COURSE_DATA.cse305 = {
             "file": "testing.pdf",
             "location": "Sayfa 19–22"
           },
-          "isNew": true
+          "isNew": false
         }
       ],
       "highlights": [
@@ -2257,7 +2306,7 @@ window.COURSE_DATA.cse305 = {
             "file": "testing.pdf",
             "location": "Sayfa 1, 3–4, 9"
           },
-          "isNew": true
+          "isNew": false
         },
         {
           "textTr": "Bir Functional Test Case 6 temel bileşenden oluşur: Test Summary, Prerequisites (if any), Test case input steps, Test data (if any), Expected output ve Notes (if any). Başlıca dezavantajı olası test tekrarı (redundancy) ve bazı mantıksal hataların gözden kaçabilmesidir.",
@@ -2265,7 +2314,7 @@ window.COURSE_DATA.cse305 = {
             "file": "testing.pdf",
             "location": "Sayfa 8"
           },
-          "isNew": true
+          "isNew": false
         },
         {
           "textTr": "Unit Testing vs Integration Testing: Unit tek bileşeni izole test eder, hızlıdır, dış bağımlılık içermez (mock/stub kullanılır) ve basittir; Integration çoklu birim iş birliğini test eder, yavaş çalışabilir, DB/donanım gibi dış bağımlılıklar gerektirebilir ve daha karmaşıktır.",
@@ -2273,7 +2322,7 @@ window.COURSE_DATA.cse305 = {
             "file": "testing.pdf",
             "location": "Sayfa 8"
           },
-          "isNew": true
+          "isNew": false
         },
         {
           "textTr": "Functional vs Non-Functional: Functional 'sistem ne yapıyor?' (business logic, feature correctness; çoğunlukla manuel veya otomatik), Non-Functional 'sistem nasıl çalışıyor?' (speed, stability, scalability, security, UX; çoğunlukla özel araçlarla otomatik) sorusuna yanıt verir.",
@@ -2281,7 +2330,7 @@ window.COURSE_DATA.cse305 = {
             "file": "testing.pdf",
             "location": "Sayfa 12–13"
           },
-          "isNew": true
+          "isNew": false
         },
         {
           "textTr": "Gerçek hayat örnekleri: Sağlık uygulamasında 'Add to Cart' butonu Unit, GPS ile yakındaki merkezleri bulma Module, banka hesabından cüzdana transfer Integration testidir. Non-functional tarafta Black Friday trafiği Load/Recovery/Volume, yeni iPhone ekran/iOS uyumu Responsive/Portability, ana sayfa yeşil CTA butonu ise Visual test gerektirir.",
@@ -2289,7 +2338,7 @@ window.COURSE_DATA.cse305 = {
             "file": "testing.pdf",
             "location": "Sayfa 15, 17"
           },
-          "isNew": true
+          "isNew": false
         },
         {
           "textTr": "Kaynakta anılan araçlar: Unit testing için JUnit, PHPUnit ve NUnit; fonksiyonel/görsel/yük testleri için BrowserStack Live, BrowserStack Automate, BrowserStack Percy (visual testing) ve BrowserStack Load Testing.",
@@ -2297,7 +2346,7 @@ window.COURSE_DATA.cse305 = {
             "file": "testing.pdf",
             "location": "Sayfa 5, 18"
           },
-          "isNew": true
+          "isNew": false
         },
         {
           "textTr": "Test uzmanlarını sürece erken dahil etmek (bringing software testers in early) önemlidir; bir program daha kapsamlı test edildiğinde daha fazla hata tespit edilir ve bu da daha yüksek yazılım kalitesi sağlar.",
@@ -2305,7 +2354,7 @@ window.COURSE_DATA.cse305 = {
             "file": "testing.pdf",
             "location": "Sayfa 22"
           },
-          "isNew": true
+          "isNew": false
         }
       ]
     }
@@ -3302,7 +3351,7 @@ window.COURSE_DATA.cse305 = {
         "file": "testing.pdf",
         "location": "Sayfa 2, 9"
       },
-      "isNew": true
+      "isNew": false
     },
     {
       "id": "cse305-ex-046",
@@ -3327,7 +3376,7 @@ window.COURSE_DATA.cse305 = {
         "file": "testing.pdf",
         "location": "Sayfa 6–7"
       },
-      "isNew": true
+      "isNew": false
     },
     {
       "id": "cse305-ex-047",
@@ -3352,7 +3401,7 @@ window.COURSE_DATA.cse305 = {
         "file": "testing.pdf",
         "location": "Sayfa 14–15"
       },
-      "isNew": true
+      "isNew": false
     },
     {
       "id": "cse305-ex-048",
@@ -3377,7 +3426,7 @@ window.COURSE_DATA.cse305 = {
         "file": "testing.pdf",
         "location": "Sayfa 16–17"
       },
-      "isNew": true
+      "isNew": false
     },
     {
       "id": "cse305-ex-049",
@@ -3390,7 +3439,7 @@ window.COURSE_DATA.cse305 = {
         "file": "testing.pdf",
         "location": "Sayfa 8"
       },
-      "isNew": true
+      "isNew": false
     },
     {
       "id": "cse305-ex-050",
@@ -3403,7 +3452,7 @@ window.COURSE_DATA.cse305 = {
         "file": "testing.pdf",
         "location": "Sayfa 19–22"
       },
-      "isNew": true
+      "isNew": false
     }
   ],
   "exams": [
@@ -4488,7 +4537,7 @@ window.COURSE_DATA.cse305 = {
             "file": "testing.pdf",
             "location": "Sayfa 1–9"
           },
-          "isNew": true
+          "isNew": false
         },
         {
           "id": "cse305-e3-q5",
@@ -4801,7 +4850,7 @@ window.COURSE_DATA.cse305 = {
             "file": "testing.pdf",
             "location": "Sayfa 12–18"
           },
-          "isNew": true
+          "isNew": false
         },
         {
           "id": "cse305-e4-q4",
@@ -5359,7 +5408,7 @@ window.COURSE_DATA.cse305 = {
             "file": "testing.pdf",
             "location": "Sayfa 19–22"
           },
-          "isNew": true
+          "isNew": false
         }
       ]
     }

@@ -200,6 +200,10 @@ function validateCse317Final(data, groups, errors) {
       const [first, last = first] = (v.pages || "").split("–").map(Number);
       if (!(first >= previous && last >= first && last <= lastPage)) errors.push(v.id + ": PDF sayfa sırası veya aralığı hatalı");
       if (!/^[\w-]{11}$/.test(v.id) || ids.has(v.id) || !(v.seconds > 0)) errors.push(v.id + ": geçersiz veya tekrarlı video");
+      const cue = v.cue?.match(/^(\d+):([0-5]\d)/);
+      if (!cue || Number(cue[1]) * 60 + Number(cue[2]) >= v.seconds) {
+        errors.push(v.id + ": final videosunda eksik veya geçersiz zaman damgası");
+      }
       previous = first;
       ids.add(v.id);
     }

@@ -1,5 +1,7 @@
 # CSE317 · Eklenen 24 videonun içerik kontrolü
 
+[İkinci incelemede](cse317-video-kontrol-2.md) daha önce ek örneklere alınan dört farklı çözüm de listeden çıkarıldı. Aşağıdaki tablo ilk incelemenin sonuçlarını gösterir.
+
 İlk listedeki 24 video için ilgili anlatım bölümleri sunumlarla karşılaştırıldı. 23 videoda zaman damgalı konuşma dökümü, 17. videoda YouTube önizleme kareleri kullanıldı. Bağlantılar örnek kontrol anlarını açar. Videolar baştan sona izlenmedi.
 
 **Eşleşiyor** ilgili işlemin gösterildiğini, **Kısmi** yalnız belirtilen kısmın kullanılabileceğini gösterir. Ek örneklere taşınan videolar final sayacına dahil değildir. Sayfalar karşılaştırılan sunuma aittir.

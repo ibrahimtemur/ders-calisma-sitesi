@@ -20,7 +20,7 @@ Bu proje, çalışma alanındaki ders klasörlerinden statik ve çevrimdışı �
    - **Cevap açıklamaları (özellikle yanlış cevapta gösterilen açıklama):** Türkçe, teknik terimler İngilizce.
 8. **Tek Ders Odaklı Çalışma:** Bir seferde yalnızca tek bir ders üzerinde çalışılır. Aynı oturumda birden fazla dersin içeriği karıştırılmaz.
 9. **Git, Gizlilik ve Dağıtım (Deploy):**
-   - GitHub reposu **özel (`private`)** olarak tutulur.
+   - GitHub reposu her zaman **herkese açık (`public`)** tutulur.
    - Ders klasörleri, PDF/PPTX/DOCX/CSV kaynak dosyaları, `.env` dosyaları ve token/anahtarlar **asla commit edilmez** (`.gitignore` ile hariç tutulur).
    - Her ders tamamlandığında `commit` ve `push` yapılır.
    - Vercel'e **yalnızca `site/` klasörü** gönderilir.

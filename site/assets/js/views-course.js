@@ -39,7 +39,7 @@
 
     var activePeriod = "all";
     if (route.tab === "exams" && course.examPeriod) {
-      inner.appendChild(C.el("p", { class: "muted", text: course.periodLabels[course.examPeriod] + " · Her denemede her haftadan bir soru." }));
+      inner.appendChild(C.el("p", { class: "muted", text: course.periodLabels[course.examPeriod] + " · Her denemede 5 soru var. 1. ve 4. deneme en küçük karelerle başlıyor." }));
     } else if (course.hasPeriod && route.tab !== "videos") {
       inner.appendChild(C.renderPeriodFilter(course, function () { App.render(); }));
       activePeriod = App.store.get("period:" + course.code, course.defaultPeriod || "all");

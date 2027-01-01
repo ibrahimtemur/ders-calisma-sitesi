@@ -944,7 +944,7 @@ window.COURSE_DATA.cse317 = {
     {
       "id": "cse317-sum-06",
       "file": "Sunumlar/07_Interpolation_Approximation_2026.pdf",
-      "title": "07 — Polynomial Interpolation & Least-Squares Approximation",
+      "title": "07 — Polynomial Interpolation",
       "isNew": false,
       "topics": [
         {
@@ -971,15 +971,6 @@ window.COURSE_DATA.cse317 = {
           "source": {
             "file": "07_Interpolation_Approximation_2026.pdf",
             "location": "Sayfa 25–54"
-          },
-          "isNew": false
-        },
-        {
-          "text": "Least squares approximation: doğrusal ($y = Ax+B$) ve genel polinom ($P_n(x)$) normal equations",
-          "range": "Sayfa 56–72",
-          "source": {
-            "file": "07_Interpolation_Approximation_2026.pdf",
-            "location": "Sayfa 56–72"
           },
           "isNew": false
         }
@@ -1011,24 +1002,6 @@ window.COURSE_DATA.cse317 = {
             "location": "Sayfa 27–30"
           },
           "isNew": false
-        },
-        {
-          "termEn": "Least Squares Approximation",
-          "textTr": "Veri sayısı büyük olduğunda yüksek dereceli interpolasyon yerine, kareler toplamı hatasını $S = \\sum_{k=1}^N (y_k - P_n(x_k))^2$ minimize eden düşük dereceli yaklaşım polinomu bulma yöntemidir.",
-          "source": {
-            "file": "07_Interpolation_Approximation_2026.pdf",
-            "location": "Sayfa 56, 60, 67"
-          },
-          "isNew": false
-        },
-        {
-          "termEn": "Normal Equations",
-          "textTr": "Kareler toplamı fonksiyonu $S$'nin katsayılara göre kısmi türevlerinin sıfıra eşitlenmesiyle elde edilen lineer denklem sistemidir.",
-          "source": {
-            "file": "07_Interpolation_Approximation_2026.pdf",
-            "location": "Sayfa 62, 68"
-          },
-          "isNew": false
         }
       ],
       "formulas": [
@@ -1058,24 +1031,6 @@ window.COURSE_DATA.cse317 = {
             "location": "Sayfa 31"
           },
           "isNew": false
-        },
-        {
-          "expr": "$$A = \\frac{N S_{xy} - S_x S_y}{N S_{xx} - (S_x)^2}, \\qquad B = \\frac{S_{xx} S_y - S_x S_{xy}}{N S_{xx} - (S_x)^2}$$",
-          "noteTr": "Doğrusal least squares fit ($y = Ax + B$) için normal equations çözümü ($S_x=\\sum x_k$, $S_y=\\sum y_k$, $S_{xx}=\\sum x_k^2$, $S_{xy}=\\sum x_k y_k$).",
-          "source": {
-            "file": "07_Interpolation_Approximation_2026.pdf",
-            "location": "Sayfa 62"
-          },
-          "isNew": false
-        },
-        {
-          "expr": "$$a\\sum x_k^2 + b\\sum x_k + c N = \\sum y_k, \\quad a\\sum x_k^3 + b\\sum x_k^2 + c\\sum x_k = \\sum x_k y_k, \\quad a\\sum x_k^4 + b\\sum x_k^3 + c\\sum x_k^2 = \\sum x_k^2 y_k$$",
-          "noteTr": "İkinci derece (quadratic) least squares fit $P_2(x) = ax^2 + bx + c$ normal equations sistemi.",
-          "source": {
-            "file": "07_Interpolation_Approximation_2026.pdf",
-            "location": "Sayfa 71"
-          },
-          "isNew": false
         }
       ],
       "highlights": [
@@ -1084,14 +1039,6 @@ window.COURSE_DATA.cse317 = {
           "source": {
             "file": "07_Interpolation_Approximation_2026.pdf",
             "location": "Sayfa 5, 41–42"
-          },
-          "isNew": false
-        },
-        {
-          "textTr": "Least squares'te mutlak değer toplamı ($\\sum |y_k - Ax_k - B|$) yerine kareler toplamı ($\\sum (y_k - Ax_k - B)^2$) minimize edilir; çünkü mutlak değer fonksiyonunun türeviyle kritik nokta bulmak zordur.",
-          "source": {
-            "file": "07_Interpolation_Approximation_2026.pdf",
-            "location": "Sayfa 56, 58"
           },
           "isNew": false
         },
@@ -1234,6 +1181,126 @@ window.COURSE_DATA.cse317 = {
         }
       ],
       "period": "midterm"
+    },
+    {
+      "id": "cse317-sum-15",
+      "file": "Sunumlar/07_Interpolation_Approximation_2026.pdf",
+      "title": "9. hafta · Least Squares Approximation",
+      "isNew": true,
+      "topics": [
+        {
+          "text": "Curve fitting için hata ölçüsü ve kareler toplamının en aza indirilmesi",
+          "range": "Sayfa 56–60",
+          "source": {
+            "file": "07_Interpolation_Approximation_2026.pdf",
+            "location": "Sayfa 56–60"
+          },
+          "isNew": true
+        },
+        {
+          "text": "Linear least squares için normal equations ve doğru uydurma örneği",
+          "range": "Sayfa 61–66",
+          "source": {
+            "file": "07_Interpolation_Approximation_2026.pdf",
+            "location": "Sayfa 61–66"
+          },
+          "isNew": true
+        },
+        {
+          "text": "Polynomial least squares ve beş noktaya parabol uydurma",
+          "range": "Sayfa 67–72",
+          "source": {
+            "file": "07_Interpolation_Approximation_2026.pdf",
+            "location": "Sayfa 67–72"
+          },
+          "isNew": true
+        }
+      ],
+      "definitions": [
+        {
+          "termEn": "Least Squares Approximation",
+          "textTr": "Veri sayısı büyük olduğunda yüksek dereceli interpolasyon yerine, kareler toplamı hatasını $S = \\sum_{k=1}^N (y_k - P_n(x_k))^2$ minimize eden düşük dereceli yaklaşım polinomu bulma yöntemidir.",
+          "source": {
+            "file": "07_Interpolation_Approximation_2026.pdf",
+            "location": "Sayfa 56, 60, 67"
+          },
+          "isNew": false
+        },
+        {
+          "termEn": "Normal Equations",
+          "textTr": "Kareler toplamı fonksiyonu $S$'nin katsayılara göre kısmi türevlerinin sıfıra eşitlenmesiyle elde edilen lineer denklem sistemidir.",
+          "source": {
+            "file": "07_Interpolation_Approximation_2026.pdf",
+            "location": "Sayfa 62, 68"
+          },
+          "isNew": false
+        }
+      ],
+      "formulas": [
+        {
+          "expr": "$$A S_{xx}+B S_x=S_{xy},\\qquad A S_x+NB=S_y$$",
+          "noteTr": "Doğru için $S(A,B)$ fonksiyonunun iki kısmi türevini sıfıra eşitle. İlk denklem eğim, ikinci denklem sabit terim için alınan türevden gelir.",
+          "source": {
+            "file": "07_Interpolation_Approximation_2026.pdf",
+            "location": "Sayfa 60–62"
+          },
+          "isNew": true
+        },
+        {
+          "expr": "$$A = \\frac{N S_{xy} - S_x S_y}{N S_{xx} - (S_x)^2}, \\qquad B = \\frac{S_{xx} S_y - S_x S_{xy}}{N S_{xx} - (S_x)^2}$$",
+          "noteTr": "Doğrusal least squares fit ($y = Ax + B$) için normal equations çözümü ($S_x=\\sum x_k$, $S_y=\\sum y_k$, $S_{xx}=\\sum x_k^2$, $S_{xy}=\\sum x_k y_k$).",
+          "source": {
+            "file": "07_Interpolation_Approximation_2026.pdf",
+            "location": "Sayfa 62"
+          },
+          "isNew": false
+        },
+        {
+          "expr": "$$\\sum_{k=1}^N x_k^j\\big(y_k-P_n(x_k)\\big)=0,\\qquad j=0,\\ldots,n$$",
+          "noteTr": "$P_n(x)=a_nx^n+\\cdots+a_1x+a_0$ ve $n<N$ için her katsayıya göre ayrı bir kısmi türev al. Örneğin $j=0,1,2$ parabol için üç normal equation verir.",
+          "source": {
+            "file": "07_Interpolation_Approximation_2026.pdf",
+            "location": "Sayfa 67–71"
+          },
+          "isNew": true
+        },
+        {
+          "expr": "$$a\\sum x_k^2 + b\\sum x_k + c N = \\sum y_k, \\quad a\\sum x_k^3 + b\\sum x_k^2 + c\\sum x_k = \\sum x_k y_k, \\quad a\\sum x_k^4 + b\\sum x_k^3 + c\\sum x_k^2 = \\sum x_k^2 y_k$$",
+          "noteTr": "İkinci derece (quadratic) least squares fit $P_2(x) = ax^2 + bx + c$ normal equations sistemi.",
+          "source": {
+            "file": "07_Interpolation_Approximation_2026.pdf",
+            "location": "Sayfa 71"
+          },
+          "isNew": false
+        }
+      ],
+      "highlights": [
+        {
+          "textTr": "Kareler toplamı $\\sum (y_k-Ax_k-B)^2$ katsayılara göre türevlenebilir. Mutlak değer toplamında kritik noktaları türevle bulmak daha zordur.",
+          "source": {
+            "file": "07_Interpolation_Approximation_2026.pdf",
+            "location": "Sayfa 56, 58, 60"
+          },
+          "isNew": false
+        },
+        {
+          "textTr": "Doğrusal örnekte $N=5$, $S_x=7.50$, $S_y=33.33$, $S_{xx}=11.875$ ve $S_{xy}=52.09$. Bu toplamlarla $y=3.3520x+1.6380$ bulunur.",
+          "source": {
+            "file": "07_Interpolation_Approximation_2026.pdf",
+            "location": "Sayfa 63–65"
+          },
+          "isNew": true
+        },
+        {
+          "textTr": "**Tablo ile çözüm arasındaki fark** — s. 69’daki beş satırla s. 71’deki sistemi ara yuvarlama yapmadan çözünce $P_2(x)\\approx0.8437x^2+0.8642x+1.0051$ çıkar. Slaytta ise $0.8432x^2+0.8647x+1.0051$ yazıyor. Denemede verilen tabloyu kullan.",
+          "source": {
+            "file": "07_Interpolation_Approximation_2026.pdf",
+            "location": "Sayfa 69–71"
+          },
+          "isNew": true
+        }
+      ],
+      "period": "final"
     },
     {
       "id": "cse317-sum-08",
@@ -3003,7 +3070,7 @@ window.COURSE_DATA.cse317 = {
     },
     {
       "id": "cse317-ex-029",
-      "topic": "Interpolation & Least-Squares Approximation",
+      "topic": "Polynomial Interpolation",
       "type": "numeric",
       "question": "For nodes $x_0 = 1, x_1 = 3, x_2 = 4$, evaluate the Lagrange basis polynomial $L_1(x)$ at $x = 2$.",
       "correctAnswer": "1",
@@ -3017,7 +3084,7 @@ window.COURSE_DATA.cse317 = {
     },
     {
       "id": "cse317-ex-030",
-      "topic": "Interpolation & Least-Squares Approximation",
+      "topic": "Polynomial Interpolation",
       "type": "numeric",
       "question": "Given the data points $(0, 1)$, $(1, 3)$, and $(3, 13)$, compute the second-order divided difference $f[x_0, x_1, x_2]$.",
       "correctAnswer": "1",
@@ -3030,22 +3097,8 @@ window.COURSE_DATA.cse317 = {
       "period": "midterm"
     },
     {
-      "id": "cse317-ex-031",
-      "topic": "Interpolation & Least-Squares Approximation",
-      "type": "short",
-      "question": "Find the linear least-squares line $y = Ax + B$ for the data $(1, 2), (2, 3), (3, 5), (4, 4)$.",
-      "correctAnswer": "y = 0.8x + 1.5",
-      "explanationTr": "$N=4$, $S_x=10$, $S_y=14$, $S_{xx}=30$, $S_{xy}=39$. Normal equations formülüyle $A = \\frac{4(39)-10(14)}{4(30)-10^2} = \\frac{16}{20} = 0.8$ ve $B = \\frac{30(14)-10(39)}{20} = \\frac{30}{20} = 1.5$.",
-      "source": {
-        "file": "07_Interpolation_Approximation_2026.pdf",
-        "location": "Sayfa 62"
-      },
-      "isNew": false,
-      "period": "midterm"
-    },
-    {
       "id": "cse317-ex-032",
-      "topic": "Interpolation & Least-Squares Approximation",
+      "topic": "Polynomial Interpolation",
       "type": "mcq",
       "question": "Given $N + 1$ distinct nodes and corresponding values, how do the expanded standard forms of the Lagrange and Newton interpolating polynomials of degree $\\le N$ compare?",
       "options": [
@@ -3071,7 +3124,7 @@ window.COURSE_DATA.cse317 = {
     },
     {
       "id": "cse317-ex-033",
-      "topic": "Interpolation & Least-Squares Approximation",
+      "topic": "9. hafta · Least Squares Approximation",
       "type": "mcq",
       "question": "Why does least-squares approximation minimize the sum of squared errors $\\sum (y_k - P_n(x_k))^2$ instead of $\\sum |y_k - P_n(x_k)|$?",
       "options": [
@@ -3090,10 +3143,50 @@ window.COURSE_DATA.cse317 = {
       ],
       "source": {
         "file": "07_Interpolation_Approximation_2026.pdf",
-        "location": "Sayfa 56, 58"
+        "location": "Sayfa 56, 58, 60"
       },
       "isNew": false,
-      "period": "midterm"
+      "period": "final"
+    },
+    {
+      "id": "cse317-ex-031",
+      "topic": "9. hafta · Least Squares Approximation",
+      "type": "short",
+      "question": "For $N=5$, $S_x=7.50$, $S_y=33.33$, $S_{xx}=11.875$ and $S_{xy}=52.09$, find the least-squares line $y=Ax+B$.",
+      "correctAnswer": "y = 3.352x + 1.638",
+      "explanationTr": "Payda $5(11.875)-7.5^2=3.125$ olur. Eğim $A=(5(52.09)-7.5(33.33))/3.125=3.352$. İkinci normal equation ile $B=(33.33-7.5A)/5=1.638$ bulunur.",
+      "source": {
+        "file": "07_Interpolation_Approximation_2026.pdf",
+        "location": "Sayfa 62–65"
+      },
+      "isNew": false,
+      "period": "final"
+    },
+    {
+      "id": "cse317-ex-072",
+      "topic": "9. hafta · Least Squares Approximation",
+      "type": "mcq",
+      "question": "For $P_2(x)=ax^2+bx+c$, which normal equation follows from differentiating the squared error sum with respect to $b$?",
+      "options": [
+        "$a\\sum x_k^2+b\\sum x_k+cN=\\sum y_k$",
+        "$a\\sum x_k^3+b\\sum x_k^2+c\\sum x_k=\\sum y_k$",
+        "$a\\sum x_k^4+b\\sum x_k^3+c\\sum x_k^2=\\sum x_k^2y_k$",
+        "$a\\sum x_k^3+b\\sum x_k^2+c\\sum x_k=\\sum x_ky_k$"
+      ],
+      "correctAnswer": 3,
+      "explanationTr": "$b$ katsayısına göre türev alınca her hata terimi $-2x_k$ ile çarpılır. Sıfıra eşitleyip düzenlediğinde sağ taraf $\\sum x_ky_k$ olur.",
+      "optionExplanationsTr": [
+        "Bu denklem $c$ için alınan türevden gelir.",
+        "Sağ tarafta $y_k$ terimi de $x_k$ ile çarpılmalıdır.",
+        "Bu denklem $a$ için alınan türevden gelir.",
+        null
+      ],
+      "source": {
+        "file": "07_Interpolation_Approximation_2026.pdf",
+        "location": "Sayfa 69–71"
+      },
+      "period": "final",
+      "isNew": true
     },
     {
       "id": "cse317-ex-055",
@@ -3716,9 +3809,60 @@ window.COURSE_DATA.cse317 = {
     {
       "id": "cse317-e1",
       "number": 1,
-      "title": "Final Practice Exam 1 · Weeks 10–14",
+      "title": "Final Practice Exam 1 · Least Squares & Selected Topics",
       "totalPoints": 100,
       "questions": [
+        {
+          "id": "cse317-e1-w09",
+          "type": "multipart",
+          "topic": "Linear Least Squares",
+          "points": 20,
+          "stem": "Fit $y=Ax+B$ to $(1,5.10),(1.25,5.79),(1.50,6.53),(1.75,7.45),(2,8.46)$. Report the coefficients to four decimal places.",
+          "parts": [
+            {
+              "label": "a",
+              "question": "Write the objective function and compute $S_x$ and $S_y$.",
+              "answer": "$S=\\sum_{k=1}^{5}(y_k-Ax_k-B)^2$, $S_x=7.50$, $S_y=33.33$.",
+              "solutionTr": "Her gözlem ile doğru üzerindeki değerin farkını alıp karesini topla. İki veri sütununun toplamı sırasıyla $7.50$ ve $33.33$ olur.",
+              "points": 6,
+              "source": {
+                "file": "07_Interpolation_Approximation_2026.pdf",
+                "location": "Sayfa 60, 63–64"
+              },
+              "id": "cse317-e1-w09-a"
+            },
+            {
+              "label": "b",
+              "question": "Compute $S_{xx}$ and $S_{xy}$ and write the two numerical normal equations.",
+              "answer": "$S_{xx}=11.875$, $S_{xy}=52.09$. $11.875A+7.5B=52.09$, $7.5A+5B=33.33$.",
+              "solutionTr": "Her satırda $x_k^2$ ve $x_ky_k$ değerlerini topla. $A$ ve $B$ için kısmi türevleri sıfıra eşitleyip bu toplamları yerine koy.",
+              "points": 8,
+              "source": {
+                "file": "07_Interpolation_Approximation_2026.pdf",
+                "location": "Sayfa 62–64"
+              },
+              "id": "cse317-e1-w09-b"
+            },
+            {
+              "label": "c",
+              "question": "Solve for $A$ and $B$ and state the fitted line.",
+              "answer": "$y=3.3520x+1.6380$.",
+              "solutionTr": "İlk denklemi $5$, ikinciyi $7.5$ ile çarpıp çıkar. $3.125A=10.475$ bulunur. $A=3.3520$ değerini ikinci denklemde kullanınca $B=1.6380$ olur.",
+              "points": 6,
+              "source": {
+                "file": "07_Interpolation_Approximation_2026.pdf",
+                "location": "Sayfa 62, 65"
+              },
+              "id": "cse317-e1-w09-c"
+            }
+          ],
+          "source": {
+            "file": "07_Interpolation_Approximation_2026.pdf",
+            "location": "Sayfa 60–65"
+          },
+          "isNew": true,
+          "period": "final"
+        },
         {
           "id": "cse317-e1-q04",
           "type": "multipart",
@@ -3768,57 +3912,6 @@ window.COURSE_DATA.cse317 = {
             "location": "Sayfa 8, 31–41"
           },
           "isNew": false,
-          "period": "final"
-        },
-        {
-          "id": "cse317-e1-w11",
-          "type": "multipart",
-          "topic": "Finite Differences from a Table",
-          "points": 20,
-          "stem": "At $x=1.8,1.9,2.0,2.1,2.2$ the tabulated values of $f(x)=xe^x$ are $10.889365,12.703199,14.778112,17.148957,19.855030$, respectively. Use the given values as printed.",
-          "parts": [
-            {
-              "label": "a",
-              "question": "Estimate $f'(1.8)$ and $f'(2.2)$ using one-sided first differences.",
-              "answer": "$18.13834,\\ 27.06073$",
-              "solutionTr": "Sol uçta ileri fark $(12.703199-10.889365)/0.1=18.13834$, sağ uçta geri fark $(19.855030-17.148957)/0.1=27.06073$ verir.",
-              "points": 6,
-              "source": {
-                "file": "11_Numerical_Differentiation_2025.pdf",
-                "location": "Sayfa 11–12"
-              },
-              "id": "cse317-e1-w11-a"
-            },
-            {
-              "label": "b",
-              "question": "Estimate $f'(2)$ and $f''(2)$ using second-order central differences.",
-              "answer": "$22.22879,\\ 29.5932$",
-              "solutionTr": "Simetrik düğümlerle $(17.148957-12.703199)/0.2=22.22879$. İkinci türev için $(17.148957-2(14.778112)+12.703199)/0.01=29.5932$.",
-              "points": 8,
-              "source": {
-                "file": "11_Numerical_Differentiation_2025.pdf",
-                "location": "Sayfa 11–12, 19–21"
-              },
-              "id": "cse317-e1-w11-b"
-            },
-            {
-              "label": "c",
-              "question": "Use $f'(x)=(1+x)e^x$ to find the absolute error of the first derivative at $2$ to six decimal places.",
-              "answer": "$0.061622$",
-              "solutionTr": "Tam türev $3e^2$ olduğundan mutlak hata $|22.22879-3e^2|\\approx0.061622$ olur.",
-              "points": 6,
-              "source": {
-                "file": "11_Numerical_Differentiation_2025.pdf",
-                "location": "Sayfa 13"
-              },
-              "id": "cse317-e1-w11-c"
-            }
-          ],
-          "source": {
-            "file": "11_Numerical_Differentiation_2025.pdf",
-            "location": "Sayfa 11–13, 19–21"
-          },
-          "isNew": true,
           "period": "final"
         },
         {
@@ -4508,9 +4601,60 @@ window.COURSE_DATA.cse317 = {
     {
       "id": "cse317-e4",
       "number": 4,
-      "title": "Final Practice Exam 4 · Weeks 10–14",
+      "title": "Final Practice Exam 4 · Least Squares & Selected Topics",
       "totalPoints": 100,
       "questions": [
+        {
+          "id": "cse317-e4-w09",
+          "type": "multipart",
+          "topic": "Quadratic Least Squares",
+          "points": 20,
+          "stem": "Fit $P_2(x)=ax^2+bx+c$ to $(0,1.0000),(0.25,1.2840),(0.50,1.6487),(0.75,2.1170),(1,2.7183)$. Treat these tabulated values as exact and round only the final coefficients.",
+          "parts": [
+            {
+              "label": "a",
+              "question": "Write the objective and the stationarity condition for $c$.",
+              "answer": "$S=\\sum_{k=1}^{5}(y_k-ax_k^2-bx_k-c)^2$, $\\sum_{k=1}^{5}(y_k-ax_k^2-bx_k-c)=0$.",
+              "solutionTr": "$c$ için türevde her hata teriminin çarpanı $-2$ olur. Türevi sıfıra eşitleyip $-2$ ile sadeleştir.",
+              "points": 6,
+              "source": {
+                "file": "07_Interpolation_Approximation_2026.pdf",
+                "location": "Sayfa 69–70"
+              },
+              "id": "cse317-e4-w09-a"
+            },
+            {
+              "label": "b",
+              "question": "Write the numerical normal equations in the order of differentiation $c,b,a$.",
+              "answer": "$$\\begin{aligned}1.875a+2.5b+5c&=8.768\\\\1.5625a+1.875b+2.5c&=5.4514\\\\1.3828125a+1.5625b+1.875c&=4.4015375\\end{aligned}$$",
+              "solutionTr": "İlk satırda hataları, diğer iki satırda $x_k$ ve $x_k^2$ ile çarpılan hataları topla. Sağ taraflar sırasıyla $\\sum y_k$, $\\sum x_ky_k$ ve $\\sum x_k^2y_k$ olur.",
+              "points": 8,
+              "source": {
+                "file": "07_Interpolation_Approximation_2026.pdf",
+                "location": "Sayfa 69–71"
+              },
+              "id": "cse317-e4-w09-b"
+            },
+            {
+              "label": "c",
+              "question": "Solve the system and report $P_2$ to four decimal places.",
+              "answer": "$P_2(x)\\approx0.8437x^2+0.8642x+1.0051$.",
+              "solutionTr": "İkinci satırdan ilk satırın $0.5$ katını, üçüncüden $0.375$ katını çıkar. $0.625(a+b)=1.0674$ ve $0.6796875a+0.625b=1.1135375$ kalır. Farktan $a=0.0461375/0.0546875$ bulunur. Geriye yerine koy. S. 71’deki $0.8432$ ve $0.8647$ katsayıları s. 69 tablosuyla yeniden hesaplanan değerlerden farklıdır.",
+              "points": 6,
+              "source": {
+                "file": "07_Interpolation_Approximation_2026.pdf",
+                "location": "Sayfa 69–71"
+              },
+              "id": "cse317-e4-w09-c"
+            }
+          ],
+          "source": {
+            "file": "07_Interpolation_Approximation_2026.pdf",
+            "location": "Sayfa 67–71"
+          },
+          "isNew": true,
+          "period": "final"
+        },
         {
           "id": "cse317-e4-q03",
           "type": "multipart",
@@ -4713,57 +4857,6 @@ window.COURSE_DATA.cse317 = {
             "location": "Sayfa 22–25, 28, 30, 42–47"
           },
           "isNew": false,
-          "period": "final"
-        },
-        {
-          "id": "cse317-e4-w14",
-          "type": "multipart",
-          "topic": "Orthogonal Eigenbasis",
-          "points": 20,
-          "stem": "Let $A=\\begin{bmatrix}2&0&-3\\\\0&3&0\\\\-3&0&2\\end{bmatrix}$. Consider $u=(1,0,-1)^T$, $v=(0,1,0)^T$ and $w=(1,0,1)^T$.",
-          "parts": [
-            {
-              "label": "a",
-              "question": "Compute $Au,Av,Aw$ and identify the sign of the eigenvalue associated with $w$.",
-              "answer": "$5u,3v,-w$. The last eigenvalue is negative.",
-              "solutionTr": "İlk ve son satırların çarpımı $u$ için 5 ve $-5$, $w$ için $-1$ ve $-1$ verir. Orta sütun $3v$ olduğundan özdeğerler $5,3,-1$ olur.",
-              "points": 6,
-              "source": {
-                "file": "14_Symmetric_Eigenvalue_Problem_2025.pdf",
-                "location": "Sayfa 25–30"
-              },
-              "id": "cse317-e4-w14-a"
-            },
-            {
-              "label": "b",
-              "question": "Show pairwise orthogonality and build the orthogonal matrix $Q$ in the given order.",
-              "answer": "$Q=[u/\\sqrt2,\\ v,\\ w/\\sqrt2]$",
-              "solutionTr": "$u^Tw=1-1=0$. Diğer iki iç çarpımda ortak sıfırdan farklı bileşen yoktur. Normlar $\\sqrt2,1,\\sqrt2$ olduğundan sütunlar bu değerlere bölünür.",
-              "points": 8,
-              "source": {
-                "file": "14_Symmetric_Eigenvalue_Problem_2025.pdf",
-                "location": "Sayfa 21–22, 30–31"
-              },
-              "id": "cse317-e4-w14-b"
-            },
-            {
-              "label": "c",
-              "question": "Give $Q^{-1}$ and compute $Q^TAQ$ without multiplying all entries.",
-              "answer": "$Q^{-1}=Q^T,\\ Q^TAQ=\\operatorname{diag}(5,3,-1)$",
-              "solutionTr": "Birim ve dik sütunlardan $Q^TQ=I$. Özvektör bağıntıları $AQ=QD$ verir. Soldan $Q^T$ ile çarpınca $D$ kalır.",
-              "points": 6,
-              "source": {
-                "file": "14_Symmetric_Eigenvalue_Problem_2025.pdf",
-                "location": "Sayfa 22, 31"
-              },
-              "id": "cse317-e4-w14-c"
-            }
-          ],
-          "source": {
-            "file": "14_Symmetric_Eigenvalue_Problem_2025.pdf",
-            "location": "Sayfa 21–31"
-          },
-          "isNew": true,
           "period": "final"
         }
       ],

@@ -4,7 +4,7 @@ Bu klasör, `AGENTS.md` Kural 11 uyarınca tekrar kullanılacak kalıcı gelişt
 
 ## Script Listesi
 
-- **`validate_data.js`**: `site/data/*.js` ders verilerinin şema uyumluluğunu, `id` tekilliğini, zorunlu `source` alanlarını, rubrik/sınav puan toplamlarını ve `CSE309` `period`/`side` kurallarını doğrular. CSE317 finalinde özetlerin, alıştırmaların, denemelerin ve videoların 10–14. hafta sırasını ve video sayfa aralıklarını da denetler.
+- **`validate_data.js`**: `site/data/*.js` ders verilerinin şema uyumluluğunu, `id` tekilliğini, zorunlu `source` alanlarını, rubrik/sınav puan toplamlarını ve `CSE309` `period`/`side` kurallarını doğrular. CSE317 finalinde özetlerin, alıştırmaların, denemelerin ve videoların 07 numaralı sunumun 56. sayfasından itibaren 9–14. hafta sırasını ve video sayfa aralıklarını da denetler.
   - Ders verileri: `node scripts/validate_data.js`
   - Örnek yer tutucu veri: `node scripts/validate_data.js --fixture`
 - **`extract_course_sources.py`**: Salt okunur ders klasörünü tarayarak SHA-256 hash manifesti (`site/kaynaklar/<ders>.json`) üretir ve PDF sayfalarını (gerekirse 200 DPI `rapidocr-onnxruntime` ile) `.tmp/` altına sayfa etiketli metin olarak çıkarır.

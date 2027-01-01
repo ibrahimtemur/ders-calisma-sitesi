@@ -887,6 +887,7 @@ kbd {
 .video-row { display: flex; align-items: center; border-top: 1px solid var(--border-subtle); }
 .video-row input { margin: 0 15px; width: 19px; height: 19px; accent-color: var(--accent); cursor: pointer; flex-shrink: 0; }
 .video-row button { border: 0; flex: 1; text-align: left; padding: 12px 12px 12px 0; }
+.video-cue, .video-row small { overflow-wrap: anywhere; }
 .video-row small { display: block; margin-top: 3px; }
 .video-row[aria-current] { background: var(--accent-soft); }
 .video-row button:hover, .video-row[aria-current] button { color: var(--accent); }

@@ -29,7 +29,7 @@
 - **Alıştırmalar ve denemeler** İngilizce sorularla çalışmanızı sağlar. Çoktan seçmeli sorularda yanlış yanıtın nedenini Türkçe görebilir, açık uçlu soruları örnek cevap ve puanlama ölçütleriyle değerlendirebilirsiniz.
 - **Sınav gezgininde** önceki ve sonraki soru için yön tuşlarını, işaretlemek için `F` tuşunu kullanabilirsiniz. Telefonda gezgin alt çubuktan açılır.
 - **CSE309** için vize öncesi ve sonrası filtreleri vardır. Her denemede en az üç soru ödevlerden türetilir. A4 notlarının ön yüzünde 23 kritik madde, arka yüzünde 16 ek madde bulunur.
-- **CSE317** finali 10. haftada Root Finding ile başlar. Final filtresinde 5 özet, 38 alıştırma ve 83 video bulunur. Beş denemenin her birinde 10–14. haftalardan birer soru vardır. Önceki konulara Vize ve tekrar bölümünden ulaşabilirsiniz. Plan ve izleme işaretleri çevrimdışı kullanılabilir. Oynatma internet gerektirir. `file://` üzerinden açıldığında bağlantılar YouTube'a yönlendirir. Yayındaki sitede gömülü oynatıcı yalnızca oynatma başlatıldığında yüklenir.
+- **CSE317** finali 9. haftada Least Squares ile başlar (07 numaralı sunum, s. 56–72). Final filtresinde 6 özet, 41 alıştırma ve 82 video bulunur. 1. ve 4. denemelerde en küçük kareler sorusu vardır. [24 videonun zaman damgalı içerik kontrolü](site/cse317-video-kontrol.md) hangi bölümlerin sunumla eşleştiğini gösterir. Önceki konulara Vize ve tekrar bölümünden ulaşabilirsiniz. Plan ve izleme işaretleri çevrimdışı kullanılabilir. Oynatma internet gerektirir. `file://` üzerinden açıldığında bağlantılar YouTube'a yönlendirir. Yayındaki sitede gömülü oynatıcı yalnızca oynatma başlatıldığında yüklenir.
 
 Tema, tarih değişiklikleri, cevaplar ve izleme ilerlemesi tarayıcının `localStorage` alanına kaydedilir. Yerel dosya ile yayındaki site bu kayıtları paylaşmaz.
 
@@ -37,12 +37,12 @@ Tema, tarih değişiklikleri, cevaplar ve izleme ilerlemesi tarayıcının `loca
 
 | Ders | Türkçe adı | Final tarihi | Her denemenin içeriği | Özet | Alıştırma | Deneme |
 | :--- | :--- | :--- | :--- | ---: | ---: | ---: |
-| **CSE317** | Nümerik Analiz | 11 Oca 2027 · 16:00–17:30 | 5 sayısal soru, her biri a/b/c | 14 | 71 | 5 |
+| **CSE317** | Nümerik Analiz | 11 Oca 2027 · 16:00–17:30 | 5 sayısal soru, her biri a/b/c | 15 | 72 | 5 |
 | **CSE305** | Yazılım Mühendisliği | 15 Oca 2027 · 08:30–10:00 | 5 senaryo, puanlama ölçütleriyle | 13 | 50 | 5 |
 | **CSE414** | Sistem Analizi ve Tasarım | 18 Oca 2027 · 15:30–17:00 | 25 çoktan seçmeli soru | 7 | 52 | 5 |
 | **CSE309** | Bilgisayar Mimarisi | 21 Oca 2027 · 15:45–17:15 | 8 test, 4 klasik, 3 problem | 9 | 54 | 5 |
 | **CSE321** | Proje Yönetimi ve Mühendislik Ekonomisi | 22 Oca 2027 · 14:30–16:00 | 25 çoktan seçmeli soru | 21 | 48 | 5 |
-| **Toplam** | | | **375 ana soru** | **64** | **275** | **25** |
+| **Toplam** | | | **375 ana soru** | **65** | **276** | **25** |
 
 Tarihler ve içerik sayıları [ders kataloğundan](site/data/courses.js) alınır. CSE317'nin 75 alt sorusu ana soru toplamına ayrıca eklenmez.
 

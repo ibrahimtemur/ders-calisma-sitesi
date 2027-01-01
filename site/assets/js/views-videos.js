@@ -185,8 +185,8 @@
           el("p", { text: "Her konuyu kendi başlığından da topluca işaretleyebilirsin." })
         ]),
         el("p", { text: period === "extra"
-          ? "BUders listesindeki ek çözümler ve ilgili konu anlatımları. Bu bölüm sınav ilerlemeni etkilemez."
-          : "Final 10. haftada Kök Bulma ile başlar. İnterpolasyon ve en küçük kareler için Vize ve tekrar bölümünü aç." }),
+          ? "Ek uygulamalar ve sunumdan farklı çözüm yolları. Bu bölüm sınav ilerlemeni etkilemez."
+          : "Vize bölünmüş farklarla biter. Final 9. haftada en küçük karelerle başlar. Ardından 10. haftada kök bulmaya geçilir." }),
         stage,
         el("p", { text: "İzlediklerini kutucuklarla işaretle. İlerlemen bu tarayıcıda saklanır. Videolar internet gerektirir." })
       );
@@ -218,7 +218,7 @@
       }
 
       function refreshLinks() {
-        stage.querySelectorAll("a").forEach((link, i) => {
+        stage.querySelectorAll(".video-line a").forEach((link, i) => {
           const { videos, ids } = lists[i];
           const position = videos.indexOf(current);
           const offset = position >= 0 ? position : Math.max(0, videos.findIndex(item => !done.has(item.id)));
@@ -256,15 +256,27 @@
           } })
         ]);
         const info = (index + 1) + " / " + queue.length + " · " + v.channel + " · " + duration(v.seconds);
+        const cue = el("p", { class: "video-cue", text: v.cue || "" });
+        cue.hidden = !v.cue;
+        const time = v.cue?.match(/(\d+):(\d{2})/);
+        if (time) {
+          const seconds = Number(time[1]) * 60 + Number(time[2]);
+          cue.append(" ", el("a", {
+            href: "https://www.youtube.com/watch?v=" + v.id + "&t=" + seconds + "s",
+            target: "_blank", rel: "noopener noreferrer",
+            text: "YouTube’da " + time[0] + " itibarıyla aç ↗"
+          }));
+        }
         if (activeFrame) {
           // Oynatıcı sıradaki videoya geçtiğinde iframe'i yeniden yükleme.
           stage.querySelector("small").textContent = info;
           stage.querySelector("h2").textContent = activeFrame.title = v.title;
+          stage.querySelector(".video-cue").replaceWith(cue);
           stage.querySelector(".video-line").replaceWith(controls);
           refreshLinks();
           return;
         }
-        stage.replaceChildren(el("small", { text: info }), el("h2", { text: v.title }), controls);
+        stage.replaceChildren(el("small", { text: info }), el("h2", { text: v.title }), cue, controls);
         refreshLinks();
         if (play && !local) {
           const origin = location.origin && location.origin !== "null" ? "&origin=" + encodeURIComponent(location.origin) : "";
@@ -300,15 +312,16 @@
             select(v, !local);
             stage.scrollIntoView({ block: "center" });
           } }, [v.title, el("small", { text: v.channel + " · " + duration(v.seconds) +
-            (v.pages ? " · PDF s. " + v.pages : "") })]);
+            (v.pages ? " · PDF s. " + v.pages : "") }),
+            v.cue && el("small", { text: v.cue })]);
           const row = el("div", { class: "video-row" }, [check, button]);
           rows.set(v, row);
           group.append(row);
         }
         area.append(group);
       }
-      if (period === "final" || period === "all") {
-        area.append(el("p", { text: "Konu sırası 10–14 numaralı sunumları izler. EN İngilizce, ES İspanyolca, HI Hintçe anlatımı gösterir." }));
+      if (period !== "midterm") {
+        area.append(el("p", { text: "Video dilleri · EN İngilizce · ES İspanyolca · HI Hintçe · AR Arapça · UR Urduca" }));
       }
       update();
       const saved = App.store.get(key + ":current:" + period);

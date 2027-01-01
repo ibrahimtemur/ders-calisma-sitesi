@@ -143,26 +143,49 @@ function validateCourseDataset(code, data, errors, warnings, isFixtureMode) {
 }
 
 function validateCse317Final(data, groups, errors) {
-  const weeks = [10, 11, 12, 13, 14];
+  const weeks = [9, 10, 11, 12, 13, 14];
+  const splitFile = "07_Interpolation_Approximation_2026.pdf";
   const final = items => items.filter(item => item.period === "final");
   const checkOrder = (values, label) => {
-    if (values.join() !== weeks.join()) errors.push("cse317 " + label + ": 10–14. haftalar sırasıyla yer almalı");
+    if (values.join() !== weeks.join()) errors.push("cse317 " + label + ": 9–14. haftalar sırasıyla yer almalı");
   };
   const summaries = final(data.summaries);
   const files = summaries.map(s => path.basename(s.file));
   const weekOf = item => weeks[files.indexOf(item.source?.file)];
-  checkOrder(files.map(name => Number(name.split("_")[0])), "özetler");
+  checkOrder(files.map(name => name === splitFile ? 9 : Number(name.split("_")[0])), "özetler");
+  // Aynı sunumun ilk bölümü vizede, en küçük kareler bölümü finalde.
+  function checkSplit(item, period) {
+    if (item.source?.file !== splitFile) return;
+    const pages = (item.source.location?.match(/\d+/g) || []).map(Number);
+    if (!pages.length || pages.some(p => period === "final" ? p < 56 || p > 72 : p >= 56)) {
+      errors.push("cse317: yanlış dönemde 07 sunumu, " + item.source.location);
+    }
+  }
+  for (const s of data.summaries) {
+    for (const key of ["topics", "definitions", "formulas", "highlights"]) {
+      for (const item of s[key] || []) checkSplit(item, s.period);
+    }
+  }
+  for (const q of data.exercises) checkSplit(q, q.period);
   for (const s of summaries) {
     if (!s.highlights?.length) errors.push(s.id + ": sınav notları görünmüyor");
   }
   const exercises = final(data.exercises).map(weekOf);
   checkOrder(exercises.filter((w, i) => !w || w !== exercises[i - 1]), "alıştırmalar");
+  const covered = new Set();
   for (const exam of data.exams) {
-    checkOrder(exam.questions.map(weekOf), exam.id);
+    const selected = exam.questions.map(weekOf);
+    if (selected.length !== 5 || selected.some((w, i) => !w || (i && w <= selected[i - 1]))) {
+      errors.push(exam.id + ": finalden beş farklı hafta sırayla yer almalı");
+    }
     for (const q of exam.questions) {
+      covered.add(weekOf(q));
+      checkSplit(q, "final");
+      for (const part of q.parts || []) checkSplit(part, "final");
       if (q.parts?.some(p => weekOf(p) !== weekOf(q))) errors.push(q.id + ": alt soru farklı haftadan");
     }
   }
+  checkOrder([...covered].sort((a, b) => a - b), "deneme kapsamı");
   checkOrder(final(groups).map(g => g.week), "videolar");
   const ids = new Set();
   for (const group of final(groups)) {
@@ -172,7 +195,7 @@ function validateCse317Final(data, groups, errors) {
       errors.push("cse317: eksik video veya hatalı sunum, hafta " + group.week);
     }
     const lastPage = Number(summary?.topics.at(-1)?.range.match(/\d+$/)?.[0]);
-    let previous = 1;
+    let previous = group.week === 9 ? 56 : 1;
     for (const v of group.videos) {
       const [first, last = first] = (v.pages || "").split("–").map(Number);
       if (!(first >= previous && last >= first && last <= lastPage)) errors.push(v.id + ": PDF sayfa sırası veya aralığı hatalı");

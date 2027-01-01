@@ -227,7 +227,8 @@
 
   // Değişen denemelerin eski puanları yeni soru setine taşınmasın.
   App.examKey = function (course, id) {
-    return "exam:" + id + (course.examRevision ? ":" + course.examRevision : "");
+    const revision = course.examRevisions?.[id] || course.examRevision;
+    return "exam:" + id + (revision ? ":" + revision : "");
   };
 
   /* 6. Kaynak normalizasyonu ve dönem filtresi */

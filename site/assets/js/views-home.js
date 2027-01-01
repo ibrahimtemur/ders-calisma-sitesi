@@ -17,14 +17,14 @@
     var best = null;
     if (exams) {
       exams.forEach(function (ex) {
-        var saved = App.store.get("exam:" + ex.id, null);
+        var saved = App.store.get(App.examKey(course, ex.id), null);
         if (saved && typeof saved.lastScore === "number") {
           if (best === null || saved.lastScore > best) best = saved.lastScore;
         }
       });
     } else {
       for (var i = 1; i <= examCount; i++) {
-        var saved = App.store.get("exam:" + code + "-e" + i, null);
+        var saved = App.store.get(App.examKey(course, code + "-e" + i), null);
         if (saved && typeof saved.lastScore === "number") {
           if (best === null || saved.lastScore > best) best = saved.lastScore;
         }

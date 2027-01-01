@@ -176,11 +176,12 @@
 
   C.renderPeriodFilter = function (course, onChange) {
     if (!course.hasPeriod) return null;
-    var active = App.store.get("period:" + course.code, "all");
+    var active = App.store.get("period:" + course.code, course.defaultPeriod || "all");
+    var labels = course.periodLabels || {};
     var opts = [
       { id: "all", label: "Tümü" },
-      { id: "midterm", label: "Vize Öncesi" },
-      { id: "final", label: "Vize Sonrası" }
+      { id: "midterm", label: labels.midterm || "Vize Öncesi" },
+      { id: "final", label: labels.final || "Vize Sonrası" }
     ];
     return C.el("div", { class: "period-bar" }, [
       C.el("span", { class: "mono muted", style: "font-size:12px;", text: "Dönem:" }),

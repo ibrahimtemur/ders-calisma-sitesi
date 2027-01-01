@@ -225,7 +225,12 @@
     }
   }
 
-  /* 6. Kaynak normalizasyonu ve CSE309 period filtresi */
+  // Değişen denemelerin eski puanları yeni soru setine taşınmasın.
+  App.examKey = function (course, id) {
+    return "exam:" + id + (course.examRevision ? ":" + course.examRevision : "");
+  };
+
+  /* 6. Kaynak normalizasyonu ve dönem filtresi */
   App.normalizeSources = function (src) {
     if (!src) return [];
     return Array.isArray(src) ? src : [src];

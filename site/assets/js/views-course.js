@@ -37,12 +37,13 @@
       ])
     );
 
-    var periodBar = C.renderPeriodFilter(course, function () {
-      App.render();
-    });
-    if (periodBar) inner.appendChild(periodBar);
-
-    var activePeriod = course.hasPeriod ? App.store.get("period:" + course.code, "all") : "all";
+    var activePeriod = "all";
+    if (route.tab === "exams" && course.examPeriod) {
+      inner.appendChild(C.el("p", { class: "muted", text: course.periodLabels[course.examPeriod] + " · Her denemede her haftadan bir soru." }));
+    } else if (course.hasPeriod && route.tab !== "videos") {
+      inner.appendChild(C.renderPeriodFilter(course, function () { App.render(); }));
+      activePeriod = App.store.get("period:" + course.code, course.defaultPeriod || "all");
+    }
 
     if (route.tab === "videos") {
       App.renderVideos(inner, course);

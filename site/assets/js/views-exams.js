@@ -90,7 +90,7 @@
   function renderExamPicker(container, course, exams) {
     var grid = C.el("div", { class: "exam-picker" });
     exams.forEach(function (ex) {
-      var st = App.store.get("exam:" + ex.id, defaultExamState());
+      var st = App.store.get(App.examKey(course, ex.id), defaultExamState());
       var answered = Object.keys(st.answers || {}).length + Object.keys(st.revealed || {}).length;
       var totalQ = (ex.questions || []).length;
       grid.appendChild(
@@ -110,7 +110,7 @@
   }
 
   function renderExamPlayer(container, course, route, exam, activePeriod) {
-    var stateKey = "exam:" + exam.id;
+    var stateKey = App.examKey(course, exam.id);
     var state = App.store.get(stateKey, defaultExamState());
     var questions = exam.questions || [];
     var activeIdx = Math.max(0, Math.min(questions.length - 1, (route.qIndex || 1) - 1));

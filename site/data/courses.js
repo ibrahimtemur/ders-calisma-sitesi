@@ -11,8 +11,12 @@ window.COURSES = [
     examTime: "16:00–17:30",
     examFormat: "multipart",
     hasCheatSheet: false,
-    hasPeriod: false,
-    counts: { summaries: 14, exercises: 54, exams: 5 }
+    hasPeriod: true,
+    defaultPeriod: "final",
+    examPeriod: "final",
+    examRevision: "final-10-14",
+    periodLabels: { midterm: "Vize ve tekrar", final: "Final · 10–14. hafta" },
+    counts: { summaries: 14, exercises: 71, exams: 5 }
   },
   {
     code: "cse305",

@@ -142,6 +142,47 @@ function validateCourseDataset(code, data, errors, warnings, isFixtureMode) {
   }
 }
 
+function validateCse317Final(data, groups, errors) {
+  const weeks = [10, 11, 12, 13, 14];
+  const final = items => items.filter(item => item.period === "final");
+  const checkOrder = (values, label) => {
+    if (values.join() !== weeks.join()) errors.push("cse317 " + label + ": 10–14. haftalar sırasıyla yer almalı");
+  };
+  const summaries = final(data.summaries);
+  const files = summaries.map(s => path.basename(s.file));
+  const weekOf = item => weeks[files.indexOf(item.source?.file)];
+  checkOrder(files.map(name => Number(name.split("_")[0])), "özetler");
+  for (const s of summaries) {
+    if (!s.highlights?.length) errors.push(s.id + ": sınav notları görünmüyor");
+  }
+  const exercises = final(data.exercises).map(weekOf);
+  checkOrder(exercises.filter((w, i) => !w || w !== exercises[i - 1]), "alıştırmalar");
+  for (const exam of data.exams) {
+    checkOrder(exam.questions.map(weekOf), exam.id);
+    for (const q of exam.questions) {
+      if (q.parts?.some(p => weekOf(p) !== weekOf(q))) errors.push(q.id + ": alt soru farklı haftadan");
+    }
+  }
+  checkOrder(final(groups).map(g => g.week), "videolar");
+  const ids = new Set();
+  for (const group of final(groups)) {
+    const index = weeks.indexOf(group.week);
+    const summary = summaries[index];
+    if (!group.sources?.[0]?.startsWith(files[index] + ",") || !group.videos.length) {
+      errors.push("cse317: eksik video veya hatalı sunum, hafta " + group.week);
+    }
+    const lastPage = Number(summary?.topics.at(-1)?.range.match(/\d+$/)?.[0]);
+    let previous = 1;
+    for (const v of group.videos) {
+      const [first, last = first] = (v.pages || "").split("–").map(Number);
+      if (!(first >= previous && last >= first && last <= lastPage)) errors.push(v.id + ": PDF sayfa sırası veya aralığı hatalı");
+      if (!/^[\w-]{11}$/.test(v.id) || ids.has(v.id) || !(v.seconds > 0)) errors.push(v.id + ": geçersiz veya tekrarlı video");
+      previous = first;
+      ids.add(v.id);
+    }
+  }
+}
+
 function main() {
   const sandbox = { window: {} };
   loadScriptInSandbox(path.join(SITE, "data", "courses.js"), sandbox);
@@ -158,11 +199,14 @@ function main() {
       validateCourseDataset(code, data, errors, warnings, true);
     }
   } else {
+    sandbox.window.App = {};
+    loadScriptInSandbox(path.join(SITE, "data", "videos.js"), sandbox);
     for (const c of courses) {
       loadScriptInSandbox(path.join(SITE, c.dataFile), sandbox);
       const data = (sandbox.window.COURSE_DATA || {})[c.code];
       validateCourseDataset(c.code, data, errors, warnings, false);
       if (data) {
+        if (c.code === "cse317") validateCse317Final(data, sandbox.window.App.videoWeeks.cse317, errors);
         const expected = {
           summaries: (data.summaries || []).length,
           exercises: (data.exercises || []).length,

@@ -2,10 +2,10 @@
   "use strict";
   const App = window.App;
   const el = App.components.el;
-  const periods = { all: "Vize + Final", midterm: "Vize", final: "Final", extra: "Ek örnekler" };
+  const periods = { all: "Tümü", midterm: "Vize ve tekrar", final: "Final", extra: "Ek örnekler" };
   function includesGroup(w, period) {
     if (period === "all") return w.period !== "extra";
-    return w.period === period || (w.shared && period === "midterm");
+    return w.period === period;
   }
 
   // YouTube bağlantılarını mümkün olduğunca konu sınırlarından böl.
@@ -182,11 +182,11 @@
           el("summary", { text: "Toplu işaretleme" }),
           scope,
           bulkControls(() => scopes[scope.selectedIndex].videos(), "Seçilen videolar"),
-          el("p", { text: "Her konuyu kendi başlığından da topluca işaretleyebilirsin. Ortak videoların durumu iki listede de değişir." })
+          el("p", { text: "Her konuyu kendi başlığından da topluca işaretleyebilirsin." })
         ]),
         el("p", { text: period === "extra"
           ? "BUders listesindeki ek çözümler ve ilgili konu anlatımları. Bu bölüm sınav ilerlemeni etkilemez."
-          : "YouTube listelerini numara sırasıyla izle. İnterpolasyon iki dönemde de var. Site içinde ortak videolar bir kez sayılır." }),
+          : "Final 10. haftada Kök Bulma ile başlar. İnterpolasyon ve en küçük kareler için Vize ve tekrar bölümünü aç." }),
         stage,
         el("p", { text: "İzlediklerini kutucuklarla işaretle. İlerlemen bu tarayıcıda saklanır. Videolar internet gerektirir." })
       );
@@ -286,8 +286,7 @@
       for (const w of weeks) {
         const count = el("span", { class: "mono" });
         counts.set(w, count);
-        const label = w.shared ? "Vize tekrarı + Final · 9. hafta" :
-          w.week ? periods[w.period] + " · " + w.week + ". hafta" : "Ek örnekler";
+        const label = w.week ? periods[w.period] + " · " + w.week + ". hafta" : "Ek örnekler";
         const group = el("details", {}, [
           el("summary", {}, [count, label + " · " + w.title]),
           bulkControls(() => w.videos, w.title + " · " + w.videos.length + " video")
@@ -300,19 +299,22 @@
           const button = el("button", { onclick: () => {
             select(v, !local);
             stage.scrollIntoView({ block: "center" });
-          } }, [v.title, el("small", { text: v.channel + " · " + duration(v.seconds) })]);
+          } }, [v.title, el("small", { text: v.channel + " · " + duration(v.seconds) +
+            (v.pages ? " · PDF s. " + v.pages : "") })]);
           const row = el("div", { class: "video-row" }, [check, button]);
           rows.set(v, row);
           group.append(row);
         }
         area.append(group);
       }
-      area.append(el("p", { text: "Haftalık plan · 1-CSE317-Syllabus_2026.pdf, Sayfa 4 · 8. hafta vize, 15. hafta genel tekrar." }));
+      if (period === "final" || period === "all") {
+        area.append(el("p", { text: "Konu sırası 10–14 numaralı sunumları izler. EN İngilizce, ES İspanyolca, HI Hintçe anlatımı gösterir." }));
+      }
       update();
       const saved = App.store.get(key + ":current:" + period);
       select(queue.find(v => v.id === saved && !done.has(v.id)) || queue.find(v => !done.has(v.id)) || queue[0], false);
     }
 
-    render(App.store.get(key + ":period", "all"));
+    render(App.store.get(key + ":period", course.defaultPeriod || "all"));
   };
 })();

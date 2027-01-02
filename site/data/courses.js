@@ -14,10 +14,9 @@ window.COURSES = [
     hasPeriod: true,
     defaultPeriod: "final",
     examPeriod: "final",
-    examRevision: "final-10-14",
-    examRevisions: { "cse317-e1": "least-squares", "cse317-e4": "least-squares" },
+    examRevision: "final-slides-v2",
     periodLabels: { midterm: "Vize ve tekrar", final: "Final · 9–14. hafta" },
-    counts: { summaries: 15, exercises: 72, exams: 5 }
+    counts: { summaries: 15, exercises: 76, exams: 5 }
   },
   {
     code: "cse305",

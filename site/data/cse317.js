@@ -1231,7 +1231,7 @@ window.COURSE_DATA.cse317 = {
           "textTr": "Kareler toplamı fonksiyonu $S$'nin katsayılara göre kısmi türevlerinin sıfıra eşitlenmesiyle elde edilen lineer denklem sistemidir.",
           "source": {
             "file": "07_Interpolation_Approximation_2026.pdf",
-            "location": "Sayfa 62, 68"
+            "location": "Sayfa 60–62, 68"
           },
           "isNew": false
         }
@@ -1298,6 +1298,14 @@ window.COURSE_DATA.cse317 = {
             "location": "Sayfa 69–71"
           },
           "isNew": true
+        },
+        {
+          "textTr": "$P_n$ için $a_0$ ile $a_n$ arasında $n+1$ katsayı vardır. S. 68 metninde $n$ yazsa da listelenen türevler $n+1$ denklem verir. Parabolde $1,x,x^2$ ile ağırlıklandırılan üç denklem kurulur.",
+          "source": {
+            "file": "07_Interpolation_Approximation_2026.pdf",
+            "location": "Sayfa 67–71"
+          },
+          "isNew": true
         }
       ],
       "period": "final"
@@ -1357,7 +1365,7 @@ window.COURSE_DATA.cse317 = {
       "definitions": [
         {
           "termEn": "Intermediate Value Theorem (IVT)",
-          "textTr": "$f \\in C[a,b]$ ve $s$, $f(a)$ ile $f(b)$ arasındaysa $f(c)=s$ sağlayan en az bir $c \\in [a,b]$ vardır. $f(a)f(b)<0$ ise $[a,b]$ içinde en az bir kök bulunur; ayrıca $f$ kesin artan/azalansa kök tektir.",
+          "textTr": "$f \\in C[a,b]$ ve $s$, $f(a)$ ile $f(b)$ arasındaysa $f(c)=s$ sağlayan en az bir $c \\in [a,b]$ vardır. $f(a)f(b)<0$ ise $[a,b]$ içinde en az bir kök bulunur; ayrıca $f$ kesin artan/azalansa kök tektir. Örneğin $(a,b)$ üzerinde türev varsa ve hep pozitifse $f$ kesin artandır.",
           "source": {
             "file": "10_Root_finding_2025.pdf",
             "location": "Sayfa 7–8"
@@ -1384,7 +1392,7 @@ window.COURSE_DATA.cse317 = {
         },
         {
           "termEn": "Multiple Root (Order $M$)",
-          "textTr": "$f(p)=f'(p)=\\dots=f^{(M-1)}(p)=0$ ve $f^{(M)}(p) \\ne 0$ ise $p$ kökü $M$. mertebeden köktür ($M=1$: simple root, $M=2$: double root).",
+          "textTr": "$f(p)=f'(p)=\\dots=f^{(M-1)}(p)=0$ ve $f^{(M)}(p) \\ne 0$ ise $p$ kökü $M$. mertebeden köktür ($M=1$: simple root, $M=2$: double root). Eşdeğer çarpan biçimi $f(x)=(x-p)^M h(x)$ olup $h$ süreklidir ve $h(p)\\ne0$ olur.",
           "source": {
             "file": "10_Root_finding_2025.pdf",
             "location": "Sayfa 35–36"
@@ -1393,7 +1401,7 @@ window.COURSE_DATA.cse317 = {
         },
         {
           "termEn": "Order of Convergence ($R$)",
-          "textTr": "$E_n = p - p_n$ olmak üzere $\\lim_{n\\to\\infty} \\frac{|E_{n+1}|}{|E_n|^R} = A$ ($A \\ne 0$) ise $R$ yakınsaklık mertebesi, $A$ asymptotic error constant'tır ($R=1$: linear, $R=2$: quadratic, $R=3$: cubic).",
+          "textTr": "$E_n = p - p_n$ olmak üzere $\\lim_{n\\to\\infty} \\frac{|E_{n+1}|}{|E_n|^R} = A$ ($A>0$, $R>0$) ise $R$ yakınsaklık mertebesi, $A$ asymptotic error constant'tır ($R=1$: linear, $R=2$: quadratic, $R=3$: cubic).",
           "source": {
             "file": "10_Root_finding_2025.pdf",
             "location": "Sayfa 39–40"
@@ -1405,13 +1413,13 @@ window.COURSE_DATA.cse317 = {
           "textTr": "$g(p)=p$ eşitliğini sağlayan $p$ noktasıdır; $f(x)=0$ denklemi $x=g(x)$ biçiminde yazılarak $p_{k+1}=g(p_k)$ iterasyonu kurulur.",
           "source": {
             "file": "10_Root_finding_2025.pdf",
-            "location": "Sayfa 60–62"
+            "location": "Sayfa 60, 62"
           },
           "isNew": false
         },
         {
           "termEn": "Fixed Point Theorem",
-          "textTr": "Sürekli $g$ için her $x\\in[a,b]$ noktasında $a<g(x)<b$ ise bir sabit nokta vardır. Ayrıca $|g'(x)|<k<1$ koşulu sağlanıyorsa sabit nokta tektir.",
+          "textTr": "Sürekli $g$ için her $x\\in[a,b]$ noktasında $a<g(x)<b$ ise bir sabit nokta vardır. Ayrıca $(a,b)$ üzerinde $g'$ varsa ve sabit bir $0<k<1$ için $|g'(x)|<k<1$ koşulu sağlanıyorsa sabit nokta tektir.",
           "source": {
             "file": "10_Root_finding_2025.pdf",
             "location": "Sayfa 61–62"
@@ -1421,11 +1429,11 @@ window.COURSE_DATA.cse317 = {
       ],
       "formulas": [
         {
-          "expr": "$$|p - p_n| \\le \\frac{b - a}{2^{n+1}} \\quad (n = 1, 2, \\dots)$$",
-          "noteTr": "Sunumun s. 24–26’daki Bisection indekslemesiyle $[1,2]$ ve $10^{-3}$ için $n=9$ bulunur. S. 17 ilk orta noktaya $p_1$ der. İterasyon sayısı sorularında hangi indeksin kullanıldığına dikkat et.",
+          "expr": "$$p_j=\\frac{a_j+b_j}{2},\\qquad |p-p_j|\\le \\frac{b-a}{2^j}\\quad(j=1,2,\\ldots)$$",
+          "noteTr": "S. 17–19 ilk orta noktayı $p_1$ olarak adlandırır. Her yarılamada hata sınırı yarıya iner. S. 24–26’daki $(b-a)/2^{n+1}$ ifadesini kullanırken aynı orta nokta için $n=j-1$ al. $[1,2]$ ve $10^{-3}$ için $n=9$ onuncu orta noktaya karşılık gelir.",
           "source": {
             "file": "10_Root_finding_2025.pdf",
-            "location": "Sayfa 17, 24–26"
+            "location": "Sayfa 17–19, 24–26"
           },
           "isNew": false
         },
@@ -1434,16 +1442,16 @@ window.COURSE_DATA.cse317 = {
           "noteTr": "Newton-Raphson iterasyonu. (Slayt 28'de işaret hatasıyla $+$ yazılmıştır; doğru formül slayt 32, 43, 52'de $-$ ile verilmiştir.)",
           "source": {
             "file": "10_Root_finding_2025.pdf",
-            "location": "Sayfa 28, 32, 43, 52"
+            "location": "Sayfa 28–29, 32, 43, 52"
           },
           "isNew": false
         },
         {
           "expr": "$$\\lim_{n\\to\\infty} \\frac{|E_{n+1}|}{|E_n|^2} = \\frac{|f''(p)|}{2|f'(p)|} \\text{ (simple)}, \\qquad \\lim_{n\\to\\infty} \\frac{|E_{n+1}|}{|E_n|} = \\frac{M-1}{M} \\text{ (order } M\\text{)}$$",
-          "noteTr": "Newton-Raphson yakınsaklık mertebesi: basit kökte quadratic ($R=2$), çok katlı kökte linear ($R=1$).",
+          "noteTr": "Newton-Raphson için basit kökte $f''(p)\\ne0$ ise mertebe 2’dir. $f''(p)=0$ ise ilk limit sıfırdır ve bu limitten tam olarak $R=2$ sonucu çıkmaz. $M>1$ için yakınsama doğrusaldır.",
           "source": {
             "file": "10_Root_finding_2025.pdf",
-            "location": "Sayfa 41"
+            "location": "Sayfa 39–41"
           },
           "isNew": false
         },
@@ -1484,10 +1492,10 @@ window.COURSE_DATA.cse317 = {
           "isNew": false
         },
         {
-          "textTr": "Newton-Raphson tek başlangıç noktası ($p_0$) ve $f'(x)$ türevi gerektirir; Secant Method türev gerektirmez fakat iki başlangıç noktası ($p_0, p_1$) ister ve $R \\approx 1.618$ mertebesiyle yakınsar.",
+          "textTr": "Newton-Raphson bir başlangıç değeri ve türev kullanır. Secant iki değerle başlar ve türeve gerek duymaz. Basit kökte sunumun verdiği Secant mertebesi $R\\approx1.618$ olur.",
           "source": {
             "file": "10_Root_finding_2025.pdf",
-            "location": "Sayfa 52, 54"
+            "location": "Sayfa 28, 51–55"
           },
           "isNew": false
         },
@@ -1495,9 +1503,33 @@ window.COURSE_DATA.cse317 = {
           "textTr": "Fixed Point'te iyi $g(x)$ seçimi: $g([a,b]) \\subset (a,b)$ ve sabit nokta civarında $|g'(x)|$ olabildiğince küçük olmalıdır ($g_5$ yani Newton biçimi en hızlı yakınsayandır).",
           "source": {
             "file": "10_Root_finding_2025.pdf",
-            "location": "Sayfa 70–71"
+            "location": "Sayfa 61, 64–71"
           },
           "isNew": false
+        },
+        {
+          "textTr": "**Bisection** adımında $f(p_j)=0$ ise dur. Aksi halde işaret değişiminin kaldığı yarıyı seç. $\\sqrt{x}-\\cos x$ için $[0,1]$ aralığında ilk üç orta nokta $0.5,0.75,0.625$ olur.",
+          "source": {
+            "file": "10_Root_finding_2025.pdf",
+            "location": "Sayfa 14–23"
+          },
+          "isNew": true
+        },
+        {
+          "textTr": "$g_3(x)=\\sqrt{10-x^3}/2$ için $g_3(2)=1/\\sqrt{2}<1$. Üstelik $|g_3'(x)|=3x^2/(4\\sqrt{10-x^3})$ değeri $x=2$ noktasında $3/\\sqrt2>1$ olur. S. 68’deki türev sınırı hatalıdır. Tabloda yakınsama gözlenmesi, teorem koşullarının tüm aralıkta sağlandığını göstermez.",
+          "source": {
+            "file": "10_Root_finding_2025.pdf",
+            "location": "Sayfa 64–69"
+          },
+          "isNew": true
+        },
+        {
+          "textTr": "**Kök kontrolü** — S. 49’da basılı $f(x)=x^3-5x^2+5x+9$ için $f(-1)=-2$ ve $f(3)=6$. Bu iki nokta kök olmadığı için burada kök katı belirlenemez.",
+          "source": {
+            "file": "10_Root_finding_2025.pdf",
+            "location": "Sayfa 35–36, 49"
+          },
+          "isNew": true
         }
       ],
       "period": "final"
@@ -1566,10 +1598,10 @@ window.COURSE_DATA.cse317 = {
         },
         {
           "termEn": "Central Difference Formula",
-          "textTr": "$x$ etrafında simetrik düğümler ($x \\pm h$, $x \\pm 2h$) kullanarak tek/çift Taylor terimlerini sadeleştirip daha yüksek ($O(h^2)$ veya $O(h^4)$) doğruluk sağlayan türev yaklaşımıdır.",
+          "textTr": "$x$ etrafında simetrik düğümler ($x \\pm h$, $x \\pm 2h$, $x\\pm3h$) kullanarak tek/çift Taylor terimlerini sadeleştirip daha yüksek ($O(h^2)$ veya $O(h^4)$) doğruluk sağlayan türev yaklaşımıdır. Birinci türevde $O(h^2)$ için $f\\in C^3$, $O(h^4)$ için $f\\in C^5$ yeterlidir.",
           "source": {
             "file": "11_Numerical_Differentiation_2025.pdf",
-            "location": "Sayfa 8–10, 22"
+            "location": "Sayfa 8–10, 14, 19, 22–23"
           },
           "isNew": false
         },
@@ -1594,7 +1626,16 @@ window.COURSE_DATA.cse317 = {
       ],
       "formulas": [
         {
-          "expr": "$$f'(x) \\approx \\frac{f(x+h)-f(x-h)}{2h} \\; O(h^2), \\qquad f''(x) \\approx \\frac{f(x+h)-2f(x)+f(x-h)}{h^2} \\; O(h^2)$$",
+          "expr": "$$D_+ = \\frac{f(x+h)-f(x)}{h},\\quad D_-=\\frac{f(x)-f(x-h)}{h},\\quad D_0=\\frac{D_++D_-}{2}$$",
+          "noteTr": "$h>0$ için ileri ve geri farklar birinci mertebedendir. Ortalama alındığında simetrik düğümlerde birinci mertebe hata terimleri birbirini götürür.",
+          "source": {
+            "file": "11_Numerical_Differentiation_2025.pdf",
+            "location": "Sayfa 4–8"
+          },
+          "isNew": true
+        },
+        {
+          "expr": "$$f'(x) = \\frac{f(x+h)-f(x-h)}{2h} +O(h^2), \\qquad f''(x) = \\frac{f(x+h)-2f(x)+f(x-h)}{h^2} +O(h^2)$$",
           "noteTr": "$O(h^2)$ central difference formülleri (3. ve 4. türevler slayt 19'da verilmiştir).",
           "source": {
             "file": "11_Numerical_Differentiation_2025.pdf",
@@ -1603,11 +1644,11 @@ window.COURSE_DATA.cse317 = {
           "isNew": false
         },
         {
-          "expr": "$$f'(x) \\approx \\frac{-f(x+2h)+8f(x+h)-8f(x-h)+f(x-2h)}{12h} \\; O(h^4)$$",
+          "expr": "$$f'(x) = \\frac{-f(x+2h)+8f(x+h)-8f(x-h)+f(x-2h)}{12h} +O(h^4)$$",
           "noteTr": "$O(h^4)$ birinci türev central difference formülü; $f''$ için $(-f(x+2h)+16f(x+h)-30f(x)+16f(x-h)-f(x-2h))/(12h^2)$.",
           "source": {
             "file": "11_Numerical_Differentiation_2025.pdf",
-            "location": "Sayfa 18, 22, 24–25"
+            "location": "Sayfa 14–18, 22, 24–25"
           },
           "isNew": false
         },
@@ -1639,11 +1680,11 @@ window.COURSE_DATA.cse317 = {
           "isNew": true
         },
         {
-          "expr": "$$f'(x_0) \\approx \\frac{1}{h}\\left(-\\frac{3}{2}f(x_0) + 2f(x_0+h) - \\frac{1}{2}f(x_0+2h)\\right), \\quad E = \\frac{h^2}{6} f^{(3)}(\\xi)$$",
-          "noteTr": "Non-central 3-point formula ($O(h^2)$).",
+          "expr": "$$f'(x_0)=\\frac{-3f(x_0)+4f(x_0+h)-f(x_0+2h)}{2h}+O(h^2)$$",
+          "noteTr": "S. 34’teki uç nokta formülünde hata mertebesi $O(h^2)$. S. 31–33’teki üç düğümün ağırlıklarıyla Taylor açılımında üçüncü türev katsayısı $(-4+8)/(2\\cdot 6)=1/3$ olur. Gerçek değer eksi yaklaşım için baş terim $h^2 f^{(3)}(x_0)/3$ olup s. 34’teki $1/6$ ile uyuşmaz.",
           "source": {
             "file": "11_Numerical_Differentiation_2025.pdf",
-            "location": "Sayfa 34"
+            "location": "Sayfa 9–10, 31–34"
           },
           "isNew": false
         },
@@ -1692,12 +1733,28 @@ window.COURSE_DATA.cse317 = {
           "isNew": false
         },
         {
-          "textTr": "Euler örneğinde $y'=3y+3t$, $h=0.1$ için sunumdaki mutlak hata $E_1=0.0665$ değerinden $E_5=1.0250$ değerine çıkıyor.",
+          "textTr": "Euler örneğinde $y'=3y+3t$, $h=0.1$ için $y_5=4.11724$. Tam çözüm $y(0.5)\\approx5.14225209$ verir. Yuvarlamadan hesaplanan fark $1.02501209$ olduğundan $E_5\\approx1.0250$. Önceden yuvarlanmış iki değeri çıkarmak son basamağı değiştirebilir.",
           "source": {
             "file": "11_Numerical_Differentiation_2025.pdf",
-            "location": "Sayfa 48"
+            "location": "Sayfa 44–48"
           },
           "isNew": false
+        },
+        {
+          "textTr": "İkinci türevde $O(h^4)$ doğruluğa geçmek için $h$ ve $2h$ uzaklıktaki simetrik Taylor toplamlarını kullan. İlk toplamı 16 ile çarpıp ikincisini çıkarınca dördüncü türev terimleri yok olur.",
+          "source": {
+            "file": "11_Numerical_Differentiation_2025.pdf",
+            "location": "Sayfa 22–25"
+          },
+          "isNew": true
+        },
+        {
+          "textTr": "S. 39’da işaretlere dikkat et. $D_0(h)$ zaten negatiftir. Slayttaki yuvarlanmış sayılarla $[4(-0.717344150)-(-0.717308275)]/3\\approx-0.717356108$ bulunur.",
+          "source": {
+            "file": "11_Numerical_Differentiation_2025.pdf",
+            "location": "Sayfa 38–39"
+          },
+          "isNew": true
         }
       ],
       "period": "final"
@@ -1769,7 +1826,7 @@ window.COURSE_DATA.cse317 = {
           "textTr": "Eşit aralıklı düğümlerde uç noktalar $a, b$ toplama dahilse ($x_0=a, x_M=b$) closed Newton-Cotes (Trapezoidal, Simpson, 3/8); dahil değilse open Newton-Cotes (Midpoint vb.) adını alır.",
           "source": {
             "file": "12_Numerical_Integration_2025.pdf",
-            "location": "Sayfa 18"
+            "location": "Sayfa 18, 31–33"
           },
           "isNew": false
         },
@@ -1812,11 +1869,20 @@ window.COURSE_DATA.cse317 = {
           "isNew": true
         },
         {
+          "expr": "$$w_k=\\int_a^b L_k(x)\\,dx,\\qquad Q[f]=\\sum_{k=0}^M f(x_k)w_k$$",
+          "noteTr": "Fonksiyonu düğümlerdeki Lagrange polinomu ile yaklaştır. Her baz polinomunu integre ettiğinde ilgili düğümün ağırlığını bulursun.",
+          "source": {
+            "file": "12_Numerical_Integration_2025.pdf",
+            "location": "Sayfa 9–11"
+          },
+          "isNew": true
+        },
+        {
           "expr": "$$\\int_a^b f(x)\\,dx = 2h f(a+h) + \\frac{h^3}{3}f''(c), \\quad \\int_a^b f(x)\\,dx = \\frac{h}{2}(f_0+f_1) - \\frac{h^3}{12}f''(c), \\quad \\int_a^b f(x)\\,dx = \\frac{h}{3}(f_0+4f_1+f_2) - \\frac{h^5}{90}f^{(4)}(c)$$",
           "noteTr": "Temel Midpoint ($M=0$ açık, $h=(b-a)/2$), Trapezoidal ($M=1$ kapalı, $h=b-a$) ve Simpson's ($M=2$ kapalı, $h=(b-a)/2$) kuralları ve hata terimleri.",
           "source": {
             "file": "12_Numerical_Integration_2025.pdf",
-            "location": "Sayfa 28–30"
+            "location": "Sayfa 14, 16, 18, 28–32"
           },
           "isNew": false
         },
@@ -1830,6 +1896,15 @@ window.COURSE_DATA.cse317 = {
           "isNew": false
         },
         {
+          "expr": "$$Q_4=\\frac{2h}{45}(7f_0+32f_1+12f_2+32f_3+7f_4),\\quad E_4=-\\frac{8h^7}{945}f^{(6)}(c)$$",
+          "noteTr": "Closed Newton–Cotes için $M=4$ olduğunda iki uç dahil beş düğüm vardır ve $h=(b-a)/4$ alınır.",
+          "source": {
+            "file": "12_Numerical_Integration_2025.pdf",
+            "location": "Sayfa 31, 36"
+          },
+          "isNew": true
+        },
+        {
           "expr": "$$Q_1=\\frac{3h}{2}(f_0+f_1),\\quad Q_2=\\frac{4h}{3}(2f_0-f_1+2f_2),\\quad Q_3=\\frac{5h}{24}(11f_0+f_1+f_2+11f_3)$$",
           "noteTr": "Open Newton–Cotes için $h=(b-a)/(M+2)$ ve $f_j=f(a+(j+1)h)$. $M=0$ durumu Midpoint kuralıdır.",
           "source": {
@@ -1839,11 +1914,20 @@ window.COURSE_DATA.cse317 = {
           "isNew": true
         },
         {
-          "expr": "$$M(f,h) = h\\sum_{k=0}^{N-1} f\\!\\left(x_k + \\frac{h}{2}\\right),\\qquad T(f,h) = \\frac h2\\left[f(a)+f(b)+2\\sum_{k=1}^{N-1}f(x_k)\\right]$$",
-          "noteTr": "Composite Midpoint ve Composite Trapezoidal için $h=(b-a)/N$. Sunumda hata terimleri sırasıyla $(b-a)h^2 f''(c)/6$ ve $-(b-a)h^2 f''(c)/12$ olarak verilir.",
+          "expr": "$$E_1=\\frac{3h^3}{4}f''(c_1),\\quad E_2=\\frac{14h^5}{45}f^{(4)}(c_2),\\quad E_3=\\frac{95h^5}{144}f^{(4)}(c_3)$$",
+          "noteTr": "Open Newton–Cotes kurallarında $E_M=I-Q_M$. İndis $M$ arttıkça $h=(b-a)/(M+2)$ değişir. S. 32’de $M=1$ için işaret hatası var. $[0,3h]$ üzerinde $x^2$ için $I=9h^3$, $Q_1=15h^3/2$ ve $f''=2$ olduğundan katsayı $+3h^3/4$ çıkar.",
           "source": {
             "file": "12_Numerical_Integration_2025.pdf",
-            "location": "Sayfa 43, 45"
+            "location": "Sayfa 23, 25–26, 32–33"
+          },
+          "isNew": true
+        },
+        {
+          "expr": "$$M(f,h) = h\\sum_{k=0}^{N-1} f\\!\\left(x_k + \\frac{h}{2}\\right),\\qquad T(f,h) = \\frac h2\\left[f(a)+f(b)+2\\sum_{k=1}^{N-1}f(x_k)\\right]$$",
+          "noteTr": "Composite Midpoint ve Composite Trapezoidal için $h=(b-a)/N$. Trapezoidal hata $-(b-a)h^2 f''(c)/12$ olur. Midpoint katsayısı için aşağıdaki genişlik notuna bak.",
+          "source": {
+            "file": "12_Numerical_Integration_2025.pdf",
+            "location": "Sayfa 42–45"
           },
           "isNew": false
         },
@@ -1883,10 +1967,10 @@ window.COURSE_DATA.cse317 = {
           "isNew": true
         },
         {
-          "textTr": "Composite Simpson için alt aralık sayısı çifttir. S. 46’daki $2N$ toplam alt aralık sayısını gösterir. S. 56’daki sonuç tablosunda 8 alt aralıkla $\\int_0^4 2/(x^2+4)\\,dx$ için 1.1071 bulunur.",
+          "textTr": "Composite Simpson için alt aralık sayısı çifttir. S. 46’daki $2N$ toplam alt aralık sayısını gösterir. S. 56’daki sonuç tablosunda 8 alt aralıkla $\\int_0^4 2/(x^2+4)\\,dx$ için 1.1071 bulunur. S. 49’da aynı sayı $N$ ile gösterilir. S. 55’te sekiz alt aralık için $h=1/2$ olduğundan basılı $1/3$ çarpanı yerine $h/3=1/6$ kullanılmalı.",
           "source": {
             "file": "12_Numerical_Integration_2025.pdf",
-            "location": "Sayfa 46, 54–56"
+            "location": "Sayfa 46–49, 54–56"
           },
           "isNew": false
         },
@@ -1895,6 +1979,14 @@ window.COURSE_DATA.cse317 = {
           "source": {
             "file": "12_Numerical_Integration_2025.pdf",
             "location": "Sayfa 50, 56"
+          },
+          "isNew": true
+        },
+        {
+          "textTr": "**Composite Midpoint** için s. 42’deki tam panel genişliği $h=(b-a)/N$. S. 28’deki yarı genişlik her panelde $h/2$ olur. Tek panel hata katsayısı $(h/2)^3/3=h^3/24$ olduğundan toplam katsayı $(b-a)h^2/24$ çıkar. S. 43’te yazan $1/6$ bu genişlikle uyuşmuyor.",
+          "source": {
+            "file": "12_Numerical_Integration_2025.pdf",
+            "location": "Sayfa 28, 42–43"
           },
           "isNew": true
         }
@@ -2038,11 +2130,11 @@ window.COURSE_DATA.cse317 = {
           "isNew": false
         },
         {
-          "expr": "$$Ay = x_k \\implies \\lambda_n \\approx \\frac{1}{\\rho_{k+1}}, \\qquad (qI - A)y = x_k \\implies \\lambda_{\\text{closest}} \\approx q - \\frac{1}{\\rho_{k+1}}$$",
-          "noteTr": "Inverse Power Method (en küçük $|\\lambda_n|$) ve shifting versiyonu ($q$'ya en yakın özdeğer).",
+          "expr": "$$Ay = x_k \\implies \\lambda_n \\approx \\frac{1}{\\rho_{k+1}}$$",
+          "noteTr": "Inverse Power Method için $A$ terslenebilir olmalı ve $n$ bağımsız özvektör bulunmalıdır. $0<|\\lambda_n|<|\\lambda_{n-1}|$ ise $1/|\\lambda_n|>1/|\\lambda_{n-1}|$ olur. S. 52’de tersler için sıralamaya dikkat et. Başlangıç vektörünün hedef özvektör doğrultusundaki katsayısı sıfır olmamalıdır.",
           "source": {
             "file": "13_Eigenvalue_Problem_2025.pdf",
-            "location": "Sayfa 50, 54–59"
+            "location": "Sayfa 50–54, 56–59"
           },
           "isNew": false
         }
@@ -2085,6 +2177,30 @@ window.COURSE_DATA.cse317 = {
           "source": {
             "file": "13_Eigenvalue_Problem_2025.pdf",
             "location": "Sayfa 55"
+          },
+          "isNew": true
+        },
+        {
+          "textTr": "Başlangıç vektörünü özvektörler cinsinden aç. Baskın özvektörün katsayısı sıfırsa iterasyon o bileşeni üretemez. Sıfır değilse diğer bileşenlerin göreli payları $(\\lambda_i/\\lambda_1)^k$ oranıyla azalır.",
+          "source": {
+            "file": "13_Eigenvalue_Problem_2025.pdf",
+            "location": "Sayfa 31–35"
+          },
+          "isNew": true
+        },
+        {
+          "textTr": "**Yuvarlama kontrolü** — $x_0=(1,0)^T$ için $A^2x_0=(130,126)^T$. Normalize edip iç çarpımı aldığında $x_2^TAx_2=65538/4097\\approx15.996583$. S. 41’deki $16.0070$ sonucu doğrudan hesapla uyuşmaz.",
+          "source": {
+            "file": "13_Eigenvalue_Problem_2025.pdf",
+            "location": "Sayfa 38–41"
+          },
+          "isNew": true
+        },
+        {
+          "textTr": "**Power Method** için $y=Ax_k$ hesapla. $|y_i|$ en büyük olan ilk indisi seç. İşaretli $\\rho=y_i$ ile $x_{k+1}=y/\\rho$ elde edilir. S. 43’teki yazımı kontrol etmek için seçilen bileşenin bölmeden sonra 1 olduğunu doğrula.",
+          "source": {
+            "file": "13_Eigenvalue_Problem_2025.pdf",
+            "location": "Sayfa 42–46"
           },
           "isNew": true
         }
@@ -2173,7 +2289,7 @@ window.COURSE_DATA.cse317 = {
         },
         {
           "termEn": "Rayleigh Quotient",
-          "textTr": "Sıfırdan farklı bir $x$ vektörü ve reel simetrik $A$ için özdeğer yaklaşımı veren $r(x) = \\frac{x^T A x}{x^T x}$ skaler ifadesidir.",
+          "textTr": "Sıfırdan farklı bir $x$ vektörü ve reel simetrik $A$ için özdeğer yaklaşımı veren $r(x) = \\frac{x^T A x}{x^T x}$ skaler ifadesidir. Sunumdaki iterasyonda $A$ ayrıca terslenebilir kabul edilir.",
           "source": {
             "file": "14_Symmetric_Eigenvalue_Problem_2025.pdf",
             "location": "Sayfa 33–34"
@@ -2184,7 +2300,7 @@ window.COURSE_DATA.cse317 = {
       "formulas": [
         {
           "expr": "$$Ay=x_k,\\qquad x_{k+1}=y/\\rho_{k+1},\\qquad \\lambda_n\\approx1/\\rho_{k+1}$$",
-          "noteTr": "Inverse Power Method için $A$ terslenebilir ve $|\\lambda_n|<|\\lambda_{n-1}|$ olmalıdır. $A^{-1}$ oluşturmadan $LU$ ile sistemi çöz. Normalizasyonda mutlak değeri en büyük bileşen $\\rho_{k+1}$ kullanılır.",
+          "noteTr": "Inverse Power Method için $A$ terslenebilir ve $|\\lambda_n|<|\\lambda_{n-1}|$ olmalıdır. $A^{-1}$ oluşturmadan $LU$ ile sistemi çöz. Normalizasyonda mutlak değeri en büyük bileşen $\\rho_{k+1}$ kullanılır. S. 5’te $n$ bağımsız özvektör varsayılır.",
           "source": {
             "file": "14_Symmetric_Eigenvalue_Problem_2025.pdf",
             "location": "Sayfa 2–8, 11–12"
@@ -2193,7 +2309,7 @@ window.COURSE_DATA.cse317 = {
         },
         {
           "expr": "$$(qI - A)y = x_k, \\qquad \\lambda = \\frac{1}{q - \\mu} \\implies \\mu \\approx q - \\frac{1}{\\rho_{k+1}}$$",
-          "noteTr": "Shifted Inverse Power Method: $q$ değerine en yakın $\\mu$ özdeğerini bulmak için $(qI - A)^{-1}$ üzerinde Power Method uygulanır.",
+          "noteTr": "Shifted Inverse Power Method için $qI-A$ terslenebilir olmalıdır. Burada $\\rho_{k+1}$, $y$ vektörünün mutlak değerce en büyük işaretli bileşenidir. S. 12’deki dönüştürülmüş özdeğer $\\lambda$ için bu bileşen tahmin olarak kullanılır.",
           "source": {
             "file": "14_Symmetric_Eigenvalue_Problem_2025.pdf",
             "location": "Sayfa 9, 12"
@@ -2243,6 +2359,30 @@ window.COURSE_DATA.cse317 = {
           "source": {
             "file": "14_Symmetric_Eigenvalue_Problem_2025.pdf",
             "location": "Sayfa 29–30, 35–39"
+          },
+          "isNew": true
+        },
+        {
+          "textTr": "S. 17’deki $10,7.2,6.5$ üçlüsü $6.266667$ verir. Bir satır kaydırıp $7.2,6.5,6.230769$ kullanınca $6.062499$ bulunur. S. 18’de basılan $6.062473$ bu girişlerden çıkmaz. Üçlüler örtüştüğü için 11 tahminden yalnızca 9 değer hesaplanabilir. S. 19’daki onuncu sonuç için bir girdi daha gerekir.",
+          "source": {
+            "file": "14_Symmetric_Eigenvalue_Problem_2025.pdf",
+            "location": "Sayfa 17–19"
+          },
+          "isNew": true
+        },
+        {
+          "textTr": "$q=12$ için ilk sistemin çözümü $(-0.075,-0.175)^T$. İşaretli ölçek $-0.175$ olduğundan $\\mu_1=12-1/(-0.175)\\approx17.7143$. Eksi işaretini kaybetmek hedef özdeğeri değiştirir.",
+          "source": {
+            "file": "14_Symmetric_Eigenvalue_Problem_2025.pdf",
+            "location": "Sayfa 10–14"
+          },
+          "isNew": true
+        },
+        {
+          "textTr": "S. 37–39’daki $Ax$ ile ilerleyen örnekte $x^{(4)}$ vektörünün yönü $(15,17)^T$ olur. Rayleigh Quotient $513/257\\approx1.996109$ çıkar. S. 39’daki $1.999$ değeri bu adımlarla uyuşmaz.",
+          "source": {
+            "file": "14_Symmetric_Eigenvalue_Problem_2025.pdf",
+            "location": "Sayfa 35–39"
           },
           "isNew": true
         }
@@ -3143,7 +3283,7 @@ window.COURSE_DATA.cse317 = {
       ],
       "source": {
         "file": "07_Interpolation_Approximation_2026.pdf",
-        "location": "Sayfa 56, 58, 60"
+        "location": "Sayfa 56, 58, 60–62, 67–68"
       },
       "isNew": false,
       "period": "final"
@@ -3206,83 +3346,88 @@ window.COURSE_DATA.cse317 = {
       "id": "cse317-ex-034",
       "topic": "10. hafta · Root Finding & Fixed Point Iteration",
       "type": "numeric",
-      "question": "Using the course Bisection error bound $|p - p_n| \\le \\frac{b-a}{2^{n+1}}$, find the minimum integer $n$ needed to guarantee accuracy strictly better than $10^{-2}$ on $[0, 2]$.",
-      "correctAnswer": "7",
-      "explanationTr": "$\\frac{2-0}{2^{n+1}} = \\frac{1}{2^n} < 10^{-2} \\implies 2^n > 100$. $2^6 = 64 < 100$ ve $2^7 = 128 > 100$ olduğundan en küçük $n = 7$ bulunur.",
+      "question": "For $x^3+4x^2-10=0$ on $[1,2]$, use the slide 26 convention $(b-a)/2^{n+1}$. What is the smallest index $n$ for an error bound below $10^{-3}$?",
+      "correctAnswer": "9",
+      "explanationTr": "$2^{n+1}>1000$ gerekir. $2^9=512$ ve $2^{10}=1024$ olduğundan $n=9$ çıkar. İlk orta noktaya $p_1$ diyen s. 17 ile bu onuncu orta noktadır.",
       "source": {
         "file": "10_Root_finding_2025.pdf",
-        "location": "Sayfa 24–26"
+        "location": "Sayfa 17, 24–26"
       },
-      "isNew": false,
-      "period": "final"
+      "isNew": true,
+      "period": "final",
+      "revision": "slides-v2"
     },
     {
       "id": "cse317-ex-056",
       "type": "numeric",
-      "question": "For $f(x)=x^2-5$, which endpoint of $[2,2.5]$ satisfies the Newton starting test $f(p_0)f''(p_0)>0$?",
+      "question": "For $f(x)=x^2-5$, evaluate $f(p_0)f''(p_0)$ at the prescribed $p_0=2.5$. What is the product?",
       "correctAnswer": "2.5",
-      "explanationTr": "$f''=2$ olduğundan çarpım 2’de $-2$, 2.5’te $2.5$ olur. İkinci uç yeter koşulu sağlar.",
+      "explanationTr": "$f(2.5)=1.25$ ve $f^{\\prime\\prime}(2.5)=2$. Çarpım $2.5>0$ olduğundan başlangıç için işaret testi sağlanır.",
       "source": {
         "file": "10_Root_finding_2025.pdf",
-        "location": "Sayfa 31–32"
+        "location": "Sayfa 31–33"
       },
       "isNew": true,
       "period": "final",
-      "topic": "10. hafta · Root Finding & Fixed Point Iteration"
+      "topic": "10. hafta · Root Finding & Fixed Point Iteration",
+      "revision": "slides-v2"
     },
     {
       "id": "cse317-ex-035",
       "topic": "10. hafta · Root Finding & Fixed Point Iteration",
       "type": "numeric",
-      "question": "Apply one iteration of the Newton-Raphson method to $f(x) = x^2 - 7$ starting from $p_0 = 3$ to compute $p_1$ (rounded to 4 decimal places).",
-      "correctAnswer": "2.6667",
-      "explanationTr": "$f'(x)=2x$ olduğundan $p_1 = p_0 - \\frac{f(p_0)}{f'(p_0)} = 3 - \\frac{9-7}{6} = 3 - \\frac{1}{3} = \\frac{8}{3} \\approx 2.6667$.",
+      "question": "Apply one Newton step to approximate $\\sqrt5$ from $p_0=2.5$. Give $p_1$ to two decimal places.",
+      "correctAnswer": "2.25",
+      "explanationTr": "$p_1=(2.5^2+5)/(2\\cdot2.5)=11.25/5=2.25$.",
       "source": {
         "file": "10_Root_finding_2025.pdf",
-        "location": "Sayfa 32, 52"
+        "location": "Sayfa 29, 32–33"
       },
-      "isNew": false,
-      "period": "final"
+      "isNew": true,
+      "period": "final",
+      "revision": "slides-v2"
     },
     {
       "id": "cse317-ex-037",
       "topic": "10. hafta · Root Finding & Fixed Point Iteration",
       "type": "mcq",
-      "question": "The polynomial $f(x) = x^3 - 6x^2 + 12x - 8 = (x-2)^3$ has a root of order $M=3$ at $p=2$. What is the order of convergence and asymptotic error constant of Newton-Raphson near $p=2$?",
+      "question": "For $f(x)=x^3-3x+2$, what are the Newton convergence order and error constant at $p=1$?",
       "options": [
-        "Linear ($R=1$), $A = \\frac{1}{2}$",
-        "Superlinear ($R \\approx 1.618$)",
+        "Linear, $A=2/3$",
+        "$R\\approx1.618$",
         "Quadratic ($R=2$), $A = 0$",
-        "Linear ($R=1$), $A = \\frac{2}{3}$"
+        "Linear, $A=1/2$"
       ],
       "correctAnswer": 3,
-      "explanationTr": "Çok katlı ($M>1$) kökte Newton-Raphson doğrusal ($R=1$) yakınsar ve asimptotik hata sabiti $A = \\frac{M-1}{M} = \\frac{3-1}{3} = \\frac{2}{3}$ olur.",
+      "explanationTr": "$f(x)=(x+2)(x-1)^2$ olduğundan $M=2$. Yakınsama doğrusal ve $A=(M-1)/M=1/2$ olur.",
       "optionExplanationsTr": [
-        "$1/2$ değeri double root ($M=2$) içindir.",
+        "$2/3$ için kökün katı 3 olmalıydı.",
         "$R \\approx 1.618$ Secant metodunun basit kökteki mertebesidir.",
         "Quadratic yakınsaklık yalnızca simple root ($M=1$) için geçerlidir.",
         null
       ],
       "source": {
         "file": "10_Root_finding_2025.pdf",
-        "location": "Sayfa 35–36, 41"
+        "location": "Sayfa 35–37, 40–41, 46–48, 54"
       },
-      "isNew": false,
-      "period": "final"
+      "isNew": true,
+      "period": "final",
+      "revision": "slides-v2"
     },
     {
       "id": "cse317-ex-038",
       "topic": "10. hafta · Root Finding & Fixed Point Iteration",
       "type": "numeric",
-      "question": "Compute the theoretical asymptotic error constant $A$ for Newton-Raphson converging to the simple root $p = 2$ of $f(x) = x^2 - 4$.",
-      "correctAnswer": "0.25",
-      "explanationTr": "Basit kökte $A = \\frac{|f''(p)|}{2|f'(p)|}$. $f'(x)=2x$, $f''(x)=2$ olduğundan $A = \\frac{2}{2(4)} = 0.25$.",
+      "question": "For $f(x)=x^3-3x+2$, find the Newton asymptotic error constant at the simple root $-2$. Round to four decimal places.",
+      "correctAnswer": "0.6667",
+      "explanationTr": "$f'(-2)=9$ ve $f''(-2)=-12$. Dolayısıyla $A=12/(2\\cdot9)=2/3\\approx0.6667$.",
       "source": {
         "file": "10_Root_finding_2025.pdf",
-        "location": "Sayfa 41"
+        "location": "Sayfa 37, 41–45"
       },
-      "isNew": false,
-      "period": "final"
+      "isNew": true,
+      "period": "final",
+      "revision": "slides-v2"
     },
     {
       "id": "cse317-ex-039",
@@ -3305,7 +3450,7 @@ window.COURSE_DATA.cse317 = {
       ],
       "source": {
         "file": "10_Root_finding_2025.pdf",
-        "location": "Sayfa 51–52, 54"
+        "location": "Sayfa 14, 51–52, 54"
       },
       "isNew": false,
       "period": "final"
@@ -3314,15 +3459,16 @@ window.COURSE_DATA.cse317 = {
       "id": "cse317-ex-036",
       "topic": "10. hafta · Root Finding & Fixed Point Iteration",
       "type": "numeric",
-      "question": "Apply one iteration of the Secant method to $f(x) = x^2 - 3$ with $p_0 = 1$ and $p_1 = 2$ to compute $p_2$ (rounded to 4 decimal places).",
-      "correctAnswer": "1.6667",
-      "explanationTr": "$f(1) = -2$, $f(2) = 1$. Formül: $p_2 = 2 - \\frac{2-1}{1-(-2)}(1) = 2 - \\frac{1}{3} = \\frac{5}{3} \\approx 1.6667$.",
+      "question": "Use the secant method on $f(x)=x^3-3x+2$ from $p_0=-2.6$, $p_1=-2.4$. Find $p_2$ to six decimal places.",
+      "correctAnswer": "-2.106599",
+      "explanationTr": "$f(-2.6)=-7.776$, $f(-2.4)=-4.624$. $p_2=-2.4-(-4.624)(0.2)/3.152\\approx-2.106599$.",
       "source": {
         "file": "10_Root_finding_2025.pdf",
-        "location": "Sayfa 52"
+        "location": "Sayfa 52, 55–57"
       },
-      "isNew": false,
-      "period": "final"
+      "isNew": true,
+      "period": "final",
+      "revision": "slides-v2"
     },
     {
       "id": "cse317-ex-057",
@@ -3332,7 +3478,7 @@ window.COURSE_DATA.cse317 = {
       "explanationTr": "$p_1=g(1.5)=\\sqrt{20/11}\\approx1.348400$ bulunur.",
       "source": {
         "file": "10_Root_finding_2025.pdf",
-        "location": "Sayfa 61, 64–65, 69"
+        "location": "Sayfa 62, 64–65"
       },
       "isNew": true,
       "period": "final",
@@ -3341,7 +3487,7 @@ window.COURSE_DATA.cse317 = {
     {
       "id": "cse317-ex-058",
       "type": "short",
-      "question": "In the a priori fixed-point error bound, what factor multiplies $|p_1-p_0|$?",
+      "question": "In the fixed-point error bound, what factor multiplies $|p_1-p_0|$?",
       "correctAnswer": "$\\frac{k^n}{1-k}$",
       "explanationTr": "$0<k<1$ ve $|g'|<k$ olduğunda üst sınır $\\frac{k^n}{1-k}|p_1-p_0|$ olur.",
       "source": {
@@ -3350,7 +3496,8 @@ window.COURSE_DATA.cse317 = {
       },
       "isNew": true,
       "period": "final",
-      "topic": "10. hafta · Root Finding & Fixed Point Iteration"
+      "topic": "10. hafta · Root Finding & Fixed Point Iteration",
+      "revision": "slides-v2"
     },
     {
       "id": "cse317-ex-059",
@@ -3370,15 +3517,16 @@ window.COURSE_DATA.cse317 = {
       "id": "cse317-ex-040",
       "topic": "11. hafta · Numerical Differentiation, Richardson & Euler",
       "type": "numeric",
-      "question": "Approximate $f'(2)$ for $f(x) = x^3$ using the $O(h^2)$ central difference formula with $h = 0.1$.",
-      "correctAnswer": "12.01",
-      "explanationTr": "$f'(2) \\approx \\frac{f(2.1)-f(1.9)}{0.2} = \\frac{9.261 - 6.859}{0.2} = \\frac{2.402}{0.2} = 12.01$ (gerçek değer $12$).",
+      "question": "Use $f(1.9)=12.703199$ and $f(2.1)=17.148957$ to estimate $f'(2)$ by a central difference. Give five decimal places.",
+      "correctAnswer": "22.22879",
+      "explanationTr": "$h=0.1$. İki düğümün uzaklığı $2h=0.2$ olduğu için $(17.148957-12.703199)/0.2=22.22879$.",
       "source": {
         "file": "11_Numerical_Differentiation_2025.pdf",
-        "location": "Sayfa 8"
+        "location": "Sayfa 8, 11–13"
       },
-      "isNew": false,
-      "period": "final"
+      "isNew": true,
+      "period": "final",
+      "revision": "slides-v2"
     },
     {
       "id": "cse317-ex-060",
@@ -3412,15 +3560,44 @@ window.COURSE_DATA.cse317 = {
       "id": "cse317-ex-041",
       "topic": "11. hafta · Numerical Differentiation, Richardson & Euler",
       "type": "numeric",
-      "question": "Approximate $f''(0)$ for $f(x) = e^x$ using the $O(h^2)$ central second-derivative formula with $h = 0.1$ (rounded to 4 decimal places).",
-      "correctAnswer": "1.0008",
-      "explanationTr": "$f''(0) \\approx \\frac{e^{0.1} - 2e^0 + e^{-0.1}}{0.01} = \\frac{1.10517092 - 2 + 0.90483742}{0.01} = 1.000834 \\approx 1.0008$.",
+      "question": "Approximate $f''(2)$ with $h=0.1$ using the three values $12.703199,14.778112,17.148957$ at $1.9,2,2.1$. Give four decimal places.",
+      "correctAnswer": "29.5932",
+      "explanationTr": "$(17.148957-2(14.778112)+12.703199)/0.01=29.5932$.",
       "source": {
         "file": "11_Numerical_Differentiation_2025.pdf",
-        "location": "Sayfa 19–21"
+        "location": "Sayfa 11, 19–21"
       },
-      "isNew": false,
-      "period": "final"
+      "isNew": true,
+      "period": "final",
+      "revision": "slides-v2"
+    },
+    {
+      "id": "cse317-ex-073",
+      "topic": "11. hafta · Numerical Differentiation, Richardson & Euler",
+      "type": "short",
+      "question": "In the $O(h^4)$ central formula for $f''(x)$, what is the weight of $f(x)$ including the denominator?",
+      "correctAnswer": "$-30/(12h^2)$",
+      "explanationTr": "Beş düğümün katsayıları $-1,16,-30,16,-1$. Ortadaki terim için $-30/(12h^2)$ kullanılır.",
+      "isNew": true,
+      "period": "final",
+      "source": {
+        "file": "11_Numerical_Differentiation_2025.pdf",
+        "location": "Sayfa 22–25"
+      }
+    },
+    {
+      "id": "cse317-ex-074",
+      "topic": "11. hafta · Numerical Differentiation, Richardson & Euler",
+      "type": "short",
+      "question": "In the fourth-order central formulas, compare the weights of $f(x)$ for the third and fourth derivatives.",
+      "correctAnswer": "$0,\\ 56/(6h^4)$",
+      "explanationTr": "Üçüncü türevde karşılıklı katsayılar ters işaretli ve merkez katsayısı sıfırdır. Dördüncü türevde merkez terimi $56f(x)/(6h^4)$ olur.",
+      "isNew": true,
+      "period": "final",
+      "source": {
+        "file": "11_Numerical_Differentiation_2025.pdf",
+        "location": "Sayfa 23"
+      }
     },
     {
       "id": "cse317-ex-062",
@@ -3448,7 +3625,7 @@ window.COURSE_DATA.cse317 = {
         "$O(h^4)$"
       ],
       "correctAnswer": 1,
-      "explanationTr": "Ders notundaki türetmeye göre hata terimi $\\frac{h^2}{6}f^{(3)}(\\xi)$ olduğundan formül $O(h^2)$ mertebesindedir.",
+      "explanationTr": "Ağırlıklarla sabit ve ikinci türev terimleri yok olur. Üçüncü türev terimi $h$ ile bölündükten sonra $h^2$ içerir. Hata mertebesi $O(h^2)$ olur. S. 30’daki Taylor açılımıyla $f'(x_0)-D=h^2 f^{(3)}(\\xi)/3$ elde edilir. S. 34’teki $1/6$ katsayısı bu ağırlıklarla uyuşmaz.",
       "optionExplanationsTr": [
         "$O(h)$ iki noktalı forward/backward difference formülünün mertebesidir.",
         null,
@@ -3457,7 +3634,7 @@ window.COURSE_DATA.cse317 = {
       ],
       "source": {
         "file": "11_Numerical_Differentiation_2025.pdf",
-        "location": "Sayfa 34"
+        "location": "Sayfa 4–5, 9–10, 14, 22, 30–34, 37"
       },
       "isNew": false,
       "period": "final"
@@ -3466,29 +3643,31 @@ window.COURSE_DATA.cse317 = {
       "id": "cse317-ex-042",
       "topic": "11. hafta · Numerical Differentiation, Richardson & Euler",
       "type": "numeric",
-      "question": "Given $O(h^2)$ derivative approximations $D_0(h) = 1.0017$ and $D_0(2h) = 1.0067$, apply Richardson extrapolation to obtain the $O(h^4)$ estimate (rounded to 4 decimal places).",
-      "correctAnswer": "1.0000",
-      "explanationTr": "$\\frac{4D_0(h) - D_0(2h)}{3} = \\frac{4(1.0017) - 1.0067}{3} = \\frac{4.0068 - 1.0067}{3} = \\frac{3.0001}{3} \\approx 1.0000$.",
+      "question": "Use the printed $D_0(h)=-0.717344150$ and $D_0(2h)=-0.717308275$ to obtain the Richardson estimate to nine decimal places.",
+      "correctAnswer": "-0.717356108",
+      "explanationTr": "$(4D_0(h)-D_0(2h))/3=(-2.869376600+0.717308275)/3\\approx-0.717356108$.",
       "source": {
         "file": "11_Numerical_Differentiation_2025.pdf",
-        "location": "Sayfa 37, 40"
+        "location": "Sayfa 37–40"
       },
-      "isNew": false,
-      "period": "final"
+      "isNew": true,
+      "period": "final",
+      "revision": "slides-v2"
     },
     {
       "id": "cse317-ex-043",
       "topic": "11. hafta · Numerical Differentiation, Richardson & Euler",
       "type": "short",
-      "question": "Apply Euler's method with $h = 0.2$ to the IVP $y' = y + t$, $y(0) = 1$, to compute $y_1$ and $y_2$.",
-      "correctAnswer": "$y_1 = 1.20, y_2 = 1.48$",
-      "explanationTr": "$y_1 = y_0 + 0.2(y_0 + t_0) = 1 + 0.2(1+0) = 1.20$. $y_2 = y_1 + 0.2(y_1 + t_1) = 1.20 + 0.2(1.20+0.20) = 1.48$.",
+      "question": "Apply Euler's method with $h=0.1$ to $y'=3y+3t$, $y(0)=1$. Give the first two approximations.",
+      "correctAnswer": "$1.30, 1.72$",
+      "explanationTr": "$y_1=1+0.3(1+0)=1.3$. İkinci adımda $t_1=0.1$ kullanılır ve $y_2=1.3+0.3(1.3+0.1)=1.72$.",
       "source": {
         "file": "11_Numerical_Differentiation_2025.pdf",
-        "location": "Sayfa 42–43"
+        "location": "Sayfa 42–46"
       },
-      "isNew": false,
-      "period": "final"
+      "isNew": true,
+      "period": "final",
+      "revision": "slides-v2"
     },
     {
       "id": "cse317-ex-063",
@@ -3552,11 +3731,25 @@ window.COURSE_DATA.cse317 = {
       "explanationTr": "Simpson hata terimi $-h^5 f^{(4)}(c)/90$ olduğundan dördüncü türev kullanılır.",
       "source": {
         "file": "12_Numerical_Integration_2025.pdf",
-        "location": "Sayfa 28–30"
+        "location": "Sayfa 30"
       },
       "isNew": true,
       "period": "final",
       "topic": "12. hafta · Numerical Integration & Composite Rules"
+    },
+    {
+      "id": "cse317-ex-075",
+      "topic": "12. hafta · Numerical Integration & Composite Rules",
+      "type": "short",
+      "question": "List the weights of the closed $M=4$ rule after factoring out $2h/45$.",
+      "correctAnswer": "$7,32,12,32,7$",
+      "explanationTr": "Beş düğümde iki uç 7, komşuları 32 ve merkez 12 ağırlığını alır.",
+      "isNew": true,
+      "period": "final",
+      "source": {
+        "file": "12_Numerical_Integration_2025.pdf",
+        "location": "Sayfa 31, 36"
+      }
     },
     {
       "id": "cse317-ex-065",
@@ -3566,7 +3759,7 @@ window.COURSE_DATA.cse317 = {
       "explanationTr": "Uçlar dışarıda kalır. İç düğümlerin ağırlıkları $2f_0-f_1+2f_2$ ifadesinden okunur.",
       "source": {
         "file": "12_Numerical_Integration_2025.pdf",
-        "location": "Sayfa 32–33"
+        "location": "Sayfa 33"
       },
       "isNew": true,
       "period": "final",
@@ -3590,55 +3783,58 @@ window.COURSE_DATA.cse317 = {
       "id": "cse317-ex-048",
       "topic": "12. hafta · Numerical Integration & Composite Rules",
       "type": "numeric",
-      "question": "Use Composite Simpson's rule with 4 subintervals ($2N = 4$, $h = 1$) to evaluate $\\int_0^4 x^2\\,dx$ (rounded to 4 decimal places).",
-      "correctAnswer": "21.3333",
-      "explanationTr": "$S(f,1) = \\frac{1}{3}[f(0)+f(4)+2f(2)+4(f(1)+f(3))] = \\frac{1}{3}[0+16+8+4(1+9)] = \\frac{64}{3} \\approx 21.3333$.",
+      "question": "Apply composite Simpson with four equal subintervals to $\\int_0^4 2/(x^2+4)\\,dx$. Round to four decimal places.",
+      "correctAnswer": "1.1051",
+      "explanationTr": "$h=1$. Ağırlıklar $1,4,2,4,1$ olur. $[1/2+4(2/5)+2(1/4)+4(2/13)+1/10]/3=431/390\\approx1.1051$.",
       "source": {
         "file": "12_Numerical_Integration_2025.pdf",
-        "location": "Sayfa 46–48, 54"
+        "location": "Sayfa 46–49, 54"
       },
-      "isNew": false,
-      "period": "final"
+      "isNew": true,
+      "period": "final",
+      "revision": "slides-v2"
     },
     {
       "id": "cse317-ex-047",
       "topic": "13. hafta · Romberg Integration, Eigenvalues & Power Methods",
       "type": "numeric",
-      "question": "In Romberg integration, if the Composite Trapezoidal estimates are $R_{1,1} = 1.5000$ ($n=1$) and $R_{2,1} = 1.2000$ ($n=2$), compute $R_{2,2}$ rounded to 4 decimal places.",
-      "correctAnswer": "1.1000",
-      "explanationTr": "$R_{2,2} = \\frac{4R_{2,1} - R_{1,1}}{3} = \\frac{4(1.2000) - 1.5000}{3} = \\frac{3.3000}{3} = 1.1000$.",
+      "question": "For $R_{1,1}=1.2000$ and $R_{2,1}=1.1000$, compute $R_{2,2}$ by Romberg extrapolation to four decimal places.",
+      "correctAnswer": "1.0667",
+      "explanationTr": "$R_{2,2}=(4(1.1)-1.2)/3=16/15\\approx1.0667$.",
       "source": {
         "file": "13_Eigenvalue_Problem_2025.pdf",
-        "location": "Sayfa 4–5"
+        "location": "Sayfa 4–8"
       },
-      "isNew": false,
-      "period": "final"
+      "isNew": true,
+      "period": "final",
+      "revision": "slides-v2"
     },
     {
       "id": "cse317-ex-049",
       "topic": "13. hafta · Romberg Integration, Eigenvalues & Power Methods",
       "type": "mcq",
-      "question": "For $A = \\begin{bmatrix} 5 & 1 & -1 \\\\ 0 & 2 & 1 \\\\ 1 & 0 & -4 \\end{bmatrix}$, which Gershgorin disk is isolated from the other two, guaranteeing exactly one eigenvalue inside it?",
+      "question": "Which Gershgorin disk of $A=\\begin{bmatrix}4&1&1\\\\0&2&1\\\\-2&0&9\\end{bmatrix}$ is disjoint from both others?",
       "options": [
-        "All three disks overlap",
-        "$R_1: |z - 5| \\le 2$ only",
-        "$R_2: |z - 2| \\le 1$ only",
-        "$R_3: |z + 4| \\le 1$"
+        "None",
+        "$|z-4|\\le2$",
+        "$|z-2|\\le1$",
+        "$|z-9|\\le2$"
       ],
       "correctAnswer": 3,
-      "explanationTr": "Diskler: $R_1: |z-5| \\le 2$ (reel eksende $[3,7]$), $R_2: |z-2| \\le 1$ ($[1,3]$ — $R_1$ ile $z=3$ noktasında değer!), $R_3: |z+4| \\le 1$ ($[-5,-3]$). $R_3$ diğer ikisinden tamamen ayrıktır ve tam olarak 1 özdeğer içerir.",
+      "explanationTr": "Merkezler $4,2,9$ ve yarıçaplar $2,1,2$. İlk iki disk kesişir. Üçüncü diskin diğer merkezlerden uzaklıkları $5>4$ ve $7>3$ olduğu için bu diskte tek özdeğer vardır.",
       "optionExplanationsTr": [
-        "$R_3$ ($[-5,-3]$) pozitif eksendeki $R_1$ ve $R_2$ ile hiç kesişmez.",
-        "$R_1$ ($[3,7]$) ve $R_2$ ($[1,3]$) $z=3$ noktasında kesişir.",
-        "$R_2$ ($[1,3]$) $R_1$ ile $z=3$ noktasında temas halindedir.",
+        "Üçüncü disk ayrık kalır.",
+        "İkinci diskle kesişir.",
+        "İlk diskle kesişir.",
         null
       ],
       "source": {
         "file": "13_Eigenvalue_Problem_2025.pdf",
-        "location": "Sayfa 22–24"
+        "location": "Sayfa 22–25"
       },
-      "isNew": false,
-      "period": "final"
+      "isNew": true,
+      "period": "final",
+      "revision": "slides-v2"
     },
     {
       "id": "cse317-ex-067",
@@ -3662,7 +3858,7 @@ window.COURSE_DATA.cse317 = {
       "explanationTr": "$Ax_0=(9,7)^T$ ve Öklid normu $\\sqrt{81+49}=\\sqrt{130}$ olduğundan bu vektörü normuna böl.",
       "source": {
         "file": "13_Eigenvalue_Problem_2025.pdf",
-        "location": "Sayfa 36–41"
+        "location": "Sayfa 36–39"
       },
       "isNew": true,
       "period": "final",
@@ -3672,20 +3868,21 @@ window.COURSE_DATA.cse317 = {
       "id": "cse317-ex-050",
       "topic": "13. hafta · Romberg Integration, Eigenvalues & Power Methods",
       "type": "short",
-      "question": "Perform one iteration of the Power Method with normalized vectors on $A = \\begin{bmatrix} 4 & 1 \\\\ 2 & 3 \\end{bmatrix}$ starting with $x_0 = [1, 0]^T$. State the eigenvalue estimate $\\rho_1$ and normalized vector $x_1$.",
-      "correctAnswer": "$\\rho_1 = 4, x_1 = [1, 0.5]^T$",
-      "explanationTr": "$y_1 = Ax_0 = [4, 2]^T$. Mutlak değeri en büyük bileşen $\\rho_1 = 4$ olduğundan $x_1 = \\frac{1}{4}[4, 2]^T = [1, 0.5]^T$ elde edilir.",
+      "question": "For $A=\\begin{bmatrix}9&7\\\\7&9\\end{bmatrix}$ and $x_0=(1,0)^T$, give the first signed scale and normalized vector in the max-component power method.",
+      "correctAnswer": "$\\rho_1=9,\\ x_1=(1,7/9)^T$",
+      "explanationTr": "$Ax_0=(9,7)^T$ olduğundan mutlak değeri büyük olan ilk bileşen seçilir. Vektörün tamamını 9’a böl.",
       "source": {
         "file": "13_Eigenvalue_Problem_2025.pdf",
         "location": "Sayfa 42–45"
       },
-      "isNew": false,
-      "period": "final"
+      "isNew": true,
+      "period": "final",
+      "revision": "slides-v2"
     },
     {
       "id": "cse317-ex-069",
       "type": "numeric",
-      "question": "Use $Ay=x_0$ with $A=\\begin{bmatrix}9&7\\\\7&9\\end{bmatrix}$ and $x_0=(1,0)^T$. What is the first inverse power eigenvalue estimate? Round to four decimal places.",
+      "question": "Use $Ay=x_0$ with $A=\\begin{bmatrix}9&7\\\\7&9\\end{bmatrix}$ and $x_0=(1,0)^T$. With signed max-component normalization, what is the first inverse power eigenvalue estimate? Round to four decimal places.",
       "correctAnswer": "3.5556",
       "explanationTr": "$y=(9,-7)^T/32$ ve $\\rho_1=9/32$ olduğundan tahmin $1/\\rho_1=32/9\\approx3.5556$ olur.",
       "source": {
@@ -3694,7 +3891,8 @@ window.COURSE_DATA.cse317 = {
       },
       "isNew": true,
       "period": "final",
-      "topic": "13. hafta · Romberg Integration, Eigenvalues & Power Methods"
+      "topic": "13. hafta · Romberg Integration, Eigenvalues & Power Methods",
+      "revision": "slides-v2"
     },
     {
       "id": "cse317-ex-054",
@@ -3723,18 +3921,33 @@ window.COURSE_DATA.cse317 = {
       "period": "final"
     },
     {
+      "id": "cse317-ex-076",
+      "topic": "14. hafta · Inverse Power, Aitken, Symmetric Matrices & Rayleigh",
+      "type": "short",
+      "question": "For $q=12$ the first shifted solve returns $(-0.075,-0.175)^T$. Estimate the eigenvalue to four decimal places.",
+      "correctAnswer": "$17.7143$",
+      "explanationTr": "İşaretli ölçek $-0.175$ olur. $12-1/(-0.175)\\approx17.7143$ bulunur.",
+      "isNew": true,
+      "period": "final",
+      "source": {
+        "file": "14_Symmetric_Eigenvalue_Problem_2025.pdf",
+        "location": "Sayfa 10–12"
+      }
+    },
+    {
       "id": "cse317-ex-052",
       "topic": "14. hafta · Inverse Power, Aitken, Symmetric Matrices & Rayleigh",
       "type": "short",
-      "question": "Apply one step of Aitken's $\\Delta^2$ acceleration process to the consecutive eigenvalue estimates $r_1 = 8$, $r_2 = 6$, and $r_3 = 5$ to compute $s_1$.",
-      "correctAnswer": "4",
-      "explanationTr": "Formül: $s_1 = \\frac{r_1 r_3 - r_2^2}{r_3 - 2r_2 + r_1} = \\frac{8 \\cdot 5 - 6^2}{5 - 2(6) + 8} = \\frac{40 - 36}{1} = 4$.",
+      "question": "Apply Aitken's $\\Delta^2$ process to $10,7.2,6.5$. Give six decimal places.",
+      "correctAnswer": "$6.266667$",
+      "explanationTr": "$(10(6.5)-7.2^2)/(6.5-2(7.2)+10)=13.16/2.1\\approx6.266667$.",
       "source": {
         "file": "14_Symmetric_Eigenvalue_Problem_2025.pdf",
-        "location": "Sayfa 16, 18"
+        "location": "Sayfa 16–18"
       },
       "isNew": true,
-      "period": "final"
+      "period": "final",
+      "revision": "slides-v2"
     },
     {
       "id": "cse317-ex-051",
@@ -3780,15 +3993,16 @@ window.COURSE_DATA.cse317 = {
       "id": "cse317-ex-053",
       "topic": "14. hafta · Inverse Power, Aitken, Symmetric Matrices & Rayleigh",
       "type": "short",
-      "question": "Compute the Rayleigh quotient $r(x) = \\frac{x^T A x}{x^T x}$ for the symmetric matrix $A = \\begin{bmatrix} 5 & 2 \\\\ 2 & 2 \\end{bmatrix}$ and the vector $x = [1, 2]^T$. Give your answer as a decimal.",
-      "correctAnswer": "4.2",
-      "explanationTr": "$Ax = \\begin{bmatrix} 5(1)+2(2) \\\\ 2(1)+2(2) \\end{bmatrix} = \\begin{bmatrix} 9 \\\\ 6 \\end{bmatrix}$. Pay: $x^T Ax = 1(9) + 2(6) = 21$. Payda: $x^T x = 1^2 + 2^2 = 5$. Dolayısıyla $r(x) = \\frac{21}{5} = 4.2$.",
+      "question": "Compute the initial Rayleigh quotient for $A=\\begin{bmatrix}3/2&1/2\\\\1/2&3/2\\end{bmatrix}$ and $x=(0,1)^T$.",
+      "correctAnswer": "$3/2$",
+      "explanationTr": "$Ax=(1/2,3/2)^T$, $x^TAx=3/2$ ve $x^Tx=1$. Oran $3/2$ olur.",
       "source": {
         "file": "14_Symmetric_Eigenvalue_Problem_2025.pdf",
-        "location": "Sayfa 33–34"
+        "location": "Sayfa 33–36"
       },
       "isNew": true,
-      "period": "final"
+      "period": "final",
+      "revision": "slides-v2"
     },
     {
       "id": "cse317-ex-071",
@@ -3798,7 +4012,7 @@ window.COURSE_DATA.cse317 = {
       "explanationTr": "Önce eski Rayleigh değeri ile kaydırılmış sistem çözülür. Ardından $y^{(k)}$ birim uzunluğa getirilir.",
       "source": {
         "file": "14_Symmetric_Eigenvalue_Problem_2025.pdf",
-        "location": "Sayfa 33–35"
+        "location": "Sayfa 35"
       },
       "isNew": true,
       "period": "final",
@@ -3827,7 +4041,7 @@ window.COURSE_DATA.cse317 = {
               "points": 6,
               "source": {
                 "file": "07_Interpolation_Approximation_2026.pdf",
-                "location": "Sayfa 60, 63–64"
+                "location": "Sayfa 60, 62–64"
               },
               "id": "cse317-e1-w09-a"
             },
@@ -3839,7 +4053,7 @@ window.COURSE_DATA.cse317 = {
               "points": 8,
               "source": {
                 "file": "07_Interpolation_Approximation_2026.pdf",
-                "location": "Sayfa 62–64"
+                "location": "Sayfa 60–64"
               },
               "id": "cse317-e1-w09-b"
             },
@@ -3866,103 +4080,103 @@ window.COURSE_DATA.cse317 = {
         {
           "id": "cse317-e1-q04",
           "type": "multipart",
-          "topic": "Root-Finding: Newton-Raphson",
+          "topic": "Newton-Raphson & Convergence",
           "points": 20,
-          "stem": "Consider the nonlinear equation $f(x) = x^3 - 2x - 5 = 0$ on the interval $[2, 3]$.",
+          "stem": "Approximate $\\sqrt5$ by solving $f(x)=x^2-5=0$ with $p_0=2.5$. Keep full precision and report iterates to nine decimal places.",
           "parts": [
             {
               "label": "a",
-              "question": "Show that $f(x)=0$ has a unique root on $[2, 3]$ and verify that $p_0 = 3$ satisfies the practical sufficient condition for Newton-Raphson convergence.",
-              "answer": "Unique root exists since $f(2)=-1<0$, $f(3)=16>0$, $f'(x)=3x^2-2>0$; $f(3)f''(3)=16\\cdot 18=288>0$.",
-              "solutionTr": "$f$ sürekli olup $f(2) = -1 < 0$ ve $f(3) = 16 > 0$ olduğundan IVT gereği $[2,3]$'te en az bir kök vardır. Ayrıca $[2,3]$'te $f'(x)=3x^2-2 \\ge 10 > 0$ (strictly increasing) olduğu için kök tektir. $f''(x)=6x \\ge 12 > 0$ ($\\ne 0$) ve $f(3)f''(3) = 16 \\cdot 18 = 288 > 0$ olduğundan yeterli yakınsaklık koşulu sağlanır.",
+              "question": "Derive the Newton recurrence and evaluate the starting sign test.",
+              "answer": "$p_{k+1}=(p_k^2+5)/(2p_k)$, $f(p_0)f''(p_0)=2.5>0$.",
+              "solutionTr": "$f'(x)=2x$ ile Newton formülünde ortak payda al. $f(2.5)=1.25$ ve $f''=2$ olduğundan işaret koşulu sağlanır.",
               "points": 6,
               "source": {
                 "file": "10_Root_finding_2025.pdf",
-                "location": "Sayfa 8, 31"
+                "location": "Sayfa 28–33"
               },
               "id": "cse317-e1-q04-a"
             },
             {
               "label": "b",
-              "question": "Perform 3 iterations of the Newton-Raphson method starting with $p_0 = 3$, rounding each iterate to 6 decimal places.",
-              "answer": "$p_1 = 2.360000, \\; p_2 = 2.127197, \\; p_3 = 2.095136$",
-              "solutionTr": "Newton-Raphson formülü: $p_{k+1} = p_k - \\frac{p_k^3 - 2p_k - 5}{3p_k^2 - 2}$. Her adım altı ondalığa yuvarlanır. $p_1 = 2.360000$, $p_2 = 2.127197$, $p_3 = 2.095136$.",
+              "question": "Compute $p_1,p_2,p_3$ and $p_4$.",
+              "answer": "$2.250000000,\\ 2.236111111,\\ 2.236067978,\\ 2.236067977$.",
+              "solutionTr": "İlk adım $11.25/5=2.25$, ikincisi $161/72$. Kesirleri koruyunca $p_3=2.2360679779158\\ldots$, $p_4=2.2360679774998\\ldots$ olur. S. 33’te son iki değer aynı basılmıştır.",
               "points": 8,
               "source": {
                 "file": "10_Root_finding_2025.pdf",
-                "location": "Sayfa 32–33"
+                "location": "Sayfa 32–34"
               },
               "id": "cse317-e1-q04-b"
             },
             {
               "label": "c",
-              "question": "State the order of convergence $R$ at this simple root and compute the theoretical asymptotic error constant $A$ (rounded to 4 decimal places) using $p \\approx 2.094551$.",
-              "answer": "$R = 2$ (quadratic), $A = 0.5630$",
-              "solutionTr": "Basit kökte yakınsama quadratic olduğu için $R=2$. $p=2.094551$ ile $A=|6p|/(2|3p^2-2|)\\approx0.56297912$ bulunur. Dört ondalıkla sonuç $0.5630$ olur.",
+              "question": "Determine the convergence order and the asymptotic error constant at the positive root.",
+              "answer": "$R=2,\\ A=1/(2\\sqrt5)$.",
+              "solutionTr": "Kökte $f'=2\\sqrt5\\ne0$ ve $f''=2$. Basit kök için $A=2/(4\\sqrt5)$ bulunur.",
               "points": 6,
               "source": {
                 "file": "10_Root_finding_2025.pdf",
-                "location": "Sayfa 41"
+                "location": "Sayfa 32, 41"
               },
               "id": "cse317-e1-q04-c"
             }
           ],
           "source": {
             "file": "10_Root_finding_2025.pdf",
-            "location": "Sayfa 8, 31–41"
+            "location": "Sayfa 28–34, 41"
           },
-          "isNew": false,
+          "isNew": true,
           "period": "final"
         },
         {
           "id": "cse317-e1-q05",
           "type": "multipart",
-          "topic": "Composite Numerical Integration",
+          "topic": "Composite Quadrature",
           "points": 20,
-          "stem": "Consider the definite integral $I = \\int_0^2 \\frac{1}{x+1}\\,dx$. Keep full precision until reporting each result.",
+          "stem": "Approximate $I=\\int_0^4 2/(x^2+4)\\,dx$. Keep full precision until the end. Report decimals to six places.",
           "parts": [
             {
               "label": "a",
-              "question": "Approximate $I$ using the Composite Trapezoidal rule with $N = 2$ subintervals ($h = 1$), rounded to 4 decimal places.",
-              "answer": "$T(f, 1) = 1.1667$",
-              "solutionTr": "Düğümler $x_0=0, x_1=1, x_2=2$. Formül: $T(f,1) = \\frac{1}{2}[f(0) + f(2) + 2f(1)] = \\frac{1}{2}[1 + \\frac{1}{3} + 2(\\frac{1}{2})] = \\frac{7}{6} \\approx 1.1667$.",
+              "question": "Use two equal panels for the composite midpoint rule.",
+              "answer": "$M=72/65\\approx1.107692$.",
+              "solutionTr": "Orta noktalar 1 ve 3, genişlik 2. $2(2/5+2/13)=72/65$ çıkar. S. 56’daki $1.0770$ tablo değerini kullanma.",
               "points": 6,
               "source": {
                 "file": "12_Numerical_Integration_2025.pdf",
-                "location": "Sayfa 44–45"
+                "location": "Sayfa 42–43, 49–50"
               },
               "id": "cse317-e1-q05-a"
             },
             {
               "label": "b",
-              "question": "Approximate $I$ using the Composite Simpson's rule with $2N = 4$ subintervals ($h = 0.5$), rounded to 4 decimal places.",
-              "answer": "$S(f, 0.5) = 1.1000$",
-              "solutionTr": "Düğümler $x_0=0, x_1=0.5, x_2=1, x_3=1.5, x_4=2$. Formül: $S(f,0.5) = \\frac{0.5}{3}[f(0)+f(2)+2f(1)+4(f(0.5)+f(1.5))] = \\frac{1}{6}[1 + \\frac{1}{3} + 1 + 4(\\frac{2}{3} + \\frac{2}{5})] = 1.1000$.",
+              "question": "Use four equal subintervals for both composite trapezoidal and composite Simpson rules.",
+              "answer": "$T=287/260\\approx1.103846$, $S=431/390\\approx1.105128$.",
+              "solutionTr": "$h=1$. $T=(1/2+1/10)/2+2/5+1/4+2/13$. Simpson için aynı beş değere sırasıyla $1,4,2,4,1$ ağırlıklarını verip 3’e böl.",
               "points": 8,
               "source": {
                 "file": "12_Numerical_Integration_2025.pdf",
-                "location": "Sayfa 46–48, 54"
+                "location": "Sayfa 44–49, 52, 54"
               },
               "id": "cse317-e1-q05-b"
             },
             {
               "label": "c",
-              "question": "Compute the exact value $I = \\ln 3$ and compare the absolute errors of parts (a) and (b) (rounded to 4 decimal places).",
-              "answer": "$I = 1.0986$; $|I - T| = 0.0681$, $|I - S| = 0.0014$",
-              "solutionTr": "Tam değer $I = \\ln(x+1)|_0^2 = \\ln 3 \\approx 1.098612$. Trapezoidal hatası $|1.098612 - 1.166667| = 0.0681$, Simpson hatası $|1.098612 - 1.100000| = 0.0014$ bulunur. $O(h^4)$ hata mertebesi nedeniyle Composite Simpson belirgin şekilde daha doğrudur.",
+              "question": "Use $I=\\arctan 2$ to compare the three absolute errors. Which estimate is closest?",
+              "answer": "$E_M=0.000544,\\ E_T=0.003303,\\ E_S=0.002021$. Midpoint.",
+              "solutionTr": "$I=1.1071487178\\ldots$ ile her kesrin farkının mutlak değerini al. İki panelli Midpoint bu örnekte en küçük hatayı verir.",
               "points": 6,
               "source": {
                 "file": "12_Numerical_Integration_2025.pdf",
-                "location": "Sayfa 56"
+                "location": "Sayfa 49, 56"
               },
               "id": "cse317-e1-q05-c"
             }
           ],
           "source": {
             "file": "12_Numerical_Integration_2025.pdf",
-            "location": "Sayfa 44–56"
+            "location": "Sayfa 41–56"
           },
-          "isNew": false,
+          "isNew": true,
           "period": "final"
         },
         {
@@ -4079,103 +4293,103 @@ window.COURSE_DATA.cse317 = {
         {
           "id": "cse317-e2-q04",
           "type": "multipart",
-          "topic": "Root-Finding: Bisection Method",
+          "topic": "Bisection & Error Bound",
           "points": 20,
-          "stem": "Consider the nonlinear equation $f(x) = e^x - 3x = 0$ on the interval $[0, 1]$.",
+          "stem": "Let $f(x)=\\sqrt{x}-\\cos x$ on $[0,1]$. Use $p_1$ for the first midpoint.",
           "parts": [
             {
               "label": "a",
-              "question": "Show that $f(x) = 0$ has a unique root on $[0, 1]$.",
-              "answer": "$f(0) = 1 > 0$, $f(1) = e - 3 \\approx -0.2817 < 0$, and $f'(x) = e^x - 3 < 0$ on $[0, 1]$.",
-              "solutionTr": "$f$ sürekli olup $f(0) = 1 > 0$ ve $f(1) = e - 3 \\approx -0.28172 < 0$ olduğundan IVT gereği $[0,1]$ aralığında en az bir kök vardır. Ayrıca $[0,1]$'de $e^x \\le e \\approx 2.71828 < 3$ olduğundan $f'(x) = e^x - 3 < 0$ (strictly decreasing); dolayısıyla kök tektir.",
+              "question": "Prove that exactly one root exists.",
+              "answer": "$f(0)=-1$, $f(1)=1-\\cos 1>0$, and $f$ is strictly increasing.",
+              "solutionTr": "Süreklilik ve işaret değişimi kök verir. Açık aralıkta $1/(2\\sqrt{x})+\\sin x>0$ olduğu için ikinci kök olamaz.",
               "points": 5,
               "source": {
                 "file": "10_Root_finding_2025.pdf",
-                "location": "Sayfa 8, 12"
+                "location": "Sayfa 7–8, 20–21"
               },
               "id": "cse317-e2-q04-a"
             },
             {
               "label": "b",
-              "question": "Perform 3 iterations of the Bisection method starting from $[a_1, b_1] = [0, 1]$ to obtain $p_1, p_2, p_3$ (report function signs and values to 4 decimal places).",
-              "answer": "$p_1 = 0.500, \\; p_2 = 0.750, \\; p_3 = 0.625$",
-              "solutionTr": "1. iterasyon: $[0.0, 1.0]$, $p_1 = 0.500$, $f(p_1) = 0.1487$ ($>0$; $f(a_1)=1.0000>0$ ve $f(b_1)=-0.2817<0$ olduğundan yeni aralık $[0.5, 1.0]$). 2. iterasyon: $[0.5, 1.0]$, $p_2 = 0.750$, $f(p_2) = -0.1330$ ($<0$ olduğundan yeni aralık $[0.5, 0.75]$). 3. iterasyon: $[0.5, 0.75]$, $p_3 = 0.625$ ($f(p_3) = -0.0068$).",
+              "question": "Compute the first three midpoints and the bracket after each step.",
+              "answer": "$0.5,\\ 0.75,\\ 0.625$. Brackets $[0.5,1]$, $[0.5,0.75]$, $[0.625,0.75]$.",
+              "solutionTr": "Orta noktalardaki işaretler sırasıyla eksi, artı, eksidir. Her adımda zıt işaretli uçları koru.",
               "points": 9,
               "source": {
                 "file": "10_Root_finding_2025.pdf",
-                "location": "Sayfa 17–23"
+                "location": "Sayfa 15–23"
               },
               "id": "cse317-e2-q04-b"
             },
             {
               "label": "c",
-              "question": "Using the course error bound $|p - p_n| \\le \\frac{b - a}{2^{n+1}}$, find the minimum integer $n$ needed to guarantee accuracy strictly better than $10^{-3}$ on $[0, 1]$.",
-              "answer": "$n = 9$",
-              "solutionTr": "$\\frac{1-0}{2^{n+1}} < 10^{-3} \\implies 2^{n+1} > 1000 \\implies n + 1 > \\frac{\\ln 1000}{\\ln 2} \\approx 9.9658 \\implies n > 8.9658$. Dolayısıyla en az $n = 9$ iterasyon gereklidir.",
+              "question": "How many midpoint evaluations guarantee an error below $10^{-3}$ by the interval bound? Also give the index used on slide 26.",
+              "answer": "10 evaluations, slide index $n=9$.",
+              "solutionTr": "İlk orta noktanın sınırı $1/2$. $2^{-9}>0.001$ ve $2^{-10}<0.001$ olduğundan on orta nokta gerekir. S. 26’nın üssü $n+1$ olduğu için $n=9$.",
               "points": 6,
               "source": {
                 "file": "10_Root_finding_2025.pdf",
-                "location": "Sayfa 24–26"
+                "location": "Sayfa 17–19, 24–26"
               },
               "id": "cse317-e2-q04-c"
             }
           ],
           "source": {
             "file": "10_Root_finding_2025.pdf",
-            "location": "Sayfa 8, 17–26"
+            "location": "Sayfa 7–8, 14–26"
           },
-          "isNew": false,
+          "isNew": true,
           "period": "final"
         },
         {
           "id": "cse317-e2-q05",
           "type": "multipart",
-          "topic": "Numerical Differentiation & Richardson Extrapolation",
+          "topic": "Central Differences & Richardson",
           "points": 20,
-          "stem": "Consider the function $f(x) = e^{2x}$ at $x = 0$, whose exact first derivative is $f'(0) = 2$. Keep full precision until reporting each result.",
+          "stem": "Estimate the derivative of $f(x)=\\cos x$ at $x=0.8$ radians with $h=0.01$. Use full precision for cosine values. Round derivative estimates to nine decimal places.",
           "parts": [
             {
               "label": "a",
-              "question": "Compute the $O(h^2)$ central difference approximations $D_0(2h)$ and $D_0(h)$ for $h = 0.05$ (i.e., step sizes $0.10$ and $0.05$), rounded to 6 decimal places.",
-              "answer": "$D_0(0.10) = 2.013360, \\quad D_0(0.05) = 2.003335$",
-              "solutionTr": "$D_0(0.10) = \\frac{e^{0.2} - e^{-0.2}}{0.20} = 2.013360$. $D_0(0.05) = \\frac{e^{0.1} - e^{-0.1}}{0.10} = 2.003335$.",
+              "question": "Evaluate the central estimates $D_0(h)$ and $D_0(2h)$.",
+              "answer": "$-0.717344135,\\ -0.717308268$.",
+              "solutionTr": "İlkinde $\\cos(0.81)-\\cos(0.79)$ farkını $0.02$ ile, ikincide $\\cos(0.82)-\\cos(0.78)$ farkını $0.04$ ile böl. S. 38’de kosinüsler önceden yuvarlanmıştır.",
               "points": 8,
               "source": {
                 "file": "11_Numerical_Differentiation_2025.pdf",
-                "location": "Sayfa 8, 36–38"
+                "location": "Sayfa 8, 26–28, 38"
               },
               "id": "cse317-e2-q05-a"
             },
             {
               "label": "b",
-              "question": "Apply Richardson extrapolation $\\frac{4D_0(h) - D_0(2h)}{3}$ to obtain an $O(h^4)$ approximation to $f'(0)$ (rounded to 6 decimal places).",
-              "answer": "$D_1(0.05) = 1.999993$",
-              "solutionTr": "Tam hassasiyetteki merkezî farklar kullanılır. $(4D_0(h)-D_0(2h))/3\\approx1.9999933254$ olduğundan altı ondalıkla sonuç $1.999993$ olur.",
+              "question": "Eliminate the leading error term and compute $D_1(h)$.",
+              "answer": "$D_1=(4D_0(h)-D_0(2h))/3\\approx-0.717356091$.",
+              "solutionTr": "Adım iki katına çıkınca $h^2$ terimi dört katına çıkar. İlk tahmini 4 ile çarpıp ikinciyi çıkar ve 3’e böl.",
               "points": 6,
               "source": {
                 "file": "11_Numerical_Differentiation_2025.pdf",
-                "location": "Sayfa 37–40"
+                "location": "Sayfa 36–40"
               },
               "id": "cse317-e2-q05-b"
             },
             {
               "label": "c",
-              "question": "Compute the absolute errors of $D_0(0.10)$, $D_0(0.05)$, and $D_1(0.05)$ compared to $f'(0) = 2$ (rounded to 6 decimal places).",
-              "answer": "$E(D_0(0.10)) = 0.013360, \\; E(D_0(0.05)) = 0.003335, \\; E(D_1(0.05)) = 0.000007$",
-              "solutionTr": "Adım yarıya indirildiğinde $O(h^2)$ hatası yaklaşık 4 kat küçülür ($0.013360 \\to 0.003335$). Richardson extrapolation ile $O(h^4)$ mertebesine çıkıldığında mutlak hata $0.000007$ düzeyine düşer.",
+              "question": "Compare the absolute errors of $D_0(h)$ and $D_1(h)$ to three significant figures. State their orders.",
+              "answer": "$1.20\\times10^{-5}$ and $2.39\\times10^{-10}$, orders 2 and 4.",
+              "solutionTr": "Tam değer $-\\sin(0.8)=-0.7173560908995\\ldots$. Yuvarlama öncesi $D_1=-0.7173560906604\\ldots$ olduğundan hata yaklaşık $2.39\\times10^{-10}$ çıkar.",
               "points": 6,
               "source": {
                 "file": "11_Numerical_Differentiation_2025.pdf",
-                "location": "Sayfa 27–28, 39"
+                "location": "Sayfa 26–28, 37–40"
               },
               "id": "cse317-e2-q05-c"
             }
           ],
           "source": {
             "file": "11_Numerical_Differentiation_2025.pdf",
-            "location": "Sayfa 8, 27–28, 36–40"
+            "location": "Sayfa 8–10, 26–28, 36–40"
           },
-          "isNew": false,
+          "isNew": true,
           "period": "final"
         },
         {
@@ -4343,15 +4557,15 @@ window.COURSE_DATA.cse317 = {
         {
           "id": "cse317-e3-q04",
           "type": "multipart",
-          "topic": "Multiple Roots & Secant Method",
+          "topic": "Multiplicity & Secant Method",
           "points": 20,
-          "stem": "Consider the polynomial equation $f(x) = x^3 - 3x^2 + 4 = 0$, which has roots at $p = -1$ and $p = 2$.",
+          "stem": "Use $f(x)=x^3-3x+2$ with secant starting values $p_0=-2.6$, $p_1=-2.4$. Round only the reported iterates to six decimal places.",
           "parts": [
             {
               "label": "a",
-              "question": "Determine the multiplicity (order $M$) of the roots $p = -1$ and $p = 2$ using derivatives.",
-              "answer": "$p = -1$ is a simple root ($M = 1$); $p = 2$ is a double root ($M = 2$).",
-              "solutionTr": "$f'(x) = 3x^2 - 6x$, $f''(x) = 6x - 6$. $p=-1$'de $f(-1)=0$, $f'(-1)=9 \\ne 0$ ($M=1$, simple root). $p=2$'de $f(2)=0$, $f'(2)=0$, $f''(2)=6 \\ne 0$ ($M=2$, double root).",
+              "question": "Factor $f$ and classify both zeros by multiplicity.",
+              "answer": "$(x+2)(x-1)^2$. Simple at $-2$, double at $1$.",
+              "solutionTr": "$f'(x)=3x^2-3$. $f'(-2)=9$, $f'(1)=0$ ve $f''(1)=6$ katları doğrular.",
               "points": 6,
               "source": {
                 "file": "10_Root_finding_2025.pdf",
@@ -4361,34 +4575,34 @@ window.COURSE_DATA.cse317 = {
             },
             {
               "label": "b",
-              "question": "Starting with $p_0 = -1.5$ and $p_1 = -1.2$, compute $p_2, p_3, p_4$ using the **Secant method** (rounded to 6 decimal places at each step).",
-              "answer": "$p_2 = -1.049301, \\; p_3 = -1.005842, \\; p_4 = -1.000187$",
-              "solutionTr": "Secant formülü: $p_{k+1} = p_k - \\frac{p_k - p_{k-1}}{f(p_k) - f(p_{k-1})} f(p_k)$. Her adım altı ondalığa yuvarlanır. $p_2 = -1.049301$, $p_3 = -1.005842$, $p_4 = -1.000187$ ($p=-1$ köküne hızla yakınsıyor).",
+              "question": "Compute $p_2,p_3,p_4,p_5$ by the secant method.",
+              "answer": "$-2.106599,\\ -2.022641,\\ -2.001511,\\ -2.000023$.",
+              "solutionTr": "İlk eğim $(-4.624+7.776)/0.2=15.76$. $p_2=-2.4+4.624/15.76$. Her yeni adımda son iki noktayı kullan.",
               "points": 9,
               "source": {
                 "file": "10_Root_finding_2025.pdf",
-                "location": "Sayfa 52, 55–57"
+                "location": "Sayfa 51–52, 55–57"
               },
               "id": "cse317-e3-q04-b"
             },
             {
               "label": "c",
-              "question": "State the order of convergence of the Secant method at the simple root $p = -1$ and compare it with Newton-Raphson at $p = 2$ (double root).",
-              "answer": "Secant at $p=-1$: $R = \\frac{1+\\sqrt{5}}{2} \\approx 1.618$; Newton-Raphson at $p=2$: linear ($R = 1$, $A = 0.5$).",
-              "solutionTr": "Basit kökte Secant $R = \\frac{1+\\sqrt{5}}{2} \\approx 1.618$ (superlinear) mertebesinde yakınsar. Çok katlı $M=2$ kökte ise Newton-Raphson bile doğrusal ($R=1$, $A = \\frac{M-1}{M} = 0.5$) mertebesine düşer.",
+              "question": "Compare the secant order at $-2$ with the Newton order and error constant at $1$.",
+              "answer": "Secant $R=(1+\\sqrt5)/2$. Newton $R=1$, $A=1/2$.",
+              "solutionTr": "Secant tahminleri basit köke gider. Newton için çift kökte doğrusal hız ve $(2-1)/2$ katsayısı geçerlidir.",
               "points": 5,
               "source": {
                 "file": "10_Root_finding_2025.pdf",
-                "location": "Sayfa 41, 54"
+                "location": "Sayfa 41, 46–48, 54"
               },
               "id": "cse317-e3-q04-c"
             }
           ],
           "source": {
             "file": "10_Root_finding_2025.pdf",
-            "location": "Sayfa 35–57"
+            "location": "Sayfa 35–49, 51–57"
           },
-          "isNew": false,
+          "isNew": true,
           "period": "final"
         },
         {
@@ -4498,41 +4712,41 @@ window.COURSE_DATA.cse317 = {
           "type": "multipart",
           "topic": "Romberg Integration",
           "points": 20,
-          "stem": "Consider the definite integral $I = \\int_0^2 e^x\\,dx$, whose exact value is $e^2 - 1$. Keep full precision until reporting each result.",
+          "stem": "Use the printed trapezoidal values $1.2000,1.1000,1.1038$ for one, two and four panels. Treat these inputs as exact. Round only final results to six decimal places.",
           "parts": [
             {
               "label": "a",
-              "question": "Compute the first column of the Romberg table: $R_{1,1}$ ($n=1$), $R_{2,1}$ ($n=2$), and $R_{3,1}$ ($n=4$) using the Composite Trapezoidal rule (rounded to 5 decimal places).",
-              "answer": "$R_{1,1} = 8.38906, \\; R_{2,1} = 6.91281, \\; R_{3,1} = 6.52161$",
-              "solutionTr": "$n=1$ ($h=2$): $R_{1,1} = 1(e^0 + e^2) = 8.38906$. $n=2$ ($h=1$): $R_{2,1} = 0.5(e^0 + e^2 + 2e^1) = 6.91281$. $n=4$ ($h=0.5$): $R_{3,1} = 0.25(e^0 + e^2 + 2(e^{0.5}+e^1+e^{1.5})) = 6.52161$.",
+              "question": "Build the first Romberg column and describe the mesh refinement.",
+              "answer": "$R_{1,1}=1.2,\\ R_{2,1}=1.1,\\ R_{3,1}=1.1038$. The step halves.",
+              "solutionTr": "İlk sütun Composite Trapezoidal değerleridir. Panel sayısı iki katına çıktıkça adım yarıya iner.",
               "points": 8,
               "source": {
                 "file": "13_Eigenvalue_Problem_2025.pdf",
-                "location": "Sayfa 4, 7"
+                "location": "Sayfa 3–7"
               },
               "id": "cse317-e3-q05-a"
             },
             {
               "label": "b",
-              "question": "Compute $R_{2,2}$, $R_{3,2}$, and $R_{3,3}$ using the Romberg extrapolation formula (rounded to 5 decimal places).",
-              "answer": "$R_{2,2} = 6.42073, \\; R_{3,2} = 6.39121, \\; R_{3,3} = 6.38924$",
-              "solutionTr": "$R_{2,2} = \\frac{4R_{2,1}-R_{1,1}}{3} = 6.42073$; $R_{3,2} = \\frac{4R_{3,1}-R_{2,1}}{3} = 6.39121$; $R_{3,3} = \\frac{16R_{3,2}-R_{2,2}}{15} = 6.38924$.",
+              "question": "Compute $R_{2,2}$ and $R_{3,2}$.",
+              "answer": "$1.066667,\\ 1.105067$.",
+              "solutionTr": "İkinci sütunda $R_{2,2}=(4.4-1.2)/3$ ve $R_{3,2}=(4.4152-1.1)/3$ olur.",
               "points": 7,
               "source": {
                 "file": "13_Eigenvalue_Problem_2025.pdf",
-                "location": "Sayfa 4–5, 8"
+                "location": "Sayfa 4–5, 7–8"
               },
               "id": "cse317-e3-q05-b"
             },
             {
               "label": "c",
-              "question": "Compare the absolute errors $|I - R_{3,1}|$ and $|I - R_{3,3}|$ against the exact value $I = e^2 - 1$ (rounded to 5 decimal places).",
-              "answer": "$I = 6.38906$; $|I - R_{3,1}| = 0.13255$, $|I - R_{3,3}| = 0.00019$",
-              "solutionTr": "Tam değer $I = e^2 - 1 \\approx 6.389056$ ($6.38906$) ve $R_{3,3} \\approx 6.389242$ ($6.38924$) olduğundan tam hassasiyette Composite Trapezoidal ($R_{3,1}$) hatası $|I - R_{3,1}| \\approx 0.132554 \\approx 0.13255$ iken Romberg ekstrapolasyonu ($R_{3,3}$) hatayı $|I - R_{3,3}| \\approx 0.000186 \\approx 0.00019$ düzeyine indirir.",
+              "question": "Which two entries give $R_{3,3}$? Compute it.",
+              "answer": "$(16R_{3,2}-R_{2,2})/15=1.107627$ to six decimals.",
+              "solutionTr": "Aynı sütundaki iki değeri kullan. $(16(3.3152/3)-3.2/3)/15$ hesaplanır. S. 8’in simgesel satırında yanlışlıkla $R_{3,1}$ yazıyor.",
               "points": 5,
               "source": {
                 "file": "13_Eigenvalue_Problem_2025.pdf",
-                "location": "Sayfa 8"
+                "location": "Sayfa 4–5, 8"
               },
               "id": "cse317-e3-q05-c"
             }
@@ -4541,21 +4755,21 @@ window.COURSE_DATA.cse317 = {
             "file": "13_Eigenvalue_Problem_2025.pdf",
             "location": "Sayfa 3–8"
           },
-          "isNew": false,
+          "isNew": true,
           "period": "final"
         },
         {
           "id": "cse317-e3-q02-v2",
           "type": "multipart",
-          "topic": "Symmetric Eigenvalue Problem & Orthogonal Diagonalization",
+          "topic": "Orthogonal Diagonalization",
           "points": 20,
-          "stem": "Consider the real matrix $A = \\begin{bmatrix} 3 & 0 & 2 \\\\ 0 & 2 & 0 \\\\ 2 & 0 & 3 \\end{bmatrix}$.",
+          "stem": "Let $A=\\begin{bmatrix}2&0&-3\\\\0&3&0\\\\-3&0&2\\end{bmatrix}$. Order the eigenvalues from largest to smallest.",
           "parts": [
             {
               "label": "a",
-              "question": "Verify that $A$ is symmetric, write its characteristic polynomial $p_A(\\lambda) = \\det(\\lambda I_3 - A)$, and find its eigenvalues ordered as $\\lambda_1 > \\lambda_2 > \\lambda_3$.",
-              "answer": "$A^T = A$; $p_A(\\lambda) = (\\lambda - 2)(\\lambda - 5)(\\lambda - 1)$; $\\lambda_1 = 5, \\lambda_2 = 2, \\lambda_3 = 1$",
-              "solutionTr": "Matrisin devriği $A^T = A$ olduğundan $A$ reel symmetric matristir. Karakteristik polinom: $p_A(\\lambda) = \\det\\begin{bmatrix}\\lambda-3 & 0 & -2 \\\\ 0 & \\lambda-2 & 0 \\\\ -2 & 0 & \\lambda-3\\end{bmatrix} = (\\lambda - 2)[(\\lambda - 3)^2 - 4] = (\\lambda - 2)(\\lambda - 5)(\\lambda - 1)$. Özdeğerler: $\\lambda_1 = 5, \\lambda_2 = 2, \\lambda_3 = 1$ (hepsi reel ve farklıdır).",
+              "question": "Explain why orthogonal diagonalization applies and factor $\\det(\\lambda I-A)$.",
+              "answer": "$A=A^T$, $(\\lambda-3)(\\lambda-5)(\\lambda+1)$.",
+              "solutionTr": "Reel simetrik matriste spektral teorem uygulanır. İkinci satırdan açınca $(\\lambda-3)((\\lambda-2)^2-9)$ gelir.",
               "points": 6,
               "source": {
                 "file": "14_Symmetric_Eigenvalue_Problem_2025.pdf",
@@ -4565,32 +4779,32 @@ window.COURSE_DATA.cse317 = {
             },
             {
               "label": "b",
-              "question": "Find unit-length eigenvectors $x^{(1)}, x^{(2)}, x^{(3)}$ associated with $\\lambda_1, \\lambda_2, \\lambda_3$, form the orthogonal matrix $Q$ and diagonal matrix $D$, and verify that $Q^T Q = I_3$ and $Q^T A Q = D$.",
-              "answer": "$x^{(1)} = [1/\\sqrt{2}, 0, 1/\\sqrt{2}]^T$, $x^{(2)} = [0, 1, 0]^T$, $x^{(3)} = [1/\\sqrt{2}, 0, -1/\\sqrt{2}]^T$; $D = \\operatorname{diag}(5, 2, 1)$",
-              "solutionTr": "$\\lambda_1 = 5$ için $(5I_3 - A)x = 0 \\implies 2x_1 - 2x_3 = 0, x_2 = 0 \\implies x^{(1)} = [1/\\sqrt{2}, 0, 1/\\sqrt{2}]^T$. $\\lambda_2 = 2$ için $(2I_3 - A)x = 0 \\implies x_1 = x_3 = 0 \\implies x^{(2)} = [0, 1, 0]^T$. $\\lambda_3 = 1$ için $(I_3 - A)x = 0 \\implies -2x_1 - 2x_3 = 0, x_2 = 0 \\implies x^{(3)} = [1/\\sqrt{2}, 0, -1/\\sqrt{2}]^T$. Sütunları orthonormal olduğundan $Q = \\begin{bmatrix} 1/\\sqrt{2} & 0 & 1/\\sqrt{2} \\\\ 0 & 1 & 0 \\\\ 1/\\sqrt{2} & 0 & -1/\\sqrt{2} \\end{bmatrix}$ için $Q^T Q = I_3$ ve $Q^T A Q = D = \\begin{bmatrix} 5 & 0 & 0 \\\\ 0 & 2 & 0 \\\\ 0 & 0 & 1 \\end{bmatrix}$ sağlanır.",
+              "question": "Find an orthonormal eigenvector for each eigenvalue.",
+              "answer": "$v_1=(1,0,-1)^T/\\sqrt2$, $v_2=(0,1,0)^T$, $v_3=(1,0,1)^T/\\sqrt2$.",
+              "solutionTr": "İlk ve üçüncü bileşenler 5 için ters, $-1$ için aynı işaretlidir. Her iki vektörü $\\sqrt2$ ile ölçekle. İkinci koordinat doğrultusu 3’e aittir.",
               "points": 9,
               "source": {
                 "file": "14_Symmetric_Eigenvalue_Problem_2025.pdf",
-                "location": "Sayfa 27–31"
+                "location": "Sayfa 27–30"
               },
               "id": "cse317-e3-q02-v2-b"
             },
             {
               "label": "c",
-              "question": "Compute the Rayleigh quotient $r(x) = \\frac{x^T A x}{x^T x}$ for the nonzero vector $x = [1, 1, 0]^T$, and state which exact eigenvalue of $A$ it is closest to.",
-              "answer": "$r(x) = 5/2 = 2.5$ (closest to $\\lambda_2 = 2$)",
-              "solutionTr": "$Ax = \\begin{bmatrix} 3 & 0 & 2 \\\\ 0 & 2 & 0 \\\\ 2 & 0 & 3 \\end{bmatrix} \\begin{bmatrix} 1 \\\\ 1 \\\\ 0 \\end{bmatrix} = \\begin{bmatrix} 3 \\\\ 2 \\\\ 2 \\end{bmatrix}$. Buradan $x^T Ax = 1(3) + 1(2) + 0(2) = 5$ ve $x^T x = 1^2 + 1^2 + 0^2 = 2$ elde edilir. Dolayısıyla $r(x) = \\frac{5}{2} = 2.5$ olup en yakın özdeğer $\\lambda_2 = 2$ (uzaklık $0.5$)'dir.",
+              "question": "Form $Q$ from these columns. Verify the last eigenvalue by multiplication and give $Q^TAQ$.",
+              "answer": "$Q=[v_1\\ v_2\\ v_3]$ with the vectors as columns, $Av_3=-v_3$, $Q^TAQ=\\operatorname{diag}(5,3,-1)$.",
+              "solutionTr": "Son vektörle çarpım $(-1,0,-1)^T/\\sqrt2$ olur. S. 29’daki son cümlede işaret hatası vardır. Sütunlar ortonormal olduğu için $Q^TQ=I$.",
               "points": 5,
               "source": {
                 "file": "14_Symmetric_Eigenvalue_Problem_2025.pdf",
-                "location": "Sayfa 33–34"
+                "location": "Sayfa 29–31"
               },
               "id": "cse317-e3-q02-v2-c"
             }
           ],
           "source": {
             "file": "14_Symmetric_Eigenvalue_Problem_2025.pdf",
-            "location": "Sayfa 21–34"
+            "location": "Sayfa 21–31"
           },
           "isNew": true,
           "period": "final"
@@ -4658,43 +4872,43 @@ window.COURSE_DATA.cse317 = {
         {
           "id": "cse317-e4-q03",
           "type": "multipart",
-          "topic": "Fixed-Point Iteration & Error Bounds",
+          "topic": "Fixed Point Theorem & Error Bounds",
           "points": 20,
-          "stem": "Consider the equation $x^3 + x - 3 = 0$ on $[1, 1.9]$ rewritten in the fixed-point form $x = g(x) = (3 - x)^{1/3}$.",
+          "stem": "For $x^3+4x^2-10=0$ on $[1,2]$, compare $g_3(x)=\\sqrt{10-x^3}/2$ and $g_4(x)=\\sqrt{10/(4+x)}$. Use $p_0=1.5$. Report decimal results to six places.",
           "parts": [
             {
               "label": "a",
-              "question": "Check the Fixed-Point Theorem on $[1,1.9]$. Is $k=0.34$ a valid derivative bound?",
-              "answer": "Yes. $g([1,1.9])=[1.1^{1/3},2^{1/3}]\\subset(1,1.9)$ and $|g'|<1/3<0.34$.",
-              "solutionTr": "$g$ sürekli ve azalan olduğundan görüntü uç değerler arasındadır. En küçük değer $\\sqrt[3]{1.1}>1$, en büyük değer $\\sqrt[3]{2}<1.9$ olur. $|g'(x)|=1/(3(3-x)^{2/3})<1/3$ olduğundan tek sabit nokta vardır.",
+              "question": "Test the interval condition for $g_3$. Does failure prove divergence?",
+              "answer": "$g_3(2)=1/\\sqrt2<1$. No.",
+              "solutionTr": "Görüntü aralığın dışına taşar. Bu yeterli koşulun sağlanmaması, belirli bir başlangıçtan dizinin ıraksadığını kanıtlamaz.",
               "points": 7,
               "source": {
                 "file": "10_Root_finding_2025.pdf",
-                "location": "Sayfa 61–62"
+                "location": "Sayfa 61–62, 64, 68"
               },
               "id": "cse317-e4-q03-a"
             },
             {
               "label": "b",
-              "question": "Perform 3 iterations of $p_{k+1} = g(p_k)$ starting from $p_0 = 1.2$, rounding each iterate to 5 decimal places.",
-              "answer": "$p_1 = 1.21644, \\; p_2 = 1.21273, \\; p_3 = 1.21357$",
-              "solutionTr": "$p_1 = (3 - 1.2)^{1/3} = 1.21644$; $p_2 = (3 - 1.21644)^{1/3} = 1.21273$; $p_3 = (3 - 1.21273)^{1/3} = 1.21357$.",
+              "question": "Evaluate $p_1$ and $p_2$ for $g_4$. Explain why this map is a contraction on the interval.",
+              "answer": "$1.348400,\\ 1.367376$. The image lies inside $[1,2]$ and $\\max|g_4'|=\\sqrt2/10<1$.",
+              "solutionTr": "$p_1=\\sqrt{20/11}$ ve $p_2=\\sqrt{10/(4+p_1)}$. Azalan haritanın görüntüsü $[\\sqrt{10/6},\\sqrt2]$. Türev büyüklüğü $\\sqrt{10}/(2(4+x)^{3/2})$ en büyük değerini 1’de alır.",
               "points": 7,
               "source": {
                 "file": "10_Root_finding_2025.pdf",
-                "location": "Sayfa 62, 65"
+                "location": "Sayfa 64–65, 69"
               },
               "id": "cse317-e4-q03-b"
             },
             {
               "label": "c",
-              "question": "Using $k=0.34$ and the printed first iterate, evaluate the a priori error bound for $n=3$ to five decimal places.",
-              "answer": "$0.00098$ (rounded bound)",
-              "solutionTr": "$k^3|p_1-p_0|/(1-k)=0.34^3(0.01644)/0.66\\approx0.000979027$. Beş ondalıkla tahmin $0.00098$ olur.",
+              "question": "Use the upper bound $k=5/(4\\sqrt{40})$ from slide 69. Write the a priori error bound for $p_3$ without rounding the input.",
+              "answer": "$\\dfrac{k^3}{1-k}\\left|\\sqrt{20/11}-1.5\\right|$.",
+              "solutionTr": "S. 72’deki tahminde $n=3$ al. İlk iki değer $p_0$ ve $p_1$ olduğundan farkı son iki yinelemeyle değiştirme.",
               "points": 6,
               "source": {
                 "file": "10_Root_finding_2025.pdf",
-                "location": "Sayfa 72"
+                "location": "Sayfa 61, 65, 69, 72"
               },
               "id": "cse317-e4-q03-c"
             }
@@ -4703,49 +4917,49 @@ window.COURSE_DATA.cse317 = {
             "file": "10_Root_finding_2025.pdf",
             "location": "Sayfa 60–72"
           },
-          "isNew": false,
+          "isNew": true,
           "period": "final"
         },
         {
           "id": "cse317-e4-q04",
           "type": "multipart",
-          "topic": "Euler's Method for ODEs",
+          "topic": "Euler Method & Absolute Error",
           "points": 20,
-          "stem": "Consider the initial value problem $y' = 2y - t$ with $y(0) = 1$ on $[0, 0.4]$. Its exact solution is $y(t) = \\frac{3}{4}e^{2t} + \\frac{1}{2}t + \\frac{1}{4}$.",
+          "stem": "Solve $y'=3y+3t$, $y(0)=1$ using Euler's method with $h=0.1$ up to $t=0.5$. Use $y(t)=4e^{3t}/3-t-1/3$ for comparison. Round only final results to four decimal places.",
           "parts": [
             {
               "label": "a",
-              "question": "Write Euler's recurrence formula for this IVP with step size $h = 0.1$ and compute $y_1, y_2, y_3, y_4$ (rounded to 4 decimal places at each step).",
-              "answer": "$y_1 = 1.2000, \\; y_2 = 1.4300, \\; y_3 = 1.6960, \\; y_4 = 2.0052$",
-              "solutionTr": "Euler şeması: $y_{k+1} = y_k + 0.1(2y_k - t_k)$, $t_k = 0.1k$. $k=0$: $y_1 = 1 + 0.1(2(1)-0) = 1.2000$; $k=1$: $y_2 = 1.2000 + 0.1(2(1.2000)-0.1) = 1.4300$; $k=2$: $y_3 = 1.4300 + 0.1(2(1.4300)-0.2) = 1.6960$; $k=3$: $y_4 = 1.6960 + 0.1(2(1.6960)-0.3) = 2.0052$.",
+              "question": "Write the recurrence and compute $y_1$.",
+              "answer": "$y_{k+1}=y_k+0.3(y_k+t_k)$, $y_1=1.3000$.",
+              "solutionTr": "$t_k=0.1k$. Her adımda sol uçtaki eğimi kullan. İlk artış $0.3(1+0)=0.3$.",
               "points": 9,
               "source": {
                 "file": "11_Numerical_Differentiation_2025.pdf",
-                "location": "Sayfa 42–46"
+                "location": "Sayfa 42–45"
               },
               "id": "cse317-e4-q04-a"
             },
             {
               "label": "b",
-              "question": "Evaluate the exact solution $y(t_k)$ at $t = 0.1, 0.2, 0.3, 0.4$ (rounded to 4 decimal places).",
-              "answer": "$y(0.1)=1.2161, \\; y(0.2)=1.4689, \\; y(0.3)=1.7666, \\; y(0.4)=2.1192$",
-              "solutionTr": "$y(t) = 0.75e^{2t} + 0.5t + 0.25$ formülüyle hesaplanan değerler $y(0.1)=1.2161$, $y(0.2)=1.4689$, $y(0.3)=1.7666$, $y(0.4)=2.1192$.",
+              "question": "Compute $y_2$ through $y_5$.",
+              "answer": "$1.7200,\\ 2.2960,\\ 3.0748,\\ 4.1172$.",
+              "solutionTr": "$y_2=1.3+0.3(1.3+0.1)$, $y_3=1.72+0.3(1.72+0.2)$ ve $y_4=2.296+0.3(2.296+0.3)$. Son adım $3.0748+0.3(3.0748+0.4)=4.11724$.",
               "points": 5,
               "source": {
                 "file": "11_Numerical_Differentiation_2025.pdf",
-                "location": "Sayfa 47"
+                "location": "Sayfa 45–46"
               },
               "id": "cse317-e4-q04-b"
             },
             {
               "label": "c",
-              "question": "Compute the absolute errors $E_k = |y(t_k) - y_k|$ for $k = 1, 2, 3, 4$ and briefly state how the error behaves as $t$ increases. Round errors to four decimal places.",
-              "answer": "$E_1=0.0161, \\; E_2=0.0389, \\; E_3=0.0706, \\; E_4=0.1140$ (monotonically increasing)",
-              "solutionTr": "Her $t_k$ için tam çözümden Euler değerini çıkarıp mutlak değer al. Sırasıyla $0.0161,0.0389,0.0706,0.1140$ elde edilir. Bu örnekte hata her adımda artıyor.",
+              "question": "Find the absolute errors at the first and last steps. Explain the effect of rounding the last two operands first.",
+              "answer": "$E_1=0.0665$, $E_5=1.0250$. Premature rounding gives $1.0251$.",
+              "solutionTr": "$y(0.1)\\approx1.36647841$ ve $y(0.5)\\approx5.14225209$. Son fark $5.14225209\\ldots-4.11724$ olur. Basılı değerleri çıkarırsan $5.1423-4.1172=1.0251$ elde edersin.",
               "points": 6,
               "source": {
                 "file": "11_Numerical_Differentiation_2025.pdf",
-                "location": "Sayfa 48"
+                "location": "Sayfa 44, 46–48"
               },
               "id": "cse317-e4-q04-c"
             }
@@ -4754,7 +4968,7 @@ window.COURSE_DATA.cse317 = {
             "file": "11_Numerical_Differentiation_2025.pdf",
             "location": "Sayfa 42–48"
           },
-          "isNew": false,
+          "isNew": true,
           "period": "final"
         },
         {
@@ -4811,52 +5025,52 @@ window.COURSE_DATA.cse317 = {
         {
           "id": "cse317-e4-q05",
           "type": "multipart",
-          "topic": "Gershgorin Theorem & Power Method",
+          "topic": "Gershgorin Disks & Eigenvalue Location",
           "points": 20,
-          "stem": "Part (a) uses $A = \\begin{bmatrix} 10 & 1 & -1 \\\\ 0 & 3 & 1 \\\\ 1 & -1 & -5 \\end{bmatrix}$. Parts (b)–(c) use $B = \\begin{bmatrix} 5 & 2 \\\\ 2 & 2 \\end{bmatrix}$.",
+          "stem": "Use the Gershgorin circle theorem for $A=\\begin{bmatrix}4&1&1\\\\0&2&1\\\\-2&0&9\\end{bmatrix}$.",
           "parts": [
             {
               "label": "a",
-              "question": "Find the three Gershgorin disks of $A$ and determine how many eigenvalues lie in each disk.",
-              "answer": "$R_1: |z-10| \\le 2$, $R_2: |z-3| \\le 1$, $R_3: |z+5| \\le 2$; each disk is disjoint and contains exactly 1 eigenvalue.",
-              "solutionTr": "Satır yarıçapları: $R_1: |z-10| \\le |1|+|-1|=2$ (reel eksende $[8,12]$); $R_2: |z-3| \\le |0|+|1|=1$ ($[2,4]$); $R_3: |z+5| \\le |1|+|-1|=2$ ($[-7,-3]$). Üç disk ikişerli ayrık olduğundan Gershgorin teoremine göre her birinde tam olarak 1 özdeğer vardır.",
+              "question": "Find each center and radius using row sums.",
+              "answer": "Centers $4,2,9$. Radii $2,1,2$.",
+              "solutionTr": "Merkez köşegen elemanıdır. Diğer elemanların mutlak değerlerini satırda topla. Son satır için $|-2|+|0|=2$.",
               "points": 6,
               "source": {
                 "file": "13_Eigenvalue_Problem_2025.pdf",
-                "location": "Sayfa 22–25"
+                "location": "Sayfa 22–24"
               },
               "id": "cse317-e4-q05-a"
             },
             {
               "label": "b",
-              "question": "Perform 3 iterations of the **Power Method with normalized vectors** on $B = \\begin{bmatrix} 5 & 2 \\\\ 2 & 2 \\end{bmatrix}$ starting from $x_0 = [1,\\; 0]^T$ (round each step to 4 decimal places). State $\\lambda_1 \\approx \\rho_3$ and $v \\approx x_3$.",
-              "answer": "$\\lambda_1 \\approx 5.9656, \\quad v \\approx [1.0000,\\; 0.4971]^T$",
-              "solutionTr": "1. adım: $y_1 = [5.0000, 2.0000]^T$, $\\rho_1 = 5.0000$, $x_1 = [1.0000, 0.4000]^T$. 2. adım: $y_2 = [5.8000, 2.8000]^T$, $\\rho_2 = 5.8000$, $x_2 = [1.0000, 0.4828]^T$. 3. adım: $y_3 = [5.9656, 2.9656]^T$, $\\rho_3 = 5.9656$, $x_3 = [1.0000, 0.4971]^T$.",
+              "question": "Write the three disk inequalities. Determine which disks intersect.",
+              "answer": "$|z-4|\\le2,\\ |z-2|\\le1,\\ |z-9|\\le2$. Only the first two intersect.",
+              "solutionTr": "Merkez uzaklıklarını yarıçap toplamlarıyla karşılaştır. İlk ikisi için $2<3$. Üçüncüyle uzaklıklar $5>4$ ve $7>3$ olur.",
               "points": 9,
               "source": {
                 "file": "13_Eigenvalue_Problem_2025.pdf",
-                "location": "Sayfa 42–46"
+                "location": "Sayfa 22–25"
               },
               "id": "cse317-e4-q05-b"
             },
             {
               "label": "c",
-              "question": "Find the exact eigenvalues of $B$ and compute the relative error of the approximation $\\rho_3$ for the dominant eigenvalue (rounded to 4 decimal places).",
-              "answer": "$\\lambda_1 = 6, \\; \\lambda_2 = 1$; relative error $= 0.0057$",
-              "solutionTr": "$p_B(\\lambda) = (\\lambda-5)(\\lambda-2)-4 = \\lambda^2 - 7\\lambda + 6 = (\\lambda-6)(\\lambda-1)$. Dominant eigenvalue $\\lambda_1 = 6$. Relatif hata: $\\frac{|5.9656 - 6|}{6} = 0.0057$.",
+              "question": "How many eigenvalues, counted with multiplicity, lie in each connected component? Can you assign one to each of the first two disks separately by this theorem?",
+              "answer": "Two in the first union and one in the isolated disk. No.",
+              "solutionTr": "Ayrık grup kuralı ilk iki diskin birleşimine iki özdeğer verir. Kesişen disklerin her birinde tam olarak bir özdeğer olduğu sonucu çıkmaz.",
               "points": 5,
               "source": {
                 "file": "13_Eigenvalue_Problem_2025.pdf",
-                "location": "Sayfa 28, 30, 47"
+                "location": "Sayfa 22–25"
               },
               "id": "cse317-e4-q05-c"
             }
           ],
           "source": {
             "file": "13_Eigenvalue_Problem_2025.pdf",
-            "location": "Sayfa 22–25, 28, 30, 42–47"
+            "location": "Sayfa 21–25"
           },
-          "isNew": false,
+          "isNew": true,
           "period": "final"
         }
       ],
@@ -4871,50 +5085,50 @@ window.COURSE_DATA.cse317 = {
         {
           "id": "cse317-e5-w10",
           "type": "multipart",
-          "topic": "Comparing Fixed-Point Maps",
+          "topic": "Newton-Raphson & Root Verification",
           "points": 20,
-          "stem": "Let $f(x)=x^3+4x^2-10$ on $[1,2]$. Start at $p_0=1.5$ and keep full precision. Report iterates to six decimal places.",
+          "stem": "Use the polynomial $f(x)=x^3-5x^2+5x+9$ exactly as printed on slide 49. Keep full precision and report iterates to five decimal places.",
           "parts": [
             {
               "label": "a",
-              "question": "Establish uniqueness of the root and test whether the first iterate for $g_1(x)=x-f(x)$ stays in the interval.",
-              "answer": "One root. $p_1=-0.875000$ is outside.",
-              "solutionTr": "$f(1)=-5$, $f(2)=14$. Sürekli fonksiyonun türevi $3x^2+8x>0$ olduğu için tek kök vardır. $1.5-f(1.5)=1.5-2.375=-0.875$.",
+              "question": "Can $-1$ and $3$ be classified as simple or multiple roots? Check both values.",
+              "answer": "Neither is a root. $f(-1)=-2$, $f(3)=6$.",
+              "solutionTr": "Yerine koyunca $-1-5-5+9=-2$ ve $27-45+15+9=6$ bulunur. Kök katını incelemek için önce $f(p)=0$ sağlanmalıdır.",
               "points": 6,
               "source": {
                 "file": "10_Root_finding_2025.pdf",
-                "location": "Sayfa 8, 64–66"
+                "location": "Sayfa 35–36, 49"
               },
               "id": "cse317-e5-w10-a"
             },
             {
               "label": "b",
-              "question": "Use $g_4(x)=\\sqrt{10/(4+x)}$ for two steps. Check the image of $[1,2]$.",
-              "answer": "$1.348400,\\ 1.367376$. Image $[\\sqrt{10/6},\\sqrt{2}]$.",
-              "solutionTr": "Azalan fonksiyonun uç değerleri aralığın içindedir. $p_1=\\sqrt{20/11}$ ve $p_2=\\sqrt{10/(4+\\sqrt{20/11})}$ bulunur.",
+              "question": "Write the Newton update and compute two steps from $p_0=-1.3$.",
+              "answer": "$p_{k+1}=p_k-f(p_k)/(3p_k^2-10p_k+5)$, $p_1=-0.94686$, $p_2=-0.88474$.",
+              "solutionTr": "$f'(x)=3x^2-10x+5$. İlk adım $-1.3-(-8.147)/23.07$ olur. Yuvarlamadan aynı kuralı tekrarla.",
               "points": 8,
               "source": {
                 "file": "10_Root_finding_2025.pdf",
-                "location": "Sayfa 64–65, 69"
+                "location": "Sayfa 29, 49"
               },
               "id": "cse317-e5-w10-b"
             },
             {
               "label": "c",
-              "question": "Restart at $1.5$ with $g_5(x)=x-f(x)/f'(x)$. Find two iterates and name the method.",
-              "answer": "$1.373333,\\ 1.365262$. Newton-Raphson.",
-              "solutionTr": "Newton adımı $p_1=1.5-2.375/18.75=103/75$ verir. $p_2=103/75-f(103/75)/f'(103/75)\\approx1.365262$ olur.",
+              "question": "Restart at $p_0=2.6$. Compute two steps and explain the size of the first step.",
+              "answer": "$p_1=10.62222$, $p_2=7.68688$. The derivative is small in magnitude.",
+              "solutionTr": "$f(2.6)=5.776$, $f'(2.6)=-0.72$ olduğundan düzeltme $-5.776/0.72$ olur. İlk adımda $2.6+5.776/0.72$ bulunur. İkinci adım için aynı formülü bu değere uygula.",
               "points": 6,
               "source": {
                 "file": "10_Root_finding_2025.pdf",
-                "location": "Sayfa 32, 64–65, 70–71"
+                "location": "Sayfa 29, 49"
               },
               "id": "cse317-e5-w10-c"
             }
           ],
           "source": {
             "file": "10_Root_finding_2025.pdf",
-            "location": "Sayfa 8, 32, 64–71"
+            "location": "Sayfa 29, 35–36, 49"
           },
           "isNew": true,
           "period": "final"
@@ -4922,203 +5136,203 @@ window.COURSE_DATA.cse317 = {
         {
           "id": "cse317-e5-q02",
           "type": "multipart",
-          "topic": "High-Order & Non-Central Differentiation",
+          "topic": "Five-Point & Endpoint Differentiation",
           "points": 20,
-          "stem": "Consider the function $f(x) = \\ln x$ at $x = 2$ with step size $h = 0.1$ (exact value $f'(2) = 0.5$). Keep full precision until reporting each result.",
+          "stem": "Use the tabulated values $10.889365,12.703199,14.778112,17.148957,19.855030$ at $x=1.8,1.9,2.0,2.1,2.2$ respectively. Treat the data as exact. Report six decimal places.",
           "parts": [
             {
               "label": "a",
-              "question": "Approximate $f'(2)$ using the $O(h^4)$ central difference formula $\\frac{-f(x+2h)+8f(x+h)-8f(x-h)+f(x-2h)}{12h}$ (rounded to 6 decimal places).",
-              "answer": "$f'(2) \\approx 0.499997$",
-              "solutionTr": "$\\frac{-\\ln(2.2) + 8\\ln(2.1) - 8\\ln(1.9) + \\ln(1.8)}{1.2} = 0.499997$.",
+              "question": "Estimate the first derivative at 2 using the fourth-order central formula.",
+              "answer": "$22.166999$.",
+              "solutionTr": "Artan düğüm sırasıyla $(1,-8,0,8,-1)$ ağırlıklarını kullan. $(10.889365-8(12.703199)+8(17.148957)-19.855030)/1.2$ elde edilir.",
               "points": 8,
               "source": {
                 "file": "11_Numerical_Differentiation_2025.pdf",
-                "location": "Sayfa 22, 26–28"
+                "location": "Sayfa 11, 22"
               },
               "id": "cse317-e5-q02-a"
             },
             {
               "label": "b",
-              "question": "Approximate $f'(2)$ using the non-central 3-point formula $\\frac{1}{h}\\left(-\\frac{3}{2}f(x_0)+2f(x_0+h)-\\frac{1}{2}f(x_0+2h)\\right)$ (rounded to 6 decimal places).",
-              "answer": "$f'(2) \\approx 0.499252$",
-              "solutionTr": "$\\frac{1}{0.1}\\left(-1.5\\ln(2) + 2\\ln(2.1) - 0.5\\ln(2.2)\\right) = 0.499252$.",
+              "question": "Estimate the second derivative at 2 using all five nodes. State the truncation order.",
+              "answer": "$29.556175$, $O(h^4)$.",
+              "solutionTr": "Ağırlıklar $(-1,16,-30,16,-1)$, payda $12h^2=0.12$. Ağırlıklı toplam $3.546741$ olur.",
               "points": 6,
               "source": {
                 "file": "11_Numerical_Differentiation_2025.pdf",
-                "location": "Sayfa 34"
+                "location": "Sayfa 11, 22, 24–25"
               },
               "id": "cse317-e5-q02-b"
             },
             {
               "label": "c",
-              "question": "Compute the absolute errors of both approximations against $f'(2) = 0.5$ (rounded to 6 decimal places) and explain why part (a) is more accurate.",
-              "answer": "$E_{c4} = 0.000003, \\quad E_{nc3} = 0.000748$",
-              "solutionTr": "$O(h^4)$ central formülün hatası $0.000003$, $O(h^2)$ non-central 3-point formülün hatası $0.000748$ bulunur. Küçük $h=0.1$ için $h^4 = 10^{-4}$, $h^2 = 10^{-2}$'den çok daha küçük olduğu için 4. mertebe formül çok daha hassastır.",
+              "question": "Use a forward three-point formula at 1.8. Compare it with the two-point forward estimate.",
+              "answer": "$16.832945$ versus $18.138340$.",
+              "solutionTr": "İlk üç değere $(-3,4,-1)/(2h)$ uygula. İki noktayla $(12.703199-10.889365)/0.1$ hesaplanır. Merkezî beş nokta için sol tarafta veri yoktur.",
               "points": 6,
               "source": {
                 "file": "11_Numerical_Differentiation_2025.pdf",
-                "location": "Sayfa 28, 34"
+                "location": "Sayfa 11–12, 31–34"
               },
               "id": "cse317-e5-q02-c"
             }
           ],
           "source": {
             "file": "11_Numerical_Differentiation_2025.pdf",
-            "location": "Sayfa 22–34"
+            "location": "Sayfa 11–13, 22–25, 31–34"
           },
-          "isNew": false,
+          "isNew": true,
           "period": "final"
         },
         {
           "id": "cse317-e5-q03",
           "type": "multipart",
-          "topic": "Closed & Open Newton-Cotes Integration",
+          "topic": "Degree of Precision & Closed Newton-Cotes",
           "points": 20,
-          "stem": "Consider the definite integral $I = \\int_0^3 \\cos\\left(\\frac{\\pi x}{6}\\right)\\,dx$, whose exact value is $I = \\frac{6}{\\pi}$. Keep full precision until reporting each result.",
+          "stem": "For $I=\\int_0^2 x^4\\,dx$, use a single panel for each rule. Give exact fractions.",
           "parts": [
             {
               "label": "a",
-              "question": "Approximate $I$ using **Simpson's Three-Eighths Rule** (closed Newton-Cotes, $M = 3$), rounded to 5 decimal places.",
-              "answer": "$Q_{3/8} = 1.91178$",
-              "solutionTr": "$h = (3-0)/3 = 1$, düğümler $x_0=0, x_1=1, x_2=2, x_3=3$. $\\frac{3(1)}{8}[\\cos 0 + 3\\cos(\\pi/6) + 3\\cos(\\pi/3) + \\cos(\\pi/2)] = 1.91178$.",
+              "question": "Compute $I$ and the Simpson one-third estimate. Why can they differ?",
+              "answer": "$I=32/5$, $Q=20/3$. The degree of precision is 3.",
+              "solutionTr": "$x^5/5$ ifadesini uçlarda değerlendir. $h=1$ ile $(0+4\\cdot1+16)/3=20/3$. Dördüncü derecede tamlık garantisi yoktur.",
               "points": 7,
               "source": {
                 "file": "12_Numerical_Integration_2025.pdf",
-                "location": "Sayfa 31, 36"
+                "location": "Sayfa 16, 23, 26–27"
               },
               "id": "cse317-e5-q03-a"
             },
             {
               "label": "b",
-              "question": "Approximate $I$ using the **Open Newton-Cotes formula for $M = 1$**, $Q = \\frac{3h}{2}(f_0 + f_1)$ with $h = \\frac{b-a}{3}$, rounded to 5 decimal places.",
-              "answer": "$Q_{\\text{open},1} = 2.04904$",
-              "solutionTr": "Açık formülde uç noktalar $a=x_{-1}=0$ ve $b=x_2=3$ dışarıda bırakılır; $h=1$, iç düğümler $x_0=1, x_1=2$. $\\frac{3(1)}{2}[\\cos(\\pi/6) + \\cos(\\pi/3)] = 2.04904$.",
+              "question": "Use the closed three-eighths rule. Give the step and the estimate.",
+              "answer": "$h=2/3$, $Q=176/27$.",
+              "solutionTr": "İç düğümler $2/3$ ve $4/3$ olur. $3h/8=1/4$ ile $(3\\cdot16/81+3\\cdot256/81+16)/4=176/27$ elde edilir.",
               "points": 7,
               "source": {
                 "file": "12_Numerical_Integration_2025.pdf",
-                "location": "Sayfa 32, 37"
+                "location": "Sayfa 26, 31"
               },
               "id": "cse317-e5-q03-b"
             },
             {
               "label": "c",
-              "question": "Compute the absolute errors of both rules against $I = \\frac{6}{\\pi}$ (rounded to 5 decimal places) and state the defining difference between closed and open Newton-Cotes formulas.",
-              "answer": "$I = 1.90986$; $E_{3/8} = 0.00192$, $E_{\\text{open},1} = 0.13918$",
-              "solutionTr": "Tam değer $I = 6/\\pi \\approx 1.90986$. Simpson's 3/8 hatası $0.00192$, open $M=1$ hatası $0.13918$ bulunur. Closed formüller uç noktalar $f(a)$ ve $f(b)$ değerlerini kullanır; open formüller ise uç noktaları kullanmaz.",
+              "question": "Apply the closed $M=4$ rule. Compute $I-Q$ for this polynomial.",
+              "answer": "$h=1/2$, $Q=32/5$, $I-Q=0$.",
+              "solutionTr": "$2h/45=1/45$ ve ağırlıklar $7,32,12,32,7$. Toplam $(0+2+12+162+112)/45=32/5$ olur.",
               "points": 6,
               "source": {
                 "file": "12_Numerical_Integration_2025.pdf",
-                "location": "Sayfa 18, 39"
+                "location": "Sayfa 26, 31"
               },
               "id": "cse317-e5-q03-c"
             }
           ],
           "source": {
             "file": "12_Numerical_Integration_2025.pdf",
-            "location": "Sayfa 18, 31–32, 36–39"
+            "location": "Sayfa 16, 23, 26–27, 31"
           },
-          "isNew": false,
+          "isNew": true,
           "period": "final"
         },
         {
           "id": "cse317-e5-q04",
           "type": "multipart",
-          "topic": "Power Method with Inner Product",
+          "topic": "Dominant Eigenvalue & Power Method",
           "points": 20,
-          "stem": "Consider the real symmetric matrix $A = \\begin{bmatrix} 6 & 2 \\\\ 2 & 3 \\end{bmatrix}$.",
+          "stem": "For $A=\\begin{bmatrix}3&6\\\\2&2\\end{bmatrix}$ start with $x_0=(1,1)^T$. Use normalization by the signed component of largest magnitude. Give exact fractions.",
           "parts": [
             {
               "label": "a",
-              "question": "Find the eigenvalues of $A$ from its characteristic polynomial $p_A(\\lambda) = \\det(\\lambda I - A)$ and verify that $A$ has a unique dominant eigenvalue.",
-              "answer": "$\\lambda_1 = 7, \\; \\lambda_2 = 2$; since $|7| > |2|$, $\\lambda_1 = 7$ is the unique dominant eigenvalue.",
-              "solutionTr": "$p_A(\\lambda) = (\\lambda-6)(\\lambda-3) - 4 = \\lambda^2 - 9\\lambda + 14 = (\\lambda-7)(\\lambda-2) = 0$. Özdeğerler $\\lambda_1 = 7$ ve $\\lambda_2 = 2$'dir. $|7| > |2|$ kesin eşitsizliği sağlandığından $\\lambda_1=7$ dominant eigenvalue'dur ve farklı özdeğerlere ait 2 lineer bağımsız eigenvector mevcuttur.",
+              "question": "Determine the eigenvalues and identify the dominant one.",
+              "answer": "$6,-1$. The dominant eigenvalue is $6$.",
+              "solutionTr": "Karakteristik denklem $(3-\\lambda)(2-\\lambda)-12=(\\lambda-6)(\\lambda+1)=0$ verir. $|6|>|-1|$ olur.",
               "points": 5,
               "source": {
                 "file": "13_Eigenvalue_Problem_2025.pdf",
-                "location": "Sayfa 10, 28–31"
+                "location": "Sayfa 28–30"
               },
               "id": "cse317-e5-q04-a"
             },
             {
               "label": "b",
-              "question": "Starting at $x_0=(1,0)^T$, use the power method with inner product for three steps. Divide by the full Euclidean norm, round each unit vector to four decimals, and use that vector in the next step. Report $\\langle Ax_3,x_3\\rangle$ to four decimals.",
-              "answer": "$x_3 = [0.8996,\\; 0.4368]^T$, $\\; \\lambda_1 \\approx 6.9998$",
-              "solutionTr": "1. adım: $y_1 = [6.0000, 2.0000]^T$, $\\|y_1\\| = 6.3246$, $x_1 = [0.9487, 0.3162]^T$. 2. adım: $y_2 = [6.3246, 2.8460]^T$, $\\|y_2\\| = 6.9354$, $x_2 = [0.9119, 0.4104]^T$. 3. adım: $y_3 = [6.2922, 3.0550]^T$, $\\|y_3\\| = 6.9946$, $x_3 = [0.8996, 0.4368]^T$. $Ax_3 = [6.2712, 3.1096]^T \\implies \\langle Ax_3, x_3 \\rangle = 6.9998$.",
+              "question": "Find $\\rho_1,x_1$ and $\\rho_2,x_2$.",
+              "answer": "$\\rho_1=9$, $x_1=(1,4/9)^T$, $\\rho_2=17/3$, $x_2=(1,26/51)^T$.",
+              "solutionTr": "$Ax_0=(9,4)^T$ vektörünü 9’a böl. $Ax_1=(17/3,26/9)^T$ vektörünü de $17/3$ ile böl.",
               "points": 10,
               "source": {
                 "file": "13_Eigenvalue_Problem_2025.pdf",
-                "location": "Sayfa 36–41"
+                "location": "Sayfa 29, 42–45"
               },
               "id": "cse317-e5-q04-b"
             },
             {
               "label": "c",
-              "question": "Use the four-decimal vector $x_3$ to recompute the inner product without rounding it. Report the relative error against $7$ to six decimal places.",
-              "answer": "$0.000022$",
-              "solutionTr": "İç çarpım $6.2712(0.8996)+3.1096(0.4368)=6.9998448$ olur. Bağıl hata $|6.9998448-7|/7\\approx0.000022$ bulunur.",
+              "question": "Compute both relative errors against the dominant eigenvalue.",
+              "answer": "$1/2$ and $1/18$.",
+              "solutionTr": "İlk hata $|9-6|/6=1/2$, ikinci hata $|17/3-6|/6=1/18$ olur.",
               "points": 5,
               "source": {
                 "file": "13_Eigenvalue_Problem_2025.pdf",
-                "location": "Sayfa 41"
+                "location": "Sayfa 28–30, 45–47"
               },
               "id": "cse317-e5-q04-c"
             }
           ],
           "source": {
             "file": "13_Eigenvalue_Problem_2025.pdf",
-            "location": "Sayfa 10, 28–41"
+            "location": "Sayfa 28–30, 42–47"
           },
-          "isNew": false,
+          "isNew": true,
           "period": "final"
         },
         {
           "id": "cse317-e5-q05-v2",
           "type": "multipart",
-          "topic": "Shifted Inverse Power Method & Aitken Acceleration",
+          "topic": "Shifted Inverse Power Method",
           "points": 20,
-          "stem": "Consider the real symmetric matrix $A = \\begin{bmatrix} 5 & 2 \\\\ 2 & 5 \\end{bmatrix}$ with exact eigenvalues $\\lambda_1 = 7$ and $\\lambda_2 = 3$. We want to approximate the eigenvalue closest to $q = 8$.",
+          "stem": "For $A=\\begin{bmatrix}9&7\\\\7&9\\end{bmatrix}$, $q=12$ and $x_0=(1,0)^T$, solve $(qI-A)y=x_k$. Divide by the signed component of largest magnitude. Use exact fractions.",
           "parts": [
             {
               "label": "a",
-              "question": "Show that if $(\\mu, v)$ is an eigenpair of $A$ (with $\\mu \\ne q$), then $\\left(\\frac{1}{q - \\mu}, v\\right)$ is an eigenpair of $(qI - A)^{-1}$. Write the shifted matrix $qI - A$ for $q = 8$ and state the linear system solved at each iteration.",
-              "answer": "$(qI - A)^{-1}v = \\frac{1}{q-\\mu}v$; $8I - A = \\begin{bmatrix} 3 & -2 \\\\ -2 & 3 \\end{bmatrix}$; system $(8I - A)y = x_k$",
-              "solutionTr": "$Av = \\mu v \\implies (qI - A)v = (q - \\mu)v$. $q \\ne \\mu$ ise sol taraftan $(qI - A)^{-1}$ ile çarpılıp $(q - \\mu)$'a bölündüğünde $(qI - A)^{-1}v = \\frac{1}{q - \\mu}v$ bulunur. $q = 8$ için $8I - A = \\begin{bmatrix} 3 & -2 \\\\ -2 & 3 \\end{bmatrix}$ olur ve $(8I-A)^{-1}$'i açıkça almak yerine her adımda $(8I - A)y = x_k$ sistemi çözülür.",
+              "question": "Write the coefficient matrix and derive the eigenvalue recovery formula using the signed scale $\\rho$.",
+              "answer": "$\\begin{bmatrix}3&-7\\\\-7&3\\end{bmatrix}$, $\\mu\\approx12-1/\\rho$.",
+              "solutionTr": "$Av=\\mu v$ ise $(12I-A)v=(12-\\mu)v$. Ters dönüşümde özdeğer $1/(12-\\mu)$ olur.",
               "points": 4,
               "source": {
                 "file": "14_Symmetric_Eigenvalue_Problem_2025.pdf",
-                "location": "Sayfa 4, 9, 12"
+                "location": "Sayfa 3–5, 9–12"
               },
               "id": "cse317-e5-q05-v2-a"
             },
             {
               "label": "b",
-              "question": "Perform 3 iterations of the **Shifted Inverse Power Method with normalized vectors** starting from $x_0 = [1,\\; 0]^T$ to obtain the estimates $\\mu_1, \\mu_2, \\mu_3$ via $\\mu_k = q - 1/\\rho_k$ (show exact fractions and values rounded to 4 decimal places).",
-              "answer": "$\\mu_1 = 19/3 \\approx 6.3333$, $\\; \\mu_2 = 89/13 \\approx 6.8462$, $\\; \\mu_3 = 439/63 \\approx 6.9683$",
-              "solutionTr": "$(8I - A)^{-1} = \\frac{1}{5}\\begin{bmatrix} 3 & 2 \\\\ 2 & 3 \\end{bmatrix}$ (determinant $5$). **1. adım:** $y_1 = [3/5, 2/5]^T = [0.6000, 0.4000]^T$, $\\rho_1 = 3/5 = 0.6000$, $x_1 = [1, 2/3]^T \\approx [1.0000, 0.6667]^T$, $\\mu_1 = 8 - 5/3 = 19/3 \\approx 6.3333$. **2. adım:** $y_2 = [13/15, 4/5]^T \\approx [0.8667, 0.8000]^T$, $\\rho_2 = 13/15 \\approx 0.8667$, $x_2 = [1, 12/13]^T \\approx [1.0000, 0.9231]^T$, $\\mu_2 = 8 - 15/13 = 89/13 \\approx 6.8462$. **3. adım:** $y_3 = [63/65, 62/65]^T \\approx [0.9692, 0.9538]^T$, $\\rho_3 = 63/65 \\approx 0.9692$, $x_3 = [1, 62/63]^T \\approx [1.0000, 0.9841]^T$, $\\mu_3 = 8 - 65/63 = 439/63 \\approx 6.9683$.",
+              "question": "Compute the first solution, normalized vector and estimate.",
+              "answer": "$y=(-3,-7)^T/40,\\ x_1=(3/7,1)^T,\\ \\mu_1=124/7$.",
+              "solutionTr": "Determinant $9-49=-40$. İlk sütundan $y$ bulunur. Ölçek $-7/40$ olduğundan $12+40/7$ elde edilir.",
               "points": 10,
               "source": {
                 "file": "14_Symmetric_Eigenvalue_Problem_2025.pdf",
-                "location": "Sayfa 10–14"
+                "location": "Sayfa 10–12"
               },
               "id": "cse317-e5-q05-v2-b"
             },
             {
               "label": "c",
-              "question": "Apply **Aitken's $\\Delta^2$ acceleration** to the exact sequence $(\\mu_1, \\mu_2, \\mu_3)$ to compute $s_1$ (round to 4 decimal places), and compare the absolute errors $|\\mu_3 - 7|$ and $|s_1 - 7|$.",
-              "answer": "$s_1 = 1093/156 \\approx 7.0064$; $|s_1 - 7| = 0.0064 < |\\mu_3 - 7| = 0.0317$",
-              "solutionTr": "Tam kesirlerle $s_1 = \\frac{\\mu_1 \\mu_3 - \\mu_2^2}{\\mu_3 - 2\\mu_2 + \\mu_1} = \\frac{(19/3)(439/63) - (89/13)^2}{439/63 - 2(89/13) + 19/3} = \\frac{1093}{156} \\approx 7.0064$ elde edilir. (4 ondalıklı $\\mu_k$ değerleri doğrudan girilirse $7.006448 \\approx 7.0064$ çıkar.) Mutlak hatalar: $|\\mu_3 - 7| = 2/63 \\approx 0.0317$ iken $|s_1 - 7| = 1/156 \\approx 0.0064$ olur; Aitken hızlandırması hatayı yaklaşık 5 kat azaltmıştır.",
+              "question": "Repeat for two more steps and state the limiting eigenvalue suggested by the estimates.",
+              "answer": "$x_2=(1,21/29)^T,\\ \\mu_2=488/29$. $x_3=(117/133,1)^T,\\ \\mu_3=2176/133$. Target $16$.",
+              "solutionTr": "İkinci sistem $(-29/140,-3/20)^T$, üçüncü sistem $(-117/580,-133/580)^T$ verir. Ölçekler $-29/140$ ve $-133/580$. Tahminler $16.8276$ ve $16.3609$ olup 12’ye en yakın özdeğer 16’ya yönelir.",
               "points": 6,
               "source": {
                 "file": "14_Symmetric_Eigenvalue_Problem_2025.pdf",
-                "location": "Sayfa 15–19"
+                "location": "Sayfa 12–14"
               },
               "id": "cse317-e5-q05-v2-c"
             }
           ],
           "source": {
             "file": "14_Symmetric_Eigenvalue_Problem_2025.pdf",
-            "location": "Sayfa 4, 9–19"
+            "location": "Sayfa 3–5, 9–14"
           },
           "isNew": true,
           "period": "final"

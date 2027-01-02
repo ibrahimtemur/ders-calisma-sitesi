@@ -191,8 +191,9 @@
     order.forEach(function (topic) {
       container.appendChild(C.el("h2", { style: "margin:20px 0 12px;font-size:17px;", text: topic }));
       groups[topic].forEach(function (ex, i) {
-        var ans = saved.answers[ex.id];
-        var isRevealed = Boolean(saved.revealed[ex.id]);
+        var progressKey = ex.revision ? ex.id + ":" + ex.revision : ex.id;
+        var ans = saved.answers[progressKey];
+        var isRevealed = Boolean(saved.revealed[progressKey]);
         var card = C.el("article", { class: "q-card" });
 
         card.appendChild(
@@ -223,8 +224,8 @@
                   class: cls,
                   disabled: answered,
                   onclick: function () {
-                    saved.answers[ex.id] = oi;
-                    if (oi !== ex.correctAnswer) saved.revealed[ex.id] = true;
+                    saved.answers[progressKey] = oi;
+                    if (oi !== ex.correctAnswer) saved.revealed[progressKey] = true;
                     App.store.set(stateKey, saved);
                     App.render();
                   }
@@ -242,7 +243,7 @@
             placeholder: "Cevabınızı yazın...",
             value: typeof ans === "string" ? ans : "",
             oninput: function (e) {
-              saved.answers[ex.id] = e.target.value;
+              saved.answers[progressKey] = e.target.value;
               App.store.set(stateKey, saved);
             }
           });
@@ -257,7 +258,7 @@
                 class: "btn btn-sm",
                 text: "Cevabı Göster",
                 onclick: function () {
-                  saved.revealed[ex.id] = true;
+                  saved.revealed[progressKey] = true;
                   App.store.set(stateKey, saved);
                   App.render();
                 }

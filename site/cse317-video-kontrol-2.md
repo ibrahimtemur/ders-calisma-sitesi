@@ -1,6 +1,6 @@
 # CSE317 · Final listesindeki diğer 59 video
 
-Her video için YouTube’un 12 zaman damgalı önizleme karesi örneklendi. Tablodaki zamanlar incelenen karelerden seçildi. Ses ve konuşma dökümü doğrulanamadı. Küçük yazılı karelerde formülün her katsayısı okunamadığı için sayfa aralıkları karşılaştırma amacı taşır. Kapsam dışı bölümler içeren derslerde sadece belirtilen kısımları çalış.
+İlk listedeki her video için YouTube’un 12 zaman damgalı önizleme karesi örneklendi. Tablodaki zamanlar incelenen karelerden seçildi. Ses ve konuşma dökümü doğrulanamadı. Küçük yazılı karelerde formülün her katsayısı okunamadığı için sayfa aralıkları karşılaştırma amacı taşır. Kapsam dışı bölümler içeren derslerde sadece belirtilen kısımları çalış.
 
 [İlk 24 videonun ayrı kontrolü](cse317-video-kontrol.md)
 
@@ -32,9 +32,9 @@ Her video için YouTube’un 12 zaman damgalı önizleme karesi örneklendi. Tab
 |---|---|---|---|
 | [Sayısal türeve giriş · 13:30](https://www.youtube.com/watch?v=q54_HhbMr4I&t=810s) | 3–7 | Kaldı | Logaritma örneğinde ileri farkı farklı adım uzunluklarıyla hesaplıyor. |
 | [Birinci türev için sonlu fark formülleri · 37:10](https://www.youtube.com/watch?v=RU4WvtU1g5A&t=2230s) | 3–13 | Kaldı | Taylor açılımıyla ileri, geri ve merkezî farkları karşılaştırıyor. |
+| [Üç nokta formülleri · 12:10](https://www.youtube.com/watch?v=EUodLr7SXMk&t=730s) | 8–13 | Bölüm | Üç nokta formüllerini karşılaştırıyor. 30:50’de x·exp(x) tablosunda orta ve uç noktaları incele. Uç formülü s. 34’te. |
 | [Beş nokta formülleri · 15:10](https://www.youtube.com/watch?v=J3BvMpuKzYw&t=910s) | 14–18 | Bölüm | x·exp(x) tablosu üzerinde beş noktalı merkezî formülü uyguluyor. Uç nokta kısmını atlayabilirsin. |
 | [İkinci türev için orta nokta formülü · 10:40](https://www.youtube.com/watch?v=vBthLUp-5F0&t=640s) | 19–21 | Kaldı | x·exp(x) örneğinde komşu iki değeri ve merkez değerini kullanarak ikinci türevi buluyor. |
-| [Üç nokta formülleri · 12:10](https://www.youtube.com/watch?v=EUodLr7SXMk&t=730s) | 8–13 | Bölüm | Üç nokta formüllerini karşılaştırıyor. 30:50’de x·exp(x) tablosunda orta ve uç noktaları incele. Uç formülü s. 34’te. |
 | [Richardson extrapolation ile sayısal türev · Örnek · 03:45](https://www.youtube.com/watch?v=NN5Q_Jprkfs&t=225s) | 36–40 | Kaldı | İki farklı adım boyuyla elde edilen türev tahminlerini Richardson formülünde birleştiriyor. |
 | [Adi Diferansiyel Denklemlerin Sayısal Yöntemler ile Çözümlerine Giriş · 17:10](https://www.youtube.com/watch?v=AgjDi-e10hs&t=1030s) | 42–48 | Çıkarıldı | Diferansiyel denklem türlerini ve çözüm yöntemlerini sınıflandırıyor. Euler adımı için sonraki ders yeterli. |
 | [Euler yöntemi · 12:55](https://www.youtube.com/watch?v=Mf1qeE0uK0I&t=775s) | 42–48 | Kaldı | Taylor açılımının ilk iki terimiyle Euler adımını kuruyor. |
@@ -47,18 +47,18 @@ Her video için YouTube’un 12 zaman damgalı önizleme karesi örneklendi. Tab
 | Video | PDF s. | Karar | Görüntüdeki işlem ve kapsam |
 |---|---|---|---|
 | [Sayısal İntegrasyon Kavramı ve Çeşitleri · 02:05](https://www.youtube.com/watch?v=dwEZmv9YVU4&t=125s) | 3–5 | Bölüm | Belirli integrali sınır değerleriyle ilişkilendiriyor. 06:55’te sayısal kuralları sınıflandırıyor. |
-| [Sayısal integralde orta nokta yöntemi · 18:50](https://www.youtube.com/watch?v=p7nCJ958gDU&t=1130s) | 41–43 | Bölüm | Alt aralıkların orta noktalarındaki değerleri toplayıp adım boyuyla çarpıyor. |
 | [Yamuk Kuralı · 07:10](https://www.youtube.com/watch?v=YUgAWPFMYrM&t=430s) | 14–15 | Bölüm | Eğri altındaki alanı yamukla yaklaştırıyor; 15:00’te (x + 1/x)² örneğinde n = 1 ve n = 2 alt aralık hesabına geçiyor. |
-| [Yamuk Kuralı · Örnek 1 · 12:25](https://www.youtube.com/watch?v=TRo91HxWbqU&t=745s) | 14–15 | Bölüm | x·e²ˣ integralini n = 4 (h = 0,25) bileşik yamukla çözüp bağıl hatayı hesaplıyor; çoklu aralık için s. 44–45’i de aç. |
-| [Yamuk Kuralı · Örnek 2 · 04:25](https://www.youtube.com/watch?v=kfpdR3CLHTI&t=265s) | 14–15 | Kaldı | √(x² + 1) integralini [1, 2] ve [2, 3] alt aralıklarında yamuk kuralıyla hesaplıyor. |
 | [Simpson 1/3 Kuralı · 09:30](https://www.youtube.com/watch?v=1al7Ov3BfJ4&t=570s) | 16–17 | Bölüm | (b − a)(f(a) + 4f((a + b)/2) + f(b))/6 formülünü kurup n = 1 ve n = 2 ile uyguluyor; çoklu aralık toplamı için s. 46–48’e bak. |
 | [Simpson 1/3 Kuralı · Örnek 1 · 05:05](https://www.youtube.com/watch?v=_x2quxqxuDo&t=305s) | 16–17 | Kaldı | √x integralini Simpson 1/3 ile n = 1 ve n = 2 parçaları için hesaplıyor. |
-| [Simpson 1/3 Kuralı · Örnek 2 · 10:30](https://www.youtube.com/watch?v=8Wge9uNIexs&t=630s) | 16–17 | Kaldı | [8, 30] aralığını iki parçaya bölüp orta noktalarla Simpson 1/3 toplamını hesaplıyor. |
 | [Newton–Cotes yöntemleri · 06:05](https://www.youtube.com/watch?v=VynRtL3I5bI&t=365s) | 18–33 | Bölüm | Açık ve kapalı düğümleri karşılaştırıyor. 07:00’de açık, 07:55’te kapalı kural tabloları ve hata terimleri var. |
 | [Simpson 3/8 Kuralı · 11:50](https://www.youtube.com/watch?v=r9NUTclKTao&t=710s) | 31 | Kaldı | Dört düğümlü Simpson 3/8 formülünü 1/(1 + x²) örneğinde n = 1 ve n = 2 için uyguluyor; s. 31’deki M = 3 satırını izle. |
 | [Simpson 3/8 Kuralı · Örnek 1 · 06:30](https://www.youtube.com/watch?v=VFh4Fij6LRg&t=390s) | 31–39 | Kaldı | eˣ integralini [1, 5] aralığında h = 4/3 ile Simpson 3/8 kuralıyla çözüp bağıl hatayı hesaplıyor. |
 | [Simpson 3/8 Kuralı · Örnek 2 · 10:05](https://www.youtube.com/watch?v=qXBekymaxYY&t=605s) | 31–39 | Kaldı | (x³ + x²) integralini n = 2 ile Simpson 3/8’de hesaplayıp analitik 2/3 sonucuyla tam örtüştüğünü gösteriyor. |
+| [Sayısal integralde orta nokta yöntemi · 18:50](https://www.youtube.com/watch?v=p7nCJ958gDU&t=1130s) | 41–43 | Bölüm | Alt aralıkların orta noktalarındaki değerleri toplayıp adım boyuyla çarpıyor. |
+| [Bileşik yamuk kuralı · Örnek 1 · 12:25](https://www.youtube.com/watch?v=TRo91HxWbqU&t=745s) | 44–45 | Bölüm | Dört alt aralıkta x·e²ˣ integralini h = 0,25 ile hesaplayıp bağıl hatayı buluyor. |
+| [Bileşik yamuk kuralı · Örnek 2 · 04:25](https://www.youtube.com/watch?v=kfpdR3CLHTI&t=265s) | 44–45 | Bölüm | √(x² + 1) integralini [1, 2] ve [2, 3] alt aralıklarında yamuk kuralıyla hesaplıyor. |
 | [Bileşik yamuk ve Simpson kuralları · Örnek · 07:10](https://www.youtube.com/watch?v=aK-UpHE1BX4&t=430s) | 44–56 | Kaldı | sin(2x)e⁻ˣ integralinde N = 10 ile bileşik yamuk, 18:10’da bileşik Simpson 1/3 (M = 5) sonucunu hesaplıyor. |
+| [Bileşik Simpson 1/3 · İki parçalı örnek · 10:30](https://www.youtube.com/watch?v=8Wge9uNIexs&t=630s) | 46–48 | Bölüm | [8, 30] aralığını iki parçaya bölüp orta noktalarla Simpson 1/3 toplamını hesaplıyor. |
 
 ## 13_Eigenvalue_Problem_2025.pdf
 
@@ -70,7 +70,6 @@ Her video için YouTube’un 12 zaman damgalı önizleme karesi örneklendi. Tab
 | [Köşegenleştirme · 19:10](https://www.youtube.com/watch?v=2IPZa7o8_8c&t=1150s) | 19 | Kaldı | Özvektörlerden P matrisini kurup D = P⁻¹AP köşegenleştirmesini ve det P ≠ 0 şartını gösteriyor. |
 | [Gershgorin teoremi · Kararlılık uygulaması · 03:45](https://www.youtube.com/watch?v=j8Is7u_KEmY&t=225s) | 21–25 | Çıkarıldı | Sol yarı düzlem kararlılık/ODE uygulaması ağırlıklı; yerine doğrudan Gershgorin ispatı ve 3×3 disk çizimi anlatan Mu Prime Math (tCvRJA7T7qg) videosu eklendi. |
 | [Power Method · Örnek (EN) · 06:10](https://www.youtube.com/watch?v=nKd0lu3yThg&t=370s) | 27–35 | Bölüm | İterasyon içi ölçekleme yapmadan ham vektörle ilerliyor, ardışık bileşen oranıyla λ₁ kestiriyor. Öklid normlu ölçekleme öncesi sıraya taşındı. |
-| [Power Method ile özdeğer ve özvektör örneği (EN) · 03:05](https://www.youtube.com/watch?v=5dumt6DAo2o&t=185s) | 42–47 | Bölüm | Çarpımları ham vektörle sürdürüp gösterimde 2. bileşeni 1 yapıyor; 04:30’da Rayleigh oranıyla λ kestiriyor. S. 42–47’deki en büyük mutlak değerli bileşen ölçeklemesi için önceki videoyu kullan. |
 | [Inverse Power Method (EN) · 01:05](https://www.youtube.com/watch?v=yrlYmNdYBCs&t=65s) | 48–54 | Bölüm | Kısa kavramsal giriş: A⁻¹ ile en küçük mutlak değerli özdeğer ilişkisini kuruyor. Sayısal sistem çözümü için 14. haftanın ilk videosuna bak. |
 | [Shifted Inverse Power Method · Görsel Anlatım (EN) · 05:30](https://www.youtube.com/watch?v=Cd2Nty4V-dk&t=330s) | 55 | Kaldı | (A − sI)⁻¹ dönüşümünü ve 1/\|λ − s\| tepe grafiğiyle s’e en yakın özdeğerin baskınlaşmasını gösteriyor. Sayısal örnek için 14. haftaya geç. |
 
@@ -84,14 +83,15 @@ Her video için YouTube’un 12 zaman damgalı önizleme karesi örneklendi. Tab
 | [Simetrik matris · 02:34](https://www.youtube.com/watch?v=Jp3s2kSujEM&t=154s) | 21–24 | Kaldı | Aᵀ = A tanımını 3×3 örnek matris üzerinde esas köşegene göre simetriyle gösteriyor. |
 | [Ortonormal baz (taban) nedir? · 03:48](https://www.youtube.com/watch?v=MpQ0GXEZh4A&t=228s) | 21–24 | Kaldı | Ortonormal baz için germe, lineer bağımsızlık, ikili diklik ve birim uzunluk şartlarını özetliyor. |
 | [Simetrik Matrislerin Ortogonal Köşegenleştirilmesi · QᵀAQ=D (EN) · 01:40](https://www.youtube.com/watch?v=T6ua5BJTE6s&t=100s) | 25–31 | Kaldı | Spectral Theorem ve QᵀAQ = D ayrışımını veriyor; 03:10–04:35’te normalizasyon adımlarını izle (örnek değerler için s. 25–31’i takip et). |
-| [Rayleigh Quotient tanımı ve kuadratik doğruluğu (EN) · 09:10](https://www.youtube.com/watch?v=Bt8o4Yn-71o&t=550s) | 33–34 | Bölüm | Simetrik matriste r(x) sınırlarını, gradyanı ve Taylor açılımıyla O(‖x − v‖²) kuadratik doğruluğunu ispatlıyor. RQI algoritması içermediğinden s. 33–34’e daraltıldı. |
+| [Rayleigh oranının tanımı (EN) · 00:50](https://www.youtube.com/watch?v=Bt8o4Yn-71o&t=50s) | 33–34 | Bölüm | Oranın tanımını ve özvektörle ilişkisini izle. Gradyan ve doğruluk ispatı sunum dışında. Yineleme için Advanced LAFF videosuna geç. |
+| [Power Method sonucundan Rayleigh oranı hesabı (EN) · 04:30](https://www.youtube.com/watch?v=5dumt6DAo2o&t=270s) | 33–34 | Bölüm | Kuvvet yöntemiyle elde edilen vektörden Rayleigh oranını hesaplıyor. S. 35’teki kaydırılmış sistemi çözmüyor. |
 | [Rayleigh Quotient Iteration · Örnek (EN) · 17:10](https://www.youtube.com/watch?v=vKYfyIXdWO0&t=1030s) | 33–39 | Çıkarıldı | Simetrik olmayan matris (A = [[4,1],[2,3]]) kullanıyor ve 17:10 (1030 s) civarındaki satır/hesap hatasıyla yanlış özdeğer (4,69) üretiyor; yerine Advanced LAFF (fCDYbunugKk) eklendi. |
 | [Power, Inverse Power ve Rayleigh Quotient · Genel tekrar (EN) · 06:30](https://www.youtube.com/watch?v=LHlg_lfihiA&t=390s) | 35–39 | Bölüm | Son bölümde Rayleigh Quotient Iteration adımlarını özetliyor; öncesi Power, Inverse Power ve Shifted Inverse Power tekrarı. |
 
 ## Eklenen ve değiştirilen anlatımlar
 
 - 11_Numerical_Differentiation_2025.pdf, s. 8–13 · [Tablodan merkezî fark hesabı](https://www.youtube.com/watch?v=Jr32nsjbEUM&t=84s). Tablo, grafik ve eğim hesabı görülüyor.
-- 12_Numerical_Integration_2025.pdf, s. 28 · [Orta nokta kuralının Taylor açılımıyla hata türetimi](https://www.youtube.com/watch?v=9RZZgQl5TpU&t=145s). Tek aralık hata türetimi (s. 28’deki h = (b − a)/2 notasyonuyla katsayı h³/3 görünür).
+- 12_Numerical_Integration_2025.pdf, s. 12–13 ve 28 · [Orta nokta kuralının Taylor açılımıyla hata türetimi](https://www.youtube.com/watch?v=9RZZgQl5TpU&t=145s). Tek aralık hata türetimi (s. 28’deki h = (b − a)/2 notasyonuyla katsayı h³/3 görünür).
 - 12_Numerical_Integration_2025.pdf, s. 29 · [Yamuk kuralı ve Taylor açılımı](https://www.youtube.com/watch?v=25GGFK6bmkc&t=150s). Tek aralıkta −(h³/12)f''(xᵢ) hata teriminden bileşik toplama geçiyor.
 - 13_Eigenvalue_Problem_2025.pdf, s. 21–25 · [Gershgorin Çember Teoremi · İspat ve 3×3 örnek](https://www.youtube.com/watch?v=tCvRJA7T7qg&t=240s) (`j8Is7u_KEmY` yerine). Av = λv üzerinden disk eşitsizliğini ispatlıyor ve 07:30’da 3×3 matrisin disklerini çiziyor.
 - 14_Symmetric_Eigenvalue_Problem_2025.pdf, s. 35 · [Rayleigh Quotient Iteration algoritması](https://www.youtube.com/watch?v=fCDYbunugKk&t=150s) (`vKYfyIXdWO0` yerine). (A − μₖI)y = x sistemi, normalizasyon ve Rayleigh oranıyla RQI algoritmasını özetliyor.

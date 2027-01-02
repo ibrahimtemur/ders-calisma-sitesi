@@ -318,10 +318,18 @@
           rows.set(v, row);
           group.append(row);
         }
+        // Tekrar bağlantısı oynatma listesine ve sayaca ikinci kez girmez.
+        if (w.review && queue.some(v => v.id === w.review.id)) {
+          const { id, start, label, note } = w.review;
+          group.append(el("p", {}, [el("a", {
+            href: "https://www.youtube.com/watch?v=" + id + "&t=" + start + "s",
+            target: "_blank", rel: "noopener noreferrer", text: label + " ↗"
+          })]), el("p", { text: note }));
+        }
         area.append(group);
       }
       if (period !== "midterm") {
-        area.append(el("p", { text: "Video dilleri · EN İngilizce · ES İspanyolca · HI Hintçe · AR Arapça · UR Urduca" }));
+        area.append(el("p", { text: "Video dilleri · EN İngilizce · ES İspanyolca · HI Hintçe · AR Arapça · UR Urduca · RU Rusça" }));
       }
       update();
       const saved = App.store.get(key + ":current:" + period);
